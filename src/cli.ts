@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import * as nodeModule from "node:module";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { basename, join, relative } from "node:path";
+import { basename, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { audit, fix } from "./audit.ts";
 import { format } from "./format.ts";
@@ -152,7 +152,12 @@ function discover(inputs: string[]): string[] | undefined {
   }
   if (missing) return undefined;
   // Deduplicate after normalising, so `w.yml` and `./w.yml` are one file.
-  return [...new Set([...found].map((p) => relative(".", p) || p))].toSorted();
+  // Relative to the working directory, or absolute for files outside it.
+  const shown = (p: string) => {
+    const rel = relative(".", p);
+    return rel === "" || rel.startsWith("..") ? resolve(p) : rel;
+  };
+  return [...new Set([...found].map(shown))].toSorted();
 }
 
 function yamlFiles(dir: string): string[] {

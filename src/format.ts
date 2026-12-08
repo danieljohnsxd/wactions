@@ -4,18 +4,27 @@ export type Format = "text" | "json" | "github";
 
 /**
  * - `text`: one finding per line plus its fix or help, for agents and terminals.
- * - `json`: `{ version: 1, findings, summary }`, with fix edits as offsets.
+ * - `json`: `{ version: 1, summary, findings }`, one finding per line; fix edits are offsets.
  * - `github`: workflow commands that annotate the PR diff.
  */
 export function format(findings: readonly Finding[], as: Format, files: number): string {
   const fixable = findings.filter((f) => f.fix?.safe === true).length;
   const unsafe = findings.filter((f) => f.fix?.safe === false).length;
   if (as === "json") {
-    return JSON.stringify(
-      { version: 1, findings, summary: { files, findings: findings.length, fixable, unsafe } },
-      null,
-      2,
-    );
+    const count = (s: Finding["severity"]) => findings.filter((f) => f.severity === s).length;
+    const summary = {
+      files,
+      findings: findings.length,
+      high: count("high"),
+      medium: count("medium"),
+      low: count("low"),
+      fixable,
+      unsafe,
+    };
+    // Compact, but one finding per line so it stays greppable and diffable.
+    const head = `{"version":1,"summary":${JSON.stringify(summary)},"findings":[`;
+    if (findings.length === 0) return `${head}]}`;
+    return `${head}\n${findings.map((f) => JSON.stringify(f)).join(",\n")}\n]}`;
   }
   if (as === "github") {
     const level = { high: "error", medium: "warning", low: "notice" } as const;

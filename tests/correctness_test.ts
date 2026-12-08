@@ -293,3 +293,43 @@ describe("taint of counts and names", () => {
     assert.deepEqual(ids(audit(wf(text))), ["unsound-contains"]);
   });
 });
+
+describe("--json contract", () => {
+  test("summary first, then one finding per line with fixed keys", () => {
+    const dir = mkdtempSync(join(tmpdir(), "wactions-json-"));
+    writeFileSync(
+      join(dir, "w.yml"),
+      'on: issues\njobs:\n  a:\n    runs-on: x\n    steps:\n      - run: echo "${{ github.event.issue.title }}"\n',
+    );
+    let out = "";
+    try {
+      execFileSync("node", [join(process.cwd(), "dist/cli.js"), "--json", "w.yml"], {
+        cwd: dir,
+        encoding: "utf8",
+        stdio: "pipe",
+      });
+    } catch (error) {
+      if (error instanceof Error && "stdout" in error) out = String(error.stdout);
+    }
+    const lines = out.split("\n");
+    assert.match(
+      lines[0] ?? "",
+      /^\{"version":1,"summary":\{"files":1,"findings":2,"high":1,"medium":0,"low":1,"fixable":2,"unsafe":0\},"findings":\[$/,
+    );
+    const json: unknown = JSON.parse(out);
+    assert.ok(
+      typeof json === "object" &&
+        json !== null &&
+        "findings" in json &&
+        Array.isArray(json.findings),
+    );
+    const keys = ["rule", "severity", "file", "line", "column", "endLine", "endColumn", "message"];
+    for (const f of json.findings) {
+      assert.deepEqual(Object.keys(f).slice(0, keys.length), keys);
+      assert.equal(
+        lines.filter((l) => l.startsWith(`{"rule":"${String(f.rule)}"`)).length > 0,
+        true,
+      );
+    }
+  });
+});

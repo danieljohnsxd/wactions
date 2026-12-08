@@ -13,7 +13,7 @@ Conventions for this repo. Follow them for all changes.
   exploit path; pure style checks belong elsewhere.
 - Every finding says what to do: a fix (`safe` only if behaviour is unchanged) or `help`.
 - Rules live in `src/rules/<family>.ts` (injection, permissions, pinning, triggers, conditions,
-  secrets, supply-chain); `src/rules/index.ts` only registers them, and `src/rules/rule.ts` holds
+  secrets, supply-chain, agents); `src/rules/index.ts` only registers them, and `src/rules/rule.ts` holds
   what they share (locations, env lookups, taint, `conditions(m)`, `fileExpressions(m)`). Steps
   arrive with `action`, `ref` and `major` already parsed: compare `step.action`, never re-parse
   `uses`. When two rules need the same scan, add it to `rule.ts` once (consolidate as rules grow).
@@ -32,9 +32,24 @@ Conventions for this repo. Follow them for all changes.
 
 ## Tests
 
+- Node ≥ 22.18 (type stripping on by default) runs the `.ts` tests directly.
 - `tests/audit_test.ts` covers each rule, fixes (idempotent, CRLF, comments kept) and the CLI.
-- Add a test with every rule or fix change. `tests/fixtures/` holds a deliberately vulnerable
-  workflow; keep it vulnerable.
+- `tests/registry_test.ts` keeps the registry, README, skill and fixtures in step, and pins the
+  full `--strict` fixture output as a snapshot (`pnpm test:update`, then review the diff).
+- `tests/correctness_test.ts` holds one regression test per bug found in review.
+- Add a test with every rule or fix change. `tests/fixtures/` holds deliberately vulnerable
+  workflows; keep them vulnerable.
+
+## Adding a rule
+
+1. Write it in the matching `src/rules/<family>.ts` with `id`, `severities` (default first),
+   `summary`, `docs` and `check`; register it in `src/rules/index.ts`.
+2. Add a vulnerable case to `tests/fixtures/` and focused tests in `tests/audit_test.ts`.
+3. Add a row to the README rule table and tag the matching item in
+   `skills/wactions/WRITING-WORKFLOWS.md`; `registry_test.ts` fails until both exist.
+4. `pnpm test:update`, `pnpm check`, then `pnpm bench:check`: read every new corpus finding,
+   fix false positives, and `pnpm findings:accept` with the reason in the commit message.
+5. Add a CHANGELOG line under "Unreleased".
 
 ## Performance
 
@@ -77,7 +92,7 @@ trusted publisher for `wactions` = GitHub Actions, `danieljohnsxd/wactions`, wor
 `release.yml`, environment `npm` (`npm trust list wactions`). Lessons from the first release:
 `npm trust` only works once the package exists, and with the account set to require 2FA and
 disallow bypass tokens, a laptop `pnpm publish` is _staged_ (held for approval) rather than
-published, and a staged version blocks CI from publishing that same version (409). 0.1.0 was
+published, and a staged version blocks CI from publishing that same version (409). 0.1.0
 went out from a laptop that way; 0.1.1 is the first release with provenance. Never publish from
 a laptop.
 

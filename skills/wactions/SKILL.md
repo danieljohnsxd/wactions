@@ -16,7 +16,11 @@ or `bunx wactions`. The steps below say `npx`; substitute yours.
 Before writing or editing a workflow, read [WRITING-WORKFLOWS.md](WRITING-WORKFLOWS.md): the
 common security, cost and reliability mistakes, with fixes, ordered by impact.
 
-1. From the repository root run `npx wactions --json`. Exit 0 means there is nothing to do.
+1. From the repository root run `npx wactions --json`. Exit 0 means there is nothing to do;
+   exit 2 means the command itself was wrong (unknown rule, missing path), so read stderr.
+   The first line is the summary (`high`, `medium`, `low`, `fixable`, `unsafe` counts); each
+   following line is one finding with `rule`, `severity`, `file`, `line`, `message` and a `fix`
+   or `help`.
 2. Run `npx wactions --fix` to apply every safe fix. Safe fixes keep the workflow's behaviour.
 3. Run `npx wactions --json` again and handle what is left, highest severity first:
    - **`fix.safe: false`**: the fix works but may change behaviour. Read `fix.description`. Apply
@@ -37,8 +41,9 @@ After editing any workflow yourself, run step 1 again before you finish.
 - **medium**: a risky pattern that becomes exploitable with one more mistake.
 - **low**: hardening, such as a missing `permissions:` block.
 
-`--strict` adds lower-confidence findings (inputs, step outputs, first-party actions on tags).
-Use it when hardening a repository on purpose, not on every edit.
+`--strict` adds lower-confidence findings: step outputs and env values in scripts, tagged images
+without a digest, unknown schema keys, downloads piped into a shell. Use it when hardening a
+repository on purpose, not on every edit; its extra findings are judgment calls, not bugs.
 
 ## False positives
 

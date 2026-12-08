@@ -14,6 +14,15 @@
   Together with the existing rules they cover every offline example in zizmor's
   `woodruffw/gha-hazmat` collection.
 
+- `--json` prints the summary first (now with `high` / `medium` / `low` counts) and one
+  finding per line. Files outside the working directory are shown with absolute paths.
+- Correctness fixes from a review of every rule: quote-aware `template-injection` fixes
+  (heredocs, `$(…)`, YAML-quoted scalars, Windows runners, env name collisions), code-running
+  action inputs as sinks, PowerShell and `${{ env.X }}` tracing in `github-env`, PR checkouts by
+  `merge_commit_sha` or `repository:`, actions/checkout's own fork guard, `workflow_run.event ==
+  'pull_request'` no longer mistaken for a gate, wrong schema values reported without
+  `--strict`, and crashes on cyclic aliases and non-mapping files fixed.
+
 ## 0.1.1 (2026-12-08)
 
 First release through npm trusted publishing, with provenance. Same contents as 0.1.0.

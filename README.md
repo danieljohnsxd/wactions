@@ -29,7 +29,22 @@ bunx wactions         # bunx --bun wactions runs it on Bun's runtime
 deno run -A npm:wactions
 ```
 
-Exit codes: 0 no findings, 1 findings, 2 usage error.
+Exit codes: 0 no findings, 1 findings, 2 usage error (unknown option or rule, missing path).
+
+`--json` prints the summary first, then one finding per line:
+
+```json
+{"version":1,"summary":{"files":3,"findings":2,"high":1,"medium":0,"low":1,"fixable":2,"unsafe":0},"findings":[
+{"rule":"template-injection","severity":"high","file":".github/workflows/triage.yml","line":9,"column":20,"endLine":9,"endColumn":50,"message":"…","help":"…","fix":{"safe":true,"description":"…","edits":[{"start":181,"end":211,"text":"${ISSUE_TITLE}"}]}},
+{"rule":"excessive-permissions","severity":"low","file":".github/workflows/triage.yml","line":1,"column":1,"endLine":1,"endColumn":3,"message":"…","fix":{…}}
+]}
+```
+
+Lines and columns are 1-based. `help` and `fix` are optional, but every finding has at least one.
+Edit offsets index the file's text as a JavaScript string; `wactions --fix` applies them for you.
+`fixable` counts safe fixes, `unsafe` the ones only `--fix=all` applies. Paths are relative to
+the working directory, or absolute outside it. `version` changes only if a field is removed or
+changes meaning.
 
 ## Rules
 
