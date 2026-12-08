@@ -76,3 +76,10 @@ jobs:
         run: pnpm dlx --package="$RUNNER_TEMP/wactions.tgz" wactions --version
       - name: bunx
         run: pnpm dlx bun x --package "$RUNNER_TEMP/wactions.tgz" wactions --version
+      # bunx alone follows the node shebang; --bun runs the CLI on Bun's own runtime, which must
+      # print exactly what Node prints.
+      - name: bun runtime
+        run: |
+          node dist/cli.js --json tests/fixtures/.github > "$RUNNER_TEMP/node.json" || test $? -eq 1
+          pnpm dlx bun x --bun --package "$RUNNER_TEMP/wactions.tgz" wactions --json tests/fixtures/.github > "$RUNNER_TEMP/bun.json" || test $? -eq 1
+          cmp "$RUNNER_TEMP/node.json" "$RUNNER_TEMP/bun.json"
