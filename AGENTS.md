@@ -1,0 +1,32 @@
+# AGENTS
+
+Conventions for this repo. Follow them for all changes.
+
+## Product
+
+- An agent-first GitHub Actions security linter. Collapse complexity: one knob (`--strict`), no
+  config file, no network, no LSP. New options need a strong reason.
+- The README's **Design** section lists what wactions deliberately does not do and why. Read it
+  before adding a feature; if a change crosses one of those lines, update that section in the same
+  change with the new reasoning.
+- Rule ids match zizmor's where the checks overlap. A rule earns its place by catching an
+  exploit path; pure style checks belong elsewhere.
+- Every finding says what to do: a fix (`safe` only if behaviour is unchanged) or `help`.
+- `audit()` and `fix()` stay pure: no `node:*`, `process`, `fetch` or file system in `src/`
+  except `src/cli.ts`. oxlint enforces this.
+
+## Toolchain
+
+- TypeScript 7.1 (`typescript@7.1.1-rc`), strict and erasable-syntax only; `tsc` is the type gate.
+- tsdown bundles `src/index.ts` and `src/cli.ts`. Every dependency is a devDependency and is
+  bundled, so the published package has zero runtime dependencies. This also inlines the schema
+  JSON that `@actions/workflow-parser` imports without import attributes, which is why tests run
+  against `dist/` (`pnpm test` builds first).
+- oxlint (type-aware) and oxfmt. `pnpm check` runs format check, lint and typecheck.
+- Run TypeScript directly with Node (`node --test`); never `tsx`.
+
+## Tests
+
+- `tests/audit_test.ts` covers each rule, fixes (idempotent, CRLF, comments kept) and the CLI.
+- Add a test with every rule or fix change. `tests/fixtures/` holds a deliberately vulnerable
+  workflow; keep it vulnerable.

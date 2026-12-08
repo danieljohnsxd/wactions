@@ -1,0 +1,29 @@
+name: triage
+on:
+  pull_request_target:
+  issue_comment:
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Greet
+        run: |
+          echo "Title: ${{ github.event.pull_request.title }}"
+          echo 'Branch: ${{ github.head_ref }}'
+          echo ${{ github.event.comment.body }}
+          echo "ok ${{ github.sha }}"
+      - uses: tj-actions/changed-files@v45
+      - run: echo "X=${{ github.event.issue.title }}" >> "$GITHUB_ENV"
+      - uses: some/reusable-action@main # wactions: ignore[unpinned-uses]
+      - uses: actions/github-script@v7
+        with:
+          script: console.log("${{ github.event.issue.body }}")
+        env:
+          ALL: ${{ toJSON(secrets) }}
+  call:
+    uses: org/repo/.github/workflows/x.yml@main
+    secrets: inherit

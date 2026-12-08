@@ -1,0 +1,117 @@
+# wactions
+
+GitHub Actions security linter for agents and humans.
+
+- **npx and done.** One self-contained JS file with zero runtime dependencies: no Homebrew, pip,
+  cargo, Docker or native binary, and no install scripts.
+- **Offline and config-free.** No network, no token, no config file. One knob: `--strict`.
+- **Fixes, not just findings.** Safe fixes keep behaviour and preserve comments and formatting.
+- **Built on GitHub's own parser.** Schema checks come from `@actions/workflow-parser`, the
+  parser behind GitHub's Actions editor support.
+- **Made for agents.** JSON output with fix edits, `explain` for every rule, and an agent skill.
+
+```sh
+npx wactions               # audit .github/workflows and action.yml files
+npx wactions --fix         # apply safe fixes
+npx wactions --fix=all     # also apply fixes that may change behaviour
+npx wactions --json        # machine-readable findings
+npx wactions explain template-injection
+```
+
+Run it with `npx`, `pnx` (or `pnpm dlx`), `bunx` or Deno. The package is plain ESM with a
+`node` shebang and no install scripts:
+
+```sh
+npx wactions
+pnx wactions          # or: pnpm dlx wactions
+bunx wactions         # bunx --bun wactions runs it on Bun's runtime
+deno run -A npm:wactions
+```
+
+Exit codes: 0 no findings, 1 findings, 2 usage error.
+
+## Rules
+
+| Rule                      | Severity                                              | Fix                                                |
+| ------------------------- | ----------------------------------------------------- | -------------------------------------------------- |
+| `template-injection`      | high (outsider text) / medium (free-text inputs)      | Moves the expression into `env:`                   |
+| `dangerous-triggers`      | high (checks out PR code) / medium                    | —                                                  |
+| `github-env`              | high                                                  | —                                                  |
+| `overprovisioned-secrets` | high                                                  | —                                                  |
+| `insecure-commands`       | high                                                  | —                                                  |
+| `unpinned-uses`           | high (third-party) / medium (`actions/*`, `github/*`) | — (prints the `gh api` command to resolve the SHA) |
+| `schema`                  | high                                                  | —                                                  |
+| `artipacked`              | medium                                                | Adds `persist-credentials: false`                  |
+| `secrets-inherit`         | medium                                                | —                                                  |
+| `excessive-permissions`   | high (`write-all`) / low (missing)                    | Adds `permissions: contents: read`                 |
+
+`--strict` adds step outputs, job outputs and env in scripts, and unknown keys from GitHub's
+schema (which lags new syntax such as `cache-mode`).
+
+Ids match [zizmor](https://github.com/zizmorcore/zizmor)'s, and `# zizmor: ignore[...]`
+comments are honoured, so switching is free. On the workflows of 455 popular repositories,
+wactions finds 95–100% of what jactionlint 2.7.1 finds for pinning, template injection,
+artipacked, dangerous triggers, inherited secrets, `toJSON(secrets)` and missing permissions,
+and 87% for `github-env`, which traces values through `env:`, shell variables and
+composite-action inputs.
+
+## Agent skill
+
+```sh
+npx skills add danieljohnsxd/wactions
+```
+
+## API
+
+```ts
+import { audit, fix } from "wactions";
+
+const findings = audit({ path: ".github/workflows/ci.yml", text });
+const { text: fixed } = fix({ path: ".github/workflows/ci.yml", text });
+```
+
+`audit` and `fix` are pure: no file system or network, so they run in Node, Workers and browsers.
+
+## GitHub Action
+
+```yaml
+- run: npx wactions@0.1.0 --format github
+```
+
+## Design
+
+wactions is built for one loop: an agent (or a person) edits a workflow, runs one command,
+applies the fixes, and stops when it exits 0. Everything that does not serve that loop is left
+out on purpose. Each omission below is a choice, with the reason, so a request to add one can
+be weighed against it.
+
+**What it optimises for**
+
+- **Exploit paths, not style.** A rule earns its place by catching something an outsider can
+  use: code execution, secret theft, a hijacked dependency. Rule ids match zizmor's.
+- **A fix or an instruction for every finding.** Safe fixes keep behaviour; unsafe ones say
+  why; findings without a fix say what to do.
+- **A pure core.** `audit()` and `fix()` take text and return data, so the CLI, the API and
+  any future host share one implementation.
+
+**What it does not do, and why**
+
+| Not included                                                                                  | Why                                                                                                                                                                                                                                                           |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Native binary, Homebrew, pip, cargo or Docker installs                                        | One JS file with no runtime dependencies and no install scripts is the smallest supply chain a security tool can ask you to trust, and it runs wherever `npx`, `pnx` (or `pnpm dlx`), `bunx` or Deno do.                                                      |
+| Network access or a GitHub token (impostor commits, advisory lookups, resolving tags to SHAs) | Results are deterministic and work offline, in forks and in sandboxes. When a SHA is needed, the finding prints the `gh api` command, and the agent or person runs it with their own credentials.                                                             |
+| A config file, profiles, severity remapping or baselines                                      | Config drifts away from the code it describes. The one knob is `--strict`; exceptions are inline `# wactions: ignore[rule]` comments next to the line they excuse, with a reason.                                                                             |
+| An LSP or editor extension                                                                    | Agents run commands, not editors, and GitHub's own Actions extension already covers editing. `--json` gives tools everything an LSP would.                                                                                                                    |
+| Correctness and style checks (expression types, shellcheck, formatting, key order)            | They are not security, and other tools do them well: actionlint for correctness, oxfmt and Biome for YAML formatting. GitHub's schema is used only for hard errors; unknown keys wait for `--strict` because GitHub ships syntax before its parser learns it. |
+| Low-confidence findings by default (`env.*`, step outputs, matrix values in scripts)          | Noise trains people and agents to ignore output. `--strict` adds them for deliberate hardening passes; static matrix values are never reported.                                                                                                               |
+| Running jobs locally, updating action versions, or opening PRs                                | Different jobs with different risks. jactionlint runs jobs; Dependabot and Renovate update pins.                                                                                                                                                              |
+| SARIF output                                                                                  | `--format github` annotates PR diffs without code-scanning setup. SARIF can come later if code scanning is asked for.                                                                                                                                         |
+| Custom rule plugins                                                                           | A small, fixed rule set keeps the API and the security review surface small. Revisit when the core rules are stable.                                                                                                                                          |
+
+**Known limits** (not refusals; candidates for later)
+
+- Values produced by commands (`git show --format`, `gh pr view`) are not traced into
+  `GITHUB_ENV` writes.
+- Reusable workflows and composite actions are checked on their own, not followed from the
+  caller.
+- No cache-poisoning or bot-condition rules yet.
