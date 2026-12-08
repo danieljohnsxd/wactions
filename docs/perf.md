@@ -26,12 +26,12 @@ change alters results on purpose, accept the new snapshot in that same commit an
 minimum is the stable number). Run on a quiet machine: another benchmark or build running at
 the same time still skews results.
 
-| Metric    | What it is                                                                 |
-| --------- | -------------------------------------------------------------------------- |
-| `audit`   | One `audit()` call per corpus file, as the CLI does. The number to climb.  |
-| `yaml`    | `yaml.parseDocument` alone on every file: the floor under everything else. |
-| `startup` | `node dist/cli.js --version`: bundle load cost.                            |
-| `cli`     | The CLI on the corpus repo with the most workflow files.                   |
+| Metric    | What it is                                                                                                 |
+| --------- | ---------------------------------------------------------------------------------------------------------- |
+| `audit`   | One `audit()` call per corpus file, as the CLI does. The number to climb.                                  |
+| `yaml`    | `yaml.parseDocument` (the parser `src/yaml.ts` uses) alone on every file: the floor under everything else. |
+| `startup` | `node dist/cli.js --version`: bundle load cost.                                                            |
+| `cli`     | The CLI on the corpus repo with the most workflow files.                                                   |
 
 Timings only compare on the same machine; `bench:check` skips timing checks when
 `baseline.json` came from a different one. Regression limits: audit +10%, startup +25%,

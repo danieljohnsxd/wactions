@@ -213,8 +213,8 @@ importers:
         specifier: 7.1.1-rc
         version: 7.1.1-rc
       yaml:
-        specifier: 2.9.1
-        version: 2.9.1
+        specifier: 3.0.0-2
+        version: 3.0.0-2
 
 packages:
 
@@ -979,6 +979,11 @@ packages:
     engines: {node: '>= 14.6'}
     hasBin: true
 
+  yaml@3.0.0-2:
+    resolution: {integrity: sha512-dLh334ufQYzH6NPEb8DmieCSdb/CwTlWDDbLkuw4yIgdC3oRPCVfWUYrm0WP0blQ/8sJDecic47mY6Flypyzsw==}
+    engines: {node: ^20.19 || ^22.12 || >=24}
+    hasBin: true
+
   yuku@0.30.1:
     resolution: {integrity: sha512-qOjSCZGybW2hHsUJCXIaPl7L9nzg1ZOhZ4aedL5AqvXNCHe1jlvqYdoOCajoKhDvUy92NE8p28bV+U99w0rk2A==}
     engines: {node: '>=16.4.0'}
@@ -1487,6 +1492,8 @@ snapshots:
   verkit@0.5.0: {}
 
   yaml@2.9.1: {}
+
+  yaml@3.0.0-2: {}
 
   yuku@0.30.1:
     optionalDependencies:
