@@ -39,3 +39,7 @@ Thumbs.db
 .tmp/
 .temp/
 
+
+# Benchmark corpus (third-party workflows, fetched by `pnpm corpus`) and local-only bench output
+bench-data/corpus/
+bench-data/*.local.*

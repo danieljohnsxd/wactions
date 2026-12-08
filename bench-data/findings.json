@@ -1,0 +1,15 @@
+{
+  "total": 21225,
+  "sha256": "82b4815c2f3a3567c3716df5597bc8c53fb558a7817e3d094dd97cd898d9acab",
+  "byRule": {
+    "artipacked": 2141,
+    "dangerous-triggers": 713,
+    "excessive-permissions": 1079,
+    "github-env": 115,
+    "overprovisioned-secrets": 19,
+    "schema": 28,
+    "secrets-inherit": 824,
+    "template-injection": 1583,
+    "unpinned-uses": 14723
+  }
+}

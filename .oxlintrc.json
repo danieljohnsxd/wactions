@@ -14,7 +14,14 @@
   "env": {
     "builtin": true
   },
-  "ignorePatterns": ["dist/**", "node_modules/**", "pnpm-lock.yaml", "tests/fixtures/**"],
+  "ignorePatterns": [
+    ".tmp/**",
+    "bench-data/corpus/**",
+    "dist/**",
+    "node_modules/**",
+    "pnpm-lock.yaml",
+    "tests/fixtures/**"
+  ],
   "rules": {
     "typescript/no-non-null-assertion": "error",
     "typescript/no-namespace": "error",
@@ -142,6 +149,13 @@
         "import/no-cycle": "off",
         "unicorn/consistent-function-scoping": "off",
         "unicorn/no-array-sort": "off"
+      }
+    },
+    {
+      "files": ["scripts/**/*.ts"],
+      "rules": {
+        "typescript/no-unsafe-type-assertion": "off",
+        "no-await-in-loop": "off"
       }
     }
   ]

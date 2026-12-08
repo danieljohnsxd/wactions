@@ -1,0 +1,13 @@
+{
+  "commit": "d55b4b6",
+  "machine": "Apple M3 / node v24.21.0",
+  "files": 7190,
+  "repos": 455,
+  "auditMs": 10520.7,
+  "usPerFile": 1463.2,
+  "mbPerSecond": 5,
+  "yamlMs": 3915.3,
+  "coldStartMs": 41.4,
+  "cliRepo": "pytorch/pytorch",
+  "cliRepoMs": 432.6
+}

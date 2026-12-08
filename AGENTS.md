@@ -30,3 +30,13 @@ Conventions for this repo. Follow them for all changes.
 - `tests/audit_test.ts` covers each rule, fixes (idempotent, CRLF, comments kept) and the CLI.
 - Add a test with every rule or fix change. `tests/fixtures/` holds a deliberately vulnerable
   workflow; keep it vulnerable.
+
+## Performance
+
+- Read `docs/perf.md` before optimizing. The loop is: `pnpm bench:profile`, change, `pnpm test`,
+  `pnpm bench:check`, then `pnpm bench:accept` for a confirmed win, and a row in the experiment
+  log either way (rejected ideas included, so nobody rebuilds them).
+- `bench:check` fails if any finding on the pinned corpus changes. A perf change must leave
+  findings byte-identical; a rule change that moves them accepts the new snapshot in the same
+  commit and says why.
+- Never edit `bench-data/baseline.json` or `findings.json` by hand.

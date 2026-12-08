@@ -46,7 +46,12 @@
     "lint:fix": "oxlint --fix",
     "typecheck": "tsc",
     "test": "pnpm build && node --test 'tests/**/*_test.ts'",
-    "prepack": "pnpm build"
+    "prepack": "pnpm build",
+    "corpus": "node scripts/corpus.ts",
+    "bench": "pnpm build && node scripts/bench.ts",
+    "bench:check": "pnpm build && node scripts/bench.ts --check",
+    "bench:accept": "pnpm build && node scripts/bench.ts --save",
+    "bench:profile": "node scripts/profile.ts"
   },
   "devDependencies": {
     "@actions/expressions": "0.3.62",
