@@ -22,7 +22,9 @@ change alters results on purpose, accept the new snapshot in that same commit an
 `bench-data/findings.local.txt` holds the full list from the last run and
 `findings.accepted.local.txt` the last accepted one, so `diff` shows exactly what moved.
 
-**What is measured** (medians, one Node process):
+**What is measured** (best of n runs, one Node process; background load only adds time, so the
+minimum is the stable number). Run on a quiet machine: another benchmark or build running at
+the same time still skews results.
 
 | Metric    | What it is                                                                 |
 | --------- | -------------------------------------------------------------------------- |
@@ -37,10 +39,30 @@ cli +20%.
 
 ## Corpus
 
-`bench-data/corpus.json` pins each repository to a commit SHA, so numbers and findings are
-reproducible. Only names and SHAs are committed; the files are third-party and fetched by
-`pnpm corpus` (sparse, shallow, `.github/` only). `scripts/lib/corpus.ts` loads exactly the
-files the CLI would audit.
+`bench-data/corpus.json` pins 478 repositories to commit SHAs (5,015 files, 33 MB), so numbers
+and findings are reproducible. Only names, SHAs and file allowlists are committed; the files
+are third-party and fetched by `pnpm corpus` (sparse, shallow, `.github/` only).
+`scripts/lib/corpus.ts` loads exactly the files the CLI would audit, limited to a pin's
+`files` list when it has one.
+
+How it was chosen (Dec 2026), to stay comparable with the tools we track:
+
+1. **Start:** the top ~400 GitHub repos by stars plus the top 200 TypeScript repos that have
+   workflows, and the published compatibility sets: zizmor's `bench/run.py` workloads
+   (`python/cpython` and `grafana/grafana` at zizmor's SHAs, `woodruffw/gha-hazmat`) and
+   jactionlint's 24-repo parity list (`scripts/zizmor-diff/corpus.txt`, the `jdx/*` repos).
+   jactionlint's 1,109-repo run and Trail of Bits' 41k-workflow study publish no list.
+2. **Drop duplicates:** files identical to an earlier one once comments and blank lines are
+   ignored.
+3. **Cap generated files:** at most one gh-aw `*.lock.yml` per repo.
+4. **Cap big repos at 21 files,** always keeping each repo's largest file so the size tail
+   (the power law) survives; the rest are picked by a hash of the path.
+5. **Keep rare rules:** files with findings of a rule seen in fewer than 100 files are never
+   capped, so `schema`, `overprovisioned-secrets`, `github-env` and `insecure-commands` stay
+   exercised.
+
+The shape matches the full 7,190-file set: the top 1% / 5% / 10% of files take 23% / 44% / 56%
+of audit time.
 
 ## Where the time goes (baseline)
 
@@ -65,9 +87,13 @@ Status: **Adopted** (shipped), **Rejected** (built, measured, removed: do not re
 **Declined** (bounded below what it would cost), **Open** (not tried). Record before/after
 pairs from one run; never compare totals across rows.
 
-| Status  | Idea                                                                                                                    | Upper bound / result                                                           | Notes                                                                                                                                                                                                            |
-| ------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Adopted | Parse YAML once and hand the same `Document` to GitHub's schema reader (`src/schema.ts`)                                | audit 10,521 → 6,650 ms (−36.8%); pytorch CLI 433 → 317 ms; findings identical | Subclasses `YamlObjectReader` and swaps in our document, so `@actions/workflow-parser` stays pinned to an exact version. Parse keeps `keepSourceTokens` because the reader reads block-scalar headers from them. |
-| Open    | Skip GitHub's schema pass unless a cheap pre-check (unknown top-level keys, missing `jobs`/`runs-on`) suggests an error | up to ~15%                                                                     | Must keep `schema` findings identical.                                                                                                                                                                           |
-| Open    | Lexer-only (CST) model instead of `parseDocument` composition                                                           | part of the 70%                                                                | `compose-*` and `Node` allocation are ~10% of samples.                                                                                                                                                           |
-| Open    | Cache findings by content hash in the CLI                                                                               | repeat runs only                                                               | Agents rerun after each fix; most files are unchanged.                                                                                                                                                           |
+| Status   | Idea                                                                                                                                     | Upper bound / result                                                                                                                                                                  | Notes                                                                                                                                                                                                                                                                            |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Adopted  | Parse YAML once and hand the same `Document` to GitHub's schema reader (`src/schema.ts`)                                                 | audit 10,521 → 6,650 ms (−36.8%); pytorch CLI 433 → 317 ms; findings identical                                                                                                        | Subclasses `YamlObjectReader` and swaps in our document, so `@actions/workflow-parser` stays pinned to an exact version. Parse keeps `keepSourceTokens` because the reader reads block-scalar headers from them.                                                                 |
+| Open     | Skip GitHub's schema pass unless a cheap pre-check (unknown top-level keys, missing `jobs`/`runs-on`) suggests an error                  | up to ~15%                                                                                                                                                                            | Must keep `schema` findings identical.                                                                                                                                                                                                                                           |
+| Open     | Lexer-only (CST) model instead of `parseDocument` composition                                                                            | part of the 70%                                                                                                                                                                       | `compose-*` and `Node` allocation are ~10% of samples.                                                                                                                                                                                                                           |
+| Open     | Cache findings by content hash in the CLI                                                                                                | repeat runs only                                                                                                                                                                      | Agents rerun after each fix; most files are unchanged.                                                                                                                                                                                                                           |
+| Open     | Find why `openclaw/openclaw/.github/workflows/ci.yml` (462 KB) costs 0.92 ms/KB against a corpus mean of 0.21                            | ~4% of corpus time from one file                                                                                                                                                      | Likely super-linear work on very large files; `denoland/deno` `ci.generated.yml` (403 KB, 81 ms) is the healthy comparison.                                                                                                                                                      |
+| Open     | Replace `yaml` with `@amritk/yaml` 0.8.1 for the model, and feed GitHub's `readTemplate()` through our own `ObjectReader` over its nodes | Positioned parse 27× faster than `yaml.parseDocument` on the corpus (176 vs 4,819 ms, parser alone); identical JS values on every file and identical start offsets on all 1.47M nodes | Pre-alpha, one maintainer: pin exactly or vendor. Needs a multi-document check, and snapshot tests for parse-error messages (no corpus file has one). End offsets exclude the trailing newline that `yaml` includes. Also removes the private-field override in `src/schema.ts`. |
+| Open     | `yaml@3.0.0-2` (prerelease)                                                                                                              | 4.5× faster than 2.9.1, identical output                                                                                                                                              | Renames `doc.contents` to `doc.value` and uses native `instanceof`, so GitHub's reader (built on `yaml` 2) needs the same custom `ObjectReader`.                                                                                                                                 |
+| Declined | js-yaml 5, lightning-yaml, @visulima/yaml, @std/yaml, noyalib-wasm, tree-sitter-yaml                                                     | 53–54 corpus workflows throw ("deficient indentation"), values differ, or no offsets / slower                                                                                         | Survey and bench: Dec 2026. TanStack uses plain `yaml` 2.9.1.                                                                                                                                                                                                                    |

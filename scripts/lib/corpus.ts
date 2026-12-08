@@ -4,6 +4,8 @@ import { join } from "node:path";
 export interface Pin {
   repo: string;
   sha: string;
+  /** Paths within the repo to audit. Absent means every file the CLI would audit. */
+  files?: string[];
 }
 
 export interface Source {
@@ -37,7 +39,7 @@ export function repoDir(repo: string): string {
  */
 export function loadCorpus(): Source[] {
   const sources: Source[] = [];
-  for (const { repo } of pins()) {
+  for (const { repo, files: allow } of pins()) {
     const root = repoDir(repo);
     const github = join(root, ".github");
     if (!existsSync(github)) continue;
@@ -53,7 +55,9 @@ export function loadCorpus(): Source[] {
         files.push(join(d.parentPath, d.name).slice(root.length + 1));
       }
     }
+    const keep = allow === undefined ? undefined : new Set(allow);
     for (const f of [...new Set(files)].toSorted()) {
+      if (keep && !keep.has(f)) continue;
       sources.push({ path: `${repo}/${f}`, text: readFileSync(join(root, f), "utf8") });
     }
   }

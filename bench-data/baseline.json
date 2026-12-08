@@ -1,13 +1,13 @@
 {
-  "commit": "9a44c07",
+  "commit": "113606b",
   "machine": "Apple M3 / node v24.21.0",
-  "files": 7190,
-  "repos": 455,
-  "auditMs": 6918.1,
-  "usPerFile": 962.2,
+  "files": 5015,
+  "repos": 478,
+  "auditMs": 4351.7,
+  "usPerFile": 867.7,
   "mbPerSecond": 7.6,
-  "yamlMs": 3906.1,
-  "coldStartMs": 40.6,
-  "cliRepo": "pytorch/pytorch",
-  "cliRepoMs": 336.7
+  "yamlMs": 2375.6,
+  "coldStartMs": 36.1,
+  "cliRepo": "grafana/grafana",
+  "cliRepoMs": 126.7
 }

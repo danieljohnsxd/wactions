@@ -36,7 +36,7 @@ const { values } = parseArgs({
 
 const BASELINE = "bench-data/baseline.json";
 const FINDINGS = "bench-data/findings.json";
-/** Allowed slowdown before `bench:check` fails. Medians of several runs, so 10% is above noise. */
+/** Allowed slowdown before `bench:check` fails. Best-of-n timings, so 10% is above noise. */
 const TOLERANCE = { auditMs: 1.1, coldStartMs: 1.25, cliRepoMs: 1.2 };
 
 if (!existsSync(CORPUS_DIR)) {
@@ -66,15 +66,18 @@ const findings = {
 };
 
 // ---- timing ------------------------------------------------------------------
-const median = (xs: number[]) => xs.toSorted((a, b) => a - b)[Math.floor(xs.length / 2)] ?? 0;
+/**
+ * Best of n, in ms. The minimum is the least noisy single number: background load only ever
+ * adds time, so the fastest run is the closest to the code's true cost.
+ */
 const time = (n: number, f: () => void) => {
-  const xs: number[] = [];
+  let best = Infinity;
   for (let i = 0; i < n; i++) {
     const t = performance.now();
     f();
-    xs.push(performance.now() - t);
+    best = Math.min(best, performance.now() - t);
   }
-  return median(xs);
+  return best;
 };
 
 // One audit() call per file, as the CLI does. One warm-up pass first.

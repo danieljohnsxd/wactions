@@ -20,352 +20,39 @@
     "sha": "7657031ac01184afe2cb220f5ee3545573b5e843"
   },
   {
-    "repo": "AUTOMATIC1111/stable-diffusion-webui",
-    "sha": "82a973c04367123ae98bd9abdf80d9eda9b910e2"
-  },
-  {
-    "repo": "AdguardTeam/AdGuardHome",
-    "sha": "220696f39f6adcea7f890332bd3b07f25f37c631"
-  },
-  {
-    "repo": "Alishahryar1/free-claude-code",
-    "sha": "c75de5aef096828c8f7bf93b3155c9942cb279a0"
-  },
-  {
-    "repo": "Anduin2017/HowToCook",
-    "sha": "58c1b9af7900a9489c340bca39ef94a9a62314b1"
-  },
-  {
-    "repo": "AppFlowy-IO/AppFlowy",
-    "sha": "8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93"
-  },
-  {
-    "repo": "AykutSarac/jsoncrack.com",
-    "sha": "c30e379df2c35af5f7d6e81476acf329d3980598"
-  },
-  {
-    "repo": "BerriAI/litellm",
-    "sha": "c4373db2bd300fa871529f5b1def3ffe0561ab1d"
-  },
-  {
-    "repo": "BurntSushi/ripgrep",
-    "sha": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f"
-  },
-  {
-    "repo": "ByteByteGoHq/system-design-101",
-    "sha": "b28380a4710c5ec9638ec037d4168e288f334cba"
-  },
-  {
-    "repo": "Chalarangelo/30-seconds-of-code",
-    "sha": "bd756f8b2283a38560efe83cb30af38324d4e9e9"
-  },
-  {
-    "repo": "ChatGPTNextWeb/NextChat",
-    "sha": "1d3dc331512929a4b1d3e82354e72acce33b5c7a"
-  },
-  {
-    "repo": "CherryHQ/cherry-studio",
-    "sha": "099be8a396ca85a395157bd0e1cf60350b41fd1d"
-  },
-  {
-    "repo": "ChrisTitusTech/winutil",
-    "sha": "b1b01a53c6251930d719935ecd84e0eaf318669e"
-  },
-  {
-    "repo": "ChromeDevTools/chrome-devtools-mcp",
-    "sha": "df9c2410fd016eb67514afb07f5b2d8c548b6cc7"
-  },
-  {
-    "repo": "Comfy-Org/ComfyUI",
-    "sha": "58273d2439ecefee61d35f13da213f08113678e8"
-  },
-  {
-    "repo": "ComposioHQ/awesome-claude-skills",
-    "sha": "be2a406907dbc61b73e6827ded415c96139d13a2"
-  },
-  {
-    "repo": "CopilotKit/CopilotKit",
-    "sha": "90b3777d06aadcd372806843d211fc79424e4fba"
-  },
-  {
-    "repo": "Crosstalk-Solutions/project-nomad",
-    "sha": "b53d07f586a65b5e038dbad5c05048790d499c1e"
-  },
-  {
-    "repo": "CyC2018/CS-Notes",
-    "sha": "fee5d2f7394c75bd5fb61b110c05a12a1b64c30c"
-  },
-  {
-    "repo": "D4Vinci/Scrapling",
-    "sha": "d36a41dcd85902b546d896a5497804ee33f1ff8f"
-  },
-  {
-    "repo": "DIYgod/RSSHub",
-    "sha": "54b31f3f599d818aae1faa80d7e2df0aeeb2a2e5"
-  },
-  {
-    "repo": "DayuanJiang/next-ai-draw-io",
-    "sha": "0fcab5ced87a1f2cf702a287146ab5a7385313ea"
-  },
-  {
-    "repo": "DefinitelyTyped/DefinitelyTyped",
-    "sha": "7dcd3a3dee45cd49f752e47c69a336c4e1cc110a"
-  },
-  {
-    "repo": "DietrichGebert/ponytail",
-    "sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
-  },
-  {
-    "repo": "Dokploy/dokploy",
-    "sha": "3393476934b2e7ac0754b1180d655c46972e72da"
-  },
-  {
-    "repo": "DopplerHQ/awesome-interview-questions",
-    "sha": "bcb0c90a0ab3c495857ca9ea63f367e68848346c"
-  },
-  {
-    "repo": "Ebony-Vinyl/dsh-our-free-model",
-    "sha": "80a430b3e75a70beb0f021fd23ff245fa2c07450"
-  },
-  {
-    "repo": "EbookFoundation/free-programming-books",
-    "sha": "ea3ddd6db19fb96cbafe67fc3f8b189ae76cac8e"
-  },
-  {
-    "repo": "Egonex-AI/Understand-Anything",
-    "sha": "772c02e7e29f686adeb863a6424ad34d119bc8bc"
-  },
-  {
-    "repo": "Eugeny/tabby",
-    "sha": "4f0654da4b95ed5b68a34abd09e15d268535c82d"
-  },
-  {
-    "repo": "Fission-AI/OpenSpec",
-    "sha": "7413e4142d8e1639f03dd718f654b771cc2b874d"
-  },
-  {
-    "repo": "FlowiseAI/Flowise",
-    "sha": "9291856d1ea4a4ceea9f8fef8ce14f4f6c81e8eb"
-  },
-  {
-    "repo": "FoundationAgents/MetaGPT",
-    "sha": "11cdf466d042aece04fc6cfd13b28e1a70341b1f"
-  },
-  {
-    "repo": "FuelLabs/fuels-ts",
-    "sha": "cf60741cd11ca56a46c131bed17f0afd9dee2094"
-  },
-  {
-    "repo": "FuelLabs/sway",
-    "sha": "d449927012a6d7bf748b268232c03d016965d1c6"
-  },
-  {
-    "repo": "Gathin23/cleanyourtv",
-    "sha": "e48b61303a96f5b1af30b9b879355d3d8863c72a"
-  },
-  {
-    "repo": "Genymobile/scrcpy",
-    "sha": "c939183a7cdca4599cee337e60bc0e147b6c9828"
-  },
-  {
-    "repo": "Graphify-Labs/graphify",
-    "sha": "b2d70c5cfb1c125f26d323da933844a23802487d"
-  },
-  {
-    "repo": "HKUDS/CLI-Anything",
-    "sha": "34f519533bc175d2fe287ab8316b0dd99bb9cc43"
-  },
-  {
-    "repo": "HKUDS/DeepTutor",
-    "sha": "2f3eada2f7e756d8ff1efa0045722357b6ecd3a6"
-  },
-  {
-    "repo": "Hack-with-Github/Awesome-Hacking",
-    "sha": "440486fd08b0a0d9ad9a041a0bb234dcdf65dee2"
-  },
-  {
-    "repo": "HeyPuter/puter",
-    "sha": "4e36619aef742e5e3f1052b6fa502d6f856d5e61"
-  },
-  {
-    "repo": "Infisical/infisical",
-    "sha": "e3340ec936d23b5785ab360ada1cd018a16172cf"
-  },
-  {
-    "repo": "ItzCrazyKns/Vane",
-    "sha": "81b04e803e4b286f5be6b4a937d4d5904542b298"
-  },
-  {
-    "repo": "JCodesMore/ai-website-cloner-template",
-    "sha": "14085f8ba2a15b5e7f509c78dfc4017dbbfced6d"
-  },
-  {
-    "repo": "JuliusBrussee/caveman",
-    "sha": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
-  },
-  {
-    "repo": "KeygraphHQ/shannon",
-    "sha": "ccd96a286f635c6d1d7ccab1e353f7146ed81fc0"
-  },
-  {
-    "repo": "Kong/insomnia",
-    "sha": "524e093bdfa616d6e3f4ba817937e207c4b1b3ef"
-  },
-  {
-    "repo": "LadybirdBrowser/ladybird",
-    "sha": "158a4ad0ebaa67eabfd2cb9b258d3309566e81f1"
-  },
-  {
-    "repo": "Leonxlnx/taste-skill",
-    "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0"
-  },
-  {
-    "repo": "LibreChat-AI/LibreChat",
-    "sha": "7b580c48848bfefd26d5777eb8cd1ca87f8ac9d9"
-  },
-  {
-    "repo": "Mintplex-Labs/anything-llm",
-    "sha": "6addb45d6659a573e35d7b33794d2e9e81c7e0ba"
-  },
-  {
-    "repo": "MisterBooo/LeetCodeAnimation",
-    "sha": "e853d7a5a893292b9d4636c78c080daf11552c81"
-  },
-  {
-    "repo": "MunGell/awesome-for-beginners",
-    "sha": "f7305759152e612c4f77bc373b04f2a700669741"
-  },
-  {
-    "repo": "NationalSecurityAgency/ghidra",
-    "sha": "22a486da46cb5c5a5404e2264c3fbc6e0e36b76e"
-  },
-  {
-    "repo": "NervJS/taro",
-    "sha": "e4296978c80b41c72fb2b99b64580059592cdaa2"
-  },
-  {
-    "repo": "NousResearch/hermes-agent",
-    "sha": "6f87f5263d215034a1d442ba361e43c64a393264"
-  },
-  {
-    "repo": "Nutlope/hallmark",
-    "sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
-  },
-  {
-    "repo": "OpenCut-app/OpenCut",
-    "sha": "e668010778568641babef2cc40be4703ae6916d6"
-  },
-  {
-    "repo": "OpenHands/OpenHands",
-    "sha": "866c20e347267c5b05ecd728d549fd99e799a716"
-  },
-  {
-    "repo": "OpenMontageInc/OpenMontage",
-    "sha": "4b5c6d96a37d0e271737e51ba7e1ec4627eb5957"
-  },
-  {
-    "repo": "PKUFlyingPig/cs-self-learning",
-    "sha": "2c591834a1e4101e2e7579dc7f49bdeb4a6153a2"
-  },
-  {
-    "repo": "PaddlePaddle/PaddleOCR",
-    "sha": "5cf92330404ea5860077b488557bdce2268e980e"
-  },
-  {
-    "repo": "Panniantong/Agent-Reach",
-    "sha": "8d9ecc1f5521fe7d223cde782aaa4005695e2671"
-  },
-  {
-    "repo": "RSSNext/Folo",
-    "sha": "aeb683e31680039796791675b79ebe0d2401e362"
-  },
-  {
-    "repo": "Raphire/Win11Debloat",
-    "sha": "a4549167bbae9729d57a49643cfc4dca9f64e009"
-  },
-  {
-    "repo": "RocketChat/Rocket.Chat",
-    "sha": "cf64ba109c878dc25a109e7b67948e10c88b8224"
-  },
-  {
-    "repo": "Shubhamsaboo/awesome-llm-apps",
-    "sha": "6927eee5c8d460b17bf44c05915d15ca9bd94098"
-  },
-  {
-    "repo": "SigNoz/signoz",
-    "sha": "2c2532a98a8257a05c1c5bc60cd8540e4914af20"
-  },
-  {
-    "repo": "Significant-Gravitas/AutoGPT",
-    "sha": "835eab3dfedacd392c73bd48cbdee6ef4187d926"
-  },
-  {
-    "repo": "Snailclimb/JavaGuide",
-    "sha": "ac89ada9fe70b922d5e422b8cdc3ddfe1c15e06d"
-  },
-  {
-    "repo": "Stirling-Tools/Stirling-PDF",
-    "sha": "6b95ffabaff8cece3d7fb57ae2725c91bbcbe9a7"
-  },
-  {
-    "repo": "THU-MAIC/OpenMAIC",
-    "sha": "8cd1f0f759e4dcb0e48f6c786ac4968d62340ad2"
-  },
-  {
-    "repo": "TanStack/query",
-    "sha": "e5e5f4d807f3a1c47924ad8fc2afa9c0d8207881"
-  },
-  {
-    "repo": "TauricResearch/TradingAgents",
-    "sha": "647ae8b7dde9571767a466cae08fe4290ef58f22"
-  },
-  {
-    "repo": "TheAlgorithms/Java",
-    "sha": "242d0f88dcf281cfd9eadfc7356b112fa577c2fd"
-  },
-  {
-    "repo": "TheAlgorithms/Python",
-    "sha": "9059f70e80e3be3c987b9e7c20d63f5053b0d440"
-  },
-  {
-    "repo": "TriliumNext/Trilium",
-    "sha": "6c82297e0623dc43a8dec565db47c325d92e8d20"
-  },
-  {
-    "repo": "TryGhost/Ghost",
-    "sha": "71084d685d7909ae1d6c935a61237a466b83424f"
-  },
-  {
-    "repo": "Twigpine/openclaude",
-    "sha": "be214d9480400f18c1ea19efa6e1349d0ef495d9"
-  },
-  {
-    "repo": "Yeachan-Heo/oh-my-claudecode",
-    "sha": "a1ae209c28689111e35f71886a04f4ebf61d3188"
-  },
-  {
-    "repo": "Yeachan-Heo/oh-my-codex",
-    "sha": "0ab46ff73ab6c828fac9b723e532f9a13c79b635"
-  },
-  {
-    "repo": "Z4nzu/hackingtool",
-    "sha": "0bd4a71553e6c8db5a33fe3dc52f30b2b732a4ce"
-  },
-  {
-    "repo": "ZhuLinsen/daily_stock_analysis",
-    "sha": "c170cf1fdf4e187b01f6a11aa92bde2d778de99f"
-  },
-  {
-    "repo": "ZuodaoTech/everyone-can-use-english",
-    "sha": "3d799132046993eade5a364ddd1e557906854eda"
-  },
-  {
     "repo": "abhigyanpatwari/GitNexus",
-    "sha": "c6b2db806a50f577a6f37b4df2ee7f53cb5d83a2"
+    "sha": "c6b2db806a50f577a6f37b4df2ee7f53cb5d83a2",
+    "files": [
+      ".github/actions/require-agent-release-evidence/action.yml",
+      ".github/actions/setup-gitnexus/action.yml",
+      ".github/workflows/build-tree-sitter-prebuilds.yml",
+      ".github/workflows/ci-e2e.yml",
+      ".github/workflows/ci-report.yml",
+      ".github/workflows/ci-tests.yml",
+      ".github/workflows/claude.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/docker.yml",
+      ".github/workflows/gitleaks.yml",
+      ".github/workflows/gitnexus-review-agent.yml",
+      ".github/workflows/gitnexus-skill-evolution.yml",
+      ".github/workflows/grammar-update-monitor.yml",
+      ".github/workflows/pr-autofix-apply.yml",
+      ".github/workflows/proposal-evaluation.yml",
+      ".github/workflows/publish.yml",
+      ".github/workflows/scorecard.yml",
+      ".github/workflows/skill-sync.yml",
+      ".github/workflows/sonarqube-analysis.yml",
+      ".github/workflows/test-scenario-map.yml",
+      ".github/workflows/triage-sweep.yml"
+    ]
   },
   {
     "repo": "addyosmani/agent-skills",
     "sha": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+  },
+  {
+    "repo": "AdguardTeam/AdGuardHome",
+    "sha": "220696f39f6adcea7f890332bd3b07f25f37c631"
   },
   {
     "repo": "affaan-m/ECC",
@@ -392,6 +79,14 @@
     "sha": "9506629ed003a561c6627735480cce4994244bb4"
   },
   {
+    "repo": "Alishahryar1/free-claude-code",
+    "sha": "c75de5aef096828c8f7bf93b3155c9942cb279a0"
+  },
+  {
+    "repo": "Anduin2017/HowToCook",
+    "sha": "58c1b9af7900a9489c340bca39ef94a9a62314b1"
+  },
+  {
     "repo": "angular/angular",
     "sha": "b44cba0112e87a312767c322264ed9022662d91f"
   },
@@ -401,11 +96,57 @@
   },
   {
     "repo": "anomalyco/opencode",
-    "sha": "769bf6bef91fc554cabf0766f09725f19bbbe44a"
+    "sha": "769bf6bef91fc554cabf0766f09725f19bbbe44a",
+    "files": [
+      ".github/actions/prefetch-ghostty/action.yml",
+      ".github/actions/setup-bun/action.yml",
+      ".github/release/download/action.yml",
+      ".github/release/upload/action.yml",
+      ".github/workflows/bot-nix-hashes.yml",
+      ".github/workflows/check-cli-rs.yml",
+      ".github/workflows/check-process-daemon.yml",
+      ".github/workflows/check-test.yml",
+      ".github/workflows/check.yml",
+      ".github/workflows/deploy-files.yml",
+      ".github/workflows/deploy-site.yml",
+      ".github/workflows/deploy-update.yml",
+      ".github/workflows/deploy.yml",
+      ".github/workflows/release-cli-rs.yml",
+      ".github/workflows/release-process-daemon.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/triage-close-linked.yml",
+      ".github/workflows/triage-compliance-close.yml",
+      ".github/workflows/triage-contributor.yml",
+      ".github/workflows/triage-pr-standards.yml",
+      ".github/workflows/triage-slop.yml"
+    ]
   },
   {
     "repo": "ant-design/ant-design",
-    "sha": "cbcc26bf6812012f949e64a5e71c4d14e7198586"
+    "sha": "cbcc26bf6812012f949e64a5e71c4d14e7198586",
+    "files": [
+      ".github/workflows/issue-check-inactive.yml",
+      ".github/workflows/issue-close-require.yml",
+      ".github/workflows/issue-inactivity-reminder.yml",
+      ".github/workflows/issue-labeled.yml",
+      ".github/workflows/issue-schedule.yml",
+      ".github/workflows/mock-project-build.yml",
+      ".github/workflows/pkg.pr.new.yml",
+      ".github/workflows/pr-auto-merge.yml",
+      ".github/workflows/pr-check-merge.yml",
+      ".github/workflows/pr-contributor-welcome.yml",
+      ".github/workflows/pr-open-check.yml",
+      ".github/workflows/preview-build.yml",
+      ".github/workflows/preview-deploy.yml",
+      ".github/workflows/preview-start.yml",
+      ".github/workflows/release-dingtalk.yml",
+      ".github/workflows/release-x.yml",
+      ".github/workflows/size-limit.yml",
+      ".github/workflows/upgrade-deps.yml",
+      ".github/workflows/verify-files-modify.yml",
+      ".github/workflows/verify-package-version.yml",
+      ".github/workflows/visual-regression-persist-start.yml"
+    ]
   },
   {
     "repo": "ant-design/ant-design-pro",
@@ -429,19 +170,122 @@
   },
   {
     "repo": "apache/superset",
-    "sha": "1edcd9743f9d14ddb04283263b02b143193c8d62"
+    "sha": "1edcd9743f9d14ddb04283263b02b143193c8d62",
+    "files": [
+      ".github/actions/change-detector/action.yml",
+      ".github/workflows/backfill-translations.yml",
+      ".github/workflows/check-db-migration-confict.yml",
+      ".github/workflows/dependabot-auto-approve.yml",
+      ".github/workflows/docker.yml",
+      ".github/workflows/embedded-sdk-release.yml",
+      ".github/workflows/hold-label-ci-gate.yml",
+      ".github/workflows/python-nightly-canary.yml",
+      ".github/workflows/superset-docs-deploy.yml",
+      ".github/workflows/superset-e2e.yml",
+      ".github/workflows/superset-extensions-cli.yml",
+      ".github/workflows/superset-frontend.yml",
+      ".github/workflows/superset-helm-lint-test.yml",
+      ".github/workflows/superset-python-unittest.yml",
+      ".github/workflows/superset-websocket.yml",
+      ".github/workflows/sync-translation-catalogs.yml",
+      ".github/workflows/tag-release.yml",
+      ".github/workflows/tech-debt.yml",
+      ".github/workflows/update-country-maps.yml",
+      ".github/workflows/versioning-testcontainers.yml",
+      ".github/workflows/wiki-labeler-trigger.yml"
+    ]
+  },
+  {
+    "repo": "AppFlowy-IO/AppFlowy",
+    "sha": "8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93"
   },
   {
     "repo": "appsmithorg/appsmith",
-    "sha": "7b15245dca04a683ca0e4058ebe4129d4bcf6676"
+    "sha": "7b15245dca04a683ca0e4058ebe4129d4bcf6676",
+    "files": [
+      ".github/actions/setup-server-java/action.yml",
+      ".github/workflows/build-client-server-count.yml",
+      ".github/workflows/build-client-server.yml",
+      ".github/workflows/build-docker-image.yml",
+      ".github/workflows/ci-test-custom-script.yml",
+      ".github/workflows/ci-test-limited-with-count.yml",
+      ".github/workflows/ci-test-limited.yml",
+      ".github/workflows/cleanup-dp.yml",
+      ".github/workflows/copy-labels.yml",
+      ".github/workflows/docker-base-image.yml",
+      ".github/workflows/external-pr-state.yml",
+      ".github/workflows/ghcr-citest-retention.yml",
+      ".github/workflows/github-release.yml",
+      ".github/workflows/helm-unittest.yml",
+      ".github/workflows/integration-tests-command.yml",
+      ".github/workflows/mastermind-labeler.yml",
+      ".github/workflows/merge-gate.yml",
+      ".github/workflows/on-demand-build-docker-image-deploy-preview.yml",
+      ".github/workflows/playwright-e2e.yml",
+      ".github/workflows/quality-checks.yml",
+      ".github/workflows/rts-build.yml",
+      ".github/workflows/server-build.yml",
+      ".github/workflows/sync-release-to-pg.yml",
+      ".github/workflows/test-storybook.yml"
+    ]
   },
   {
     "repo": "appwrite/appwrite",
-    "sha": "eca6cdc9978da513b58e83479d923ef788fa6f7f"
+    "sha": "eca6cdc9978da513b58e83479d923ef788fa6f7f",
+    "files": [
+      ".github/actions/images/action.yml",
+      ".github/workflows/ai-moderator.yml",
+      ".github/workflows/auto-label-issue.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/cleanup-cache.yml",
+      ".github/workflows/codeql-analysis.yml",
+      ".github/workflows/console-production.yml",
+      ".github/workflows/console-snippets-qa-ios.yml",
+      ".github/workflows/console-snippets-qa-server.yml",
+      ".github/workflows/console-snippets-qa-web.yml",
+      ".github/workflows/console-staging.yml",
+      ".github/workflows/console.yml",
+      ".github/workflows/crates.yml",
+      ".github/workflows/extension.yml",
+      ".github/workflows/mirror-redirect.yml",
+      ".github/workflows/nightly.yml",
+      ".github/workflows/publish.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/security-scan.yml",
+      ".github/workflows/split.yml",
+      ".github/workflows/stale.yml"
+    ]
   },
   {
     "repo": "astral-sh/uv",
-    "sha": "bb710c9be5cf80211b8d19065534bbc437471993"
+    "sha": "bb710c9be5cf80211b8d19065534bbc437471993",
+    "files": [
+      ".github/actions/setup-uv-toolchain/action.yml",
+      ".github/workflows/ai-policy.yml",
+      ".github/workflows/build-docker.yml",
+      ".github/workflows/build-release-binaries.yml",
+      ".github/workflows/check-lint.yml",
+      ".github/workflows/check-publish.yml",
+      ".github/workflows/import-codspeed-profiles.yml",
+      ".github/workflows/issue-triage.yml",
+      ".github/workflows/plan.yml",
+      ".github/workflows/publish-crates.yml",
+      ".github/workflows/publish-docker-image.yml",
+      ".github/workflows/publish-versions.yml",
+      ".github/workflows/pull-request-labels.yml",
+      ".github/workflows/sync-uv-dev.yml",
+      ".github/workflows/sync-uv-security.yml",
+      ".github/workflows/test-ecosystem.yml",
+      ".github/workflows/test-integration.yml",
+      ".github/workflows/test-system.yml",
+      ".github/workflows/test-windows-trampolines.yml",
+      ".github/workflows/update-issue-context.yml",
+      ".github/workflows/update-pull-request-parent.yml"
+    ]
+  },
+  {
+    "repo": "AUTOMATIC1111/stable-diffusion-webui",
+    "sha": "82a973c04367123ae98bd9abdf80d9eda9b910e2"
   },
   {
     "repo": "avelino/awesome-go",
@@ -456,12 +300,39 @@
     "sha": "a4335cffce3664fbbd2731f6f7f376972641a3d8"
   },
   {
+    "repo": "AykutSarac/jsoncrack.com",
+    "sha": "c30e379df2c35af5f7d6e81476acf329d3980598"
+  },
+  {
     "repo": "babel/babel",
     "sha": "8c91b34b1529cad3b2c9307099135d8f788c928f"
   },
   {
     "repo": "backstage/backstage",
-    "sha": "39fefc2c82ab13d70aa47ecb86f8a0fb33e6f58c"
+    "sha": "39fefc2c82ab13d70aa47ecb86f8a0fb33e6f58c",
+    "files": [
+      ".github/workflows/api-breaking-changes-comment.yml",
+      ".github/workflows/automate_merge_message.yml",
+      ".github/workflows/automate_stale.yml",
+      ".github/workflows/automate_yarn-lock-changes.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/cron.yml",
+      ".github/workflows/deploy_docker-image.yml",
+      ".github/workflows/deploy_packages.yml",
+      ".github/workflows/scorecard.yml",
+      ".github/workflows/sync_bui-docs.yml",
+      ".github/workflows/sync_patch-release.yml",
+      ".github/workflows/sync_renovate-changesets.yml",
+      ".github/workflows/sync_snyk-github-issues.yml",
+      ".github/workflows/sync_version-packages.yml",
+      ".github/workflows/verify_docs-quality.yml",
+      ".github/workflows/verify_e2e-linux-noop.yml",
+      ".github/workflows/verify_e2e-techdocs.yml",
+      ".github/workflows/verify_e2e-windows-noop.yml",
+      ".github/workflows/verify_fossa.yml",
+      ".github/workflows/verify_lockfile.yml",
+      ".github/workflows/verify_microsite_accessibility-noop.yml"
+    ]
   },
   {
     "repo": "balena-io/etcher",
@@ -470,6 +341,33 @@
   {
     "repo": "base/node",
     "sha": "36cedd9185512d8664721ab3fd89381ddd0fcd97"
+  },
+  {
+    "repo": "BerriAI/litellm",
+    "sha": "c4373db2bd300fa871529f5b1def3ffe0561ab1d",
+    "files": [
+      ".github/actions/cache-go-build/action.yml",
+      ".github/workflows/auto-close-duplicates.yml",
+      ".github/workflows/breaking-change-advisory.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/fips-scan.yml",
+      ".github/workflows/guard-fork-dependencies.yml",
+      ".github/workflows/image-scan.yml",
+      ".github/workflows/interactions-spec-canary.yml",
+      ".github/workflows/issue_fixed_comment.yml",
+      ".github/workflows/issue_label_sync.yml",
+      ".github/workflows/mutation-test.yml",
+      ".github/workflows/oss-pr-file-cap.yml",
+      ".github/workflows/osv-scan.yml",
+      ".github/workflows/publish-lint-base-counts.yml",
+      ".github/workflows/root-entry-limit.yml",
+      ".github/workflows/scorecard.yml",
+      ".github/workflows/spend-logs-guard.yml",
+      ".github/workflows/test-e2e-redis-chaos.yml",
+      ".github/workflows/test-rust.yml",
+      ".github/workflows/test-terraform-provider.yml",
+      ".github/workflows/test-unit.yml"
+    ]
   },
   {
     "repo": "bilawalsidhu/gods-eye-view",
@@ -493,7 +391,30 @@
   },
   {
     "repo": "boykopovar/AnyPS5",
-    "sha": "9ff1e741e48334195b75acf459390faa8acae3ce"
+    "sha": "9ff1e741e48334195b75acf459390faa8acae3ce",
+    "files": [
+      ".github/workflows/bug-report-tools.yml",
+      ".github/workflows/build.yml",
+      ".github/workflows/conflict-label-pr.yml",
+      ".github/workflows/conflict-label.yml",
+      ".github/workflows/conventions.yml",
+      ".github/workflows/emscripten-libraries.yml",
+      ".github/workflows/fix-label.yml",
+      ".github/workflows/input-mapper.yml",
+      ".github/workflows/labels.yml",
+      ".github/workflows/pages-progress.yml",
+      ".github/workflows/pages.yml",
+      ".github/workflows/pr-intake.yml",
+      ".github/workflows/pr-labels.yml",
+      ".github/workflows/pr-ready.yml",
+      ".github/workflows/pr-unchanged.yml",
+      ".github/workflows/progress-comment.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/sanitizers.yml",
+      ".github/workflows/stale-conflicts.yml",
+      ".github/workflows/web-release-tools.yml",
+      ".github/workflows/windows-msys2.yml"
+    ]
   },
   {
     "repo": "bradtraversy/design-resources-for-developers",
@@ -508,16 +429,47 @@
     "sha": "51b3cf3062e88fb3aec5223ef8ec6e47bf58dac9"
   },
   {
+    "repo": "BurntSushi/ripgrep",
+    "sha": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f"
+  },
+  {
     "repo": "byoungd/up",
     "sha": "dc69fc88bf323c1bd789f8f9a1a77e1b59c1914c"
   },
   {
-    "repo": "bytedance/UI-TARS-desktop",
-    "sha": "3ac2cb8d946d78d5ff92ad17b318eaafa18c178c"
+    "repo": "ByteByteGoHq/system-design-101",
+    "sha": "b28380a4710c5ec9638ec037d4168e288f334cba"
   },
   {
     "repo": "bytedance/deer-flow",
-    "sha": "9ecc73c9926efc44bf28cca2e97f516d151d3014"
+    "sha": "9ecc73c9926efc44bf28cca2e97f516d151d3014",
+    "files": [
+      ".github/workflows/backend-benchmark-tests.yml",
+      ".github/workflows/backend-blocking-io-tests.yml",
+      ".github/workflows/backend-unit-tests.yml",
+      ".github/workflows/backend-windows-live-policy.yml",
+      ".github/workflows/bundled-extension-tests.yml",
+      ".github/workflows/chart.yaml",
+      ".github/workflows/container.yaml",
+      ".github/workflows/e2e-tests.yml",
+      ".github/workflows/extension-package-check.yml",
+      ".github/workflows/frontend-unit-tests.yml",
+      ".github/workflows/jev-plugin-package.yml",
+      ".github/workflows/label-sync.yml",
+      ".github/workflows/lark-cli-images.yaml",
+      ".github/workflows/lint-check.yml",
+      ".github/workflows/replay-e2e.yml",
+      ".github/workflows/sandbox-image-smoke.yml",
+      ".github/workflows/sandbox-network-proxy-image.yaml",
+      ".github/workflows/skill-review-ci.yml",
+      ".github/workflows/stale.yml",
+      ".github/workflows/triage.yml",
+      ".github/workflows/website-deploy.yml"
+    ]
+  },
+  {
+    "repo": "bytedance/UI-TARS-desktop",
+    "sha": "3ac2cb8d946d78d5ff92ad17b318eaafa18c178c"
   },
   {
     "repo": "caddyserver/caddy",
@@ -525,7 +477,32 @@
   },
   {
     "repo": "calcom/cal.diy",
-    "sha": "ae027bb70e694e2d2c44569f398d6cbcee0389b1"
+    "sha": "ae027bb70e694e2d2c44569f398d6cbcee0389b1",
+    "files": [
+      ".github/workflows/api-v2-production-build.yml",
+      ".github/workflows/api-v2-unit-tests.yml",
+      ".github/workflows/check-prisma-migrations.yml",
+      ".github/workflows/cleanup.yml",
+      ".github/workflows/cron-scheduleEmailReminders.yml",
+      ".github/workflows/cron-stale-issue.yml",
+      ".github/workflows/draft-release.yml",
+      ".github/workflows/e2e-api-v2.yml",
+      ".github/workflows/e2e-embed-react.yml",
+      ".github/workflows/e2e.yml",
+      ".github/workflows/i18n.yml",
+      ".github/workflows/labeler.yml",
+      ".github/workflows/lint.yml",
+      ".github/workflows/merge-reports.yml",
+      ".github/workflows/nextjs-bundle-analysis-annotation.yml",
+      ".github/workflows/nextjs-bundle-analysis.yml",
+      ".github/workflows/on-changes-requested.yml",
+      ".github/workflows/pr-welcome-bot.yml",
+      ".github/workflows/pr.yml",
+      ".github/workflows/publish-report.yml",
+      ".github/workflows/re-draft.yml",
+      ".github/workflows/run-ci.yml",
+      ".github/workflows/security-audit.yml"
+    ]
   },
   {
     "repo": "can1357/oh-my-pi",
@@ -533,7 +510,30 @@
   },
   {
     "repo": "career-ops-hq/career-ops",
-    "sha": "f98f544f46711d41180df2ebcebb74cfb568fd6c"
+    "sha": "f98f544f46711d41180df2ebcebb74cfb568fd6c",
+    "files": [
+      ".github/workflows/auto-triage-scan-output.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/copilot-setup-steps.yml",
+      ".github/workflows/dependency-review.yml",
+      ".github/workflows/depends-on.yml",
+      ".github/workflows/direction-gate.yml",
+      ".github/workflows/employers-validate.yml",
+      ".github/workflows/gfi-claims.yml",
+      ".github/workflows/gfi-handoff.yml",
+      ".github/workflows/gh-events-feed.yml",
+      ".github/workflows/labeler.yml",
+      ".github/workflows/ledger-bot.yml",
+      ".github/workflows/no-user-data.yml",
+      ".github/workflows/pr-adoption.yml",
+      ".github/workflows/pr-triage.yml",
+      ".github/workflows/readme-badges.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/signature-ci.yml",
+      ".github/workflows/template-registry-validate.yml",
+      ".github/workflows/test.yml",
+      ".github/workflows/web-ci.yml"
+    ]
   },
   {
     "repo": "cathrynlavery/diagram-design",
@@ -544,24 +544,113 @@
     "sha": "bd53eb48f839bf18146778399f303eb1f11d0bea"
   },
   {
+    "repo": "Chalarangelo/30-seconds-of-code",
+    "sha": "bd756f8b2283a38560efe83cb30af38324d4e9e9"
+  },
+  {
     "repo": "chartjs/Chart.js",
     "sha": "027cc91d6ef936d545bb4eb630aecf298240c02a"
   },
   {
+    "repo": "ChatGPTNextWeb/NextChat",
+    "sha": "1d3dc331512929a4b1d3e82354e72acce33b5c7a"
+  },
+  {
     "repo": "cheaper-inference/OmniRoute",
-    "sha": "409bc84637968e07e986c5d3dd92de8b643e0835"
+    "sha": "409bc84637968e07e986c5d3dd92de8b643e0835",
+    "files": [
+      ".github/workflows/antigravity-go-tls-ci.yml",
+      ".github/workflows/build.yml",
+      ".github/workflows/cancel-closed-pr-runs.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/claude.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/deploy-vps.yml",
+      ".github/workflows/docker-candidate-image.yml",
+      ".github/workflows/docker-org-mirror.yml",
+      ".github/workflows/docker-publish.yml",
+      ".github/workflows/electron-release.yml",
+      ".github/workflows/i18n-mirror-refresh.yml",
+      ".github/workflows/nightly-basepath-build.yml",
+      ".github/workflows/nightly-llm-security.yml",
+      ".github/workflows/nightly-release-green.yml",
+      ".github/workflows/nightly-v4-build.yml",
+      ".github/workflows/opencode-plugin-ci.yml",
+      ".github/workflows/opencode-provider-ci.yml",
+      ".github/workflows/preview-artifact.yml",
+      ".github/workflows/release-acceptance.yml",
+      ".github/workflows/scorecard.yml"
+    ]
   },
   {
     "repo": "chenglou/pretext",
     "sha": "6ed1edd294698374ab2fb0d3eb36276527084879"
   },
   {
+    "repo": "CherryHQ/cherry-studio",
+    "sha": "099be8a396ca85a395157bd0e1cf60350b41fd1d",
+    "files": [
+      ".github/actions/setup-validation/action.yml",
+      ".github/workflows/auto-release-build.yml",
+      ".github/workflows/auto-update-catalog.yml",
+      ".github/workflows/backport-release-fixes.yml",
+      ".github/workflows/ci-cancel-closed-pr.yml",
+      ".github/workflows/ci-metrics.yml",
+      ".github/workflows/ci-rerun-on-base-change.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/claude.yml",
+      ".github/workflows/deploy-release-sync-scf.yml",
+      ".github/workflows/e2e-regression-test.yml",
+      ".github/workflows/nightly-build.yml",
+      ".github/workflows/nightly-ci-repair.yml",
+      ".github/workflows/preview-release.yml",
+      ".github/workflows/qa-ondemand.yml",
+      ".github/workflows/release-packages.yml",
+      ".github/workflows/release-target.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/snapshot.yml",
+      ".github/workflows/sync-registry-data.yml",
+      ".github/workflows/website-docs.yml"
+    ]
+  },
+  {
     "repo": "chrislgarry/Apollo-11",
     "sha": "d2474c779319edc653d745d397222b99431ca57f"
   },
   {
+    "repo": "ChrisTitusTech/winutil",
+    "sha": "b1b01a53c6251930d719935ecd84e0eaf318669e"
+  },
+  {
+    "repo": "ChromeDevTools/chrome-devtools-mcp",
+    "sha": "df9c2410fd016eb67514afb07f5b2d8c548b6cc7"
+  },
+  {
     "repo": "clash-verge-rev/clash-verge-rev",
-    "sha": "99222af0f8f7ae541390759a05d371def058e8c6"
+    "sha": "99222af0f8f7ae541390759a05d371def058e8c6",
+    "files": [
+      ".github/workflows/ai-slop-gate.yml",
+      ".github/workflows/autobuild-check-test.yml",
+      ".github/workflows/autobuild.yml",
+      ".github/workflows/backend-guardrails.yml",
+      ".github/workflows/cargo-audit.yml",
+      ".github/workflows/check-commit-needs-build.yml",
+      ".github/workflows/clean-old-assets.yml",
+      ".github/workflows/contract-parity.yml",
+      ".github/workflows/copilot-setup-steps.yml",
+      ".github/workflows/cross_check.yaml",
+      ".github/workflows/dev.yml",
+      ".github/workflows/docs-consistency.yml",
+      ".github/workflows/frontend-check.yml",
+      ".github/workflows/lint-clippy.yml",
+      ".github/workflows/pr-ownership-trigger.yml",
+      ".github/workflows/prepare-release.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/renovate-minor-review.lock.yml",
+      ".github/workflows/rustfmt.yml",
+      ".github/workflows/signpath-test.yml",
+      ".github/workflows/updater.yml"
+    ]
   },
   {
     "repo": "cline/cline",
@@ -569,7 +658,30 @@
   },
   {
     "repo": "code-yeongyu/oh-my-openagent",
-    "sha": "995605a7741674951940cb3d0ca27e318bfda7c9"
+    "sha": "995605a7741674951940cb3d0ca27e318bfda7c9",
+    "files": [
+      ".github/workflows/auto-revert.yml",
+      ".github/workflows/bot-merge.yml",
+      ".github/workflows/computer-fixtures.yml",
+      ".github/workflows/computer-live-macos-probe.yml",
+      ".github/workflows/computer-sentinel-macos.yml",
+      ".github/workflows/cutover-target-deploy.yml",
+      ".github/workflows/desktop-bench.yml",
+      ".github/workflows/desktop-engine.yml",
+      ".github/workflows/desktop-windows-qa.yml",
+      ".github/workflows/engine-trust-helper.yml",
+      ".github/workflows/get-worker-ci.yml",
+      ".github/workflows/get-worker-deploy.yml",
+      ".github/workflows/installer-mirror.yml",
+      ".github/workflows/lint-workflows.yml",
+      ".github/workflows/macos-signing-canary.yml",
+      ".github/workflows/memory-takeover-trace.yml",
+      ".github/workflows/npm-dist-tag-rollback.yml",
+      ".github/workflows/package-labels.yml",
+      ".github/workflows/pr-automation-signal.yml",
+      ".github/workflows/publish.yml",
+      ".github/workflows/web-ci.yml"
+    ]
   },
   {
     "repo": "coder/code-server",
@@ -584,8 +696,39 @@
     "sha": "9758cb66f47e82328f80ca59974dad0707f9ed48"
   },
   {
+    "repo": "Comfy-Org/ComfyUI",
+    "sha": "58273d2439ecefee61d35f13da213f08113678e8",
+    "files": [
+      ".github/workflows/backport_release.yaml",
+      ".github/workflows/check-ai-co-authors.yml",
+      ".github/workflows/ci-cursor-review.yml",
+      ".github/workflows/cla.yml",
+      ".github/workflows/detect-unreviewed-merge.yml",
+      ".github/workflows/openapi-lint.yml",
+      ".github/workflows/pullrequest-ci-run.yml",
+      ".github/workflows/release-webhook.yml",
+      ".github/workflows/ruff.yml",
+      ".github/workflows/stable-release.yml",
+      ".github/workflows/stale-issues.yml",
+      ".github/workflows/tag-dispatch-cloud.yml",
+      ".github/workflows/test-build.yml",
+      ".github/workflows/test-ci.yml",
+      ".github/workflows/test-execution.yml",
+      ".github/workflows/update-api-stubs.yml",
+      ".github/workflows/update-ci-container.yml",
+      ".github/workflows/update-version.yml",
+      ".github/workflows/windows_arm64_release_dependencies.yml",
+      ".github/workflows/windows_release_dependencies_manual.yml",
+      ".github/workflows/windows_release_package.yml"
+    ]
+  },
+  {
     "repo": "commaai/openpilot",
     "sha": "1a9ec49b2560ca7736207ffcdd424213105a9db4"
+  },
+  {
+    "repo": "ComposioHQ/awesome-claude-skills",
+    "sha": "be2a406907dbc61b73e6827ded415c96139d13a2"
   },
   {
     "repo": "concord-net/FlClash",
@@ -593,11 +736,64 @@
   },
   {
     "repo": "continuedev/continue",
-    "sha": "5522c6f44ca0ac3528b37244818fbfa39b5af470"
+    "sha": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
+    "files": [
+      ".github/actions/check-llm-changes/action.yml",
+      ".github/actions/run-jetbrains-tests/action.yml",
+      ".github/workflows/auto-release.yml",
+      ".github/workflows/cla.yaml",
+      ".github/workflows/cli-pr-checks.yml",
+      ".github/workflows/continue-agents.yml",
+      ".github/workflows/docs-gh-pages.yml",
+      ".github/workflows/jetbrains-release.yaml",
+      ".github/workflows/main-build.yaml",
+      ".github/workflows/main.yaml",
+      ".github/workflows/metrics.yaml",
+      ".github/workflows/pr-build-upload-vsix.yaml",
+      ".github/workflows/pr-checks.yaml",
+      ".github/workflows/preview.yaml",
+      ".github/workflows/release-config-yaml.yml",
+      ".github/workflows/reusable-release.yml",
+      ".github/workflows/stable-release.yml",
+      ".github/workflows/stale-issue-helper.yaml",
+      ".github/workflows/submit-github-dependency-graph.yml",
+      ".github/workflows/upload-runloop-blueprint.yml",
+      ".github/workflows/vscode-prerelease.yml"
+    ]
   },
   {
     "repo": "coollabsio/coolify",
     "sha": "41fe331f8cfd26540eb6aaa0d3128458974380c1"
+  },
+  {
+    "repo": "CopilotKit/CopilotKit",
+    "sha": "90b3777d06aadcd372806843d211fc79424e4fba",
+    "files": [
+      ".github/workflows/auto_merge_showcases.yml",
+      ".github/workflows/canary.yml",
+      ".github/workflows/integrations_parity.yml",
+      ".github/workflows/intelligence-smoke.yml",
+      ".github/workflows/publish-release.yml",
+      ".github/workflows/rc.yml",
+      ".github/workflows/security_fork-pr-alert.yml",
+      ".github/workflows/showcase_autoupdate_drift.yml",
+      ".github/workflows/showcase_build.yml",
+      ".github/workflows/showcase_capture-previews.yml",
+      ".github/workflows/showcase_mastra_remote_a2ui.yml",
+      ".github/workflows/stable-release.yml",
+      ".github/workflows/static_check-binaries.yml",
+      ".github/workflows/static_compat.yml",
+      ".github/workflows/static_quality.yml",
+      ".github/workflows/test_e2e-showcase-on-demand.yml",
+      ".github/workflows/test_genui-eval.yml",
+      ".github/workflows/test_integration-docs.yml",
+      ".github/workflows/test_integration-runtime.yml",
+      ".github/workflows/test_ms-agent-dotnet-starter-regression.yml",
+      ".github/workflows/test_omnara-starter.yml",
+      ".github/workflows/test_reskinnable-demo.yml",
+      ".github/workflows/test_smoke-starter.yml",
+      ".github/workflows/test_unit-spring-ai.yml"
+    ]
   },
   {
     "repo": "coreyhaines31/marketingskills",
@@ -606,6 +802,14 @@
   {
     "repo": "crewAIInc/crewAI",
     "sha": "f754383446c4e07b7703e7172db220f9be26dc22"
+  },
+  {
+    "repo": "Crosstalk-Solutions/project-nomad",
+    "sha": "b53d07f586a65b5e038dbad5c05048790d499c1e"
+  },
+  {
+    "repo": "CyC2018/CS-Notes",
+    "sha": "fee5d2f7394c75bd5fb61b110c05a12a1b64c30c"
   },
   {
     "repo": "cypress-io/cypress",
@@ -618,6 +822,10 @@
   {
     "repo": "d3/d3",
     "sha": "7b634fc81455388e8ac4c2f7fbf79b20e16b94a8"
+  },
+  {
+    "repo": "D4Vinci/Scrapling",
+    "sha": "d36a41dcd85902b546d896a5497804ee33f1ff8f"
   },
   {
     "repo": "dair-ai/Prompt-Engineering-Guide",
@@ -636,8 +844,62 @@
     "sha": "a9739fb3e5384a810e90d7376446f6d84ecc5029"
   },
   {
+    "repo": "DayuanJiang/next-ai-draw-io",
+    "sha": "0fcab5ced87a1f2cf702a287146ab5a7385313ea"
+  },
+  {
     "repo": "debpalash/VoiceStudio",
-    "sha": "99d8bd7ec8aa5ffefddad6a49c0649232b18641a"
+    "sha": "99d8bd7ec8aa5ffefddad6a49c0649232b18641a",
+    "files": [
+      ".github/actions/ci-pass/action.yml",
+      ".github/workflows/action-pin-verify.yml",
+      ".github/workflows/aur-package.yml",
+      ".github/workflows/build-omnivoice-tts.yml",
+      ".github/workflows/cancel-closed-pr-runs.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/cla-reminders.yml",
+      ".github/workflows/commit-identity.yml",
+      ".github/workflows/ct2-rocm-windows.yml",
+      ".github/workflows/docker.yml",
+      ".github/workflows/dockerhub-description.yml",
+      ".github/workflows/electron-release.yml",
+      ".github/workflows/gallery-pin.yml",
+      ".github/workflows/ios-testflight.yml",
+      ".github/workflows/mac-app-store.yml",
+      ".github/workflows/merge-queue-checks.yml",
+      ".github/workflows/pr-limit.yml",
+      ".github/workflows/scam-guard.yml",
+      ".github/workflows/security.yml",
+      ".github/workflows/snap-store.yml",
+      ".github/workflows/virustotal.yml"
+    ]
+  },
+  {
+    "repo": "deepseek-ai/deepseek-harness",
+    "sha": "da0d9842537f4ce472691d53ad9467eaa5a0b0a8",
+    "files": [
+      ".github/workflows/build-exe-for-python-sdk.yml",
+      ".github/workflows/build-exe-for-ssh-helper.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/desktop-publish.yml",
+      ".github/workflows/desktop-rollout.yml",
+      ".github/workflows/docs-pages.yml",
+      ".github/workflows/e2e.yml",
+      ".github/workflows/issue-lifecycle.yml",
+      ".github/workflows/node-addon-system-release.yml",
+      ".github/workflows/pi-ai-provider-e2e.yml",
+      ".github/workflows/plugin-compat-publish.yml",
+      ".github/workflows/plugin-compat.yml",
+      ".github/workflows/pr-check-after-approve.yml",
+      ".github/workflows/pr-check-on-base-branch.yml",
+      ".github/workflows/pr-check-on-head-branch.yml",
+      ".github/workflows/publish-ssh-helper.yml",
+      ".github/workflows/python-release.yml",
+      ".github/workflows/release-vendor.yml",
+      ".github/workflows/sandbox.yml",
+      ".github/workflows/stale-pull-requests.yml",
+      ".github/workflows/weighted-approval.yml"
+    ]
   },
   {
     "repo": "deepseek-ai/DeepSeek-R1",
@@ -648,16 +910,43 @@
     "sha": "9b4e9788e4a3a731f7567338ed15d3ec549ce03b"
   },
   {
-    "repo": "deepseek-ai/deepseek-harness",
-    "sha": "da0d9842537f4ce472691d53ad9467eaa5a0b0a8"
+    "repo": "DefinitelyTyped/DefinitelyTyped",
+    "sha": "7dcd3a3dee45cd49f752e47c69a336c4e1cc110a"
   },
   {
     "repo": "denoland/deno",
     "sha": "2dd4b99cebf52880ce1a8549fb4bdb2b5850335f"
   },
   {
+    "repo": "DietrichGebert/ponytail",
+    "sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
+  },
+  {
     "repo": "directus/directus",
-    "sha": "7e1aed30c329d8fae4d1c651b8c106dd5e8e422e"
+    "sha": "7e1aed30c329d8fae4d1c651b8c106dd5e8e422e",
+    "files": [
+      ".github/actions/prepare/action.yml",
+      ".github/workflows/assign-next-release-milestone.yml",
+      ".github/workflows/changeset-check.yml",
+      ".github/workflows/check.yml",
+      ".github/workflows/cla-comment.yml",
+      ".github/workflows/cla.yml",
+      ".github/workflows/close-changes-requested-prs.yml",
+      ".github/workflows/close-feature-requests.yml",
+      ".github/workflows/close-unsigned-cla-prs.yml",
+      ".github/workflows/codeql-analysis.yml",
+      ".github/workflows/e2e-pr.yml",
+      ".github/workflows/e2e.yml",
+      ".github/workflows/lock-threads.yml",
+      ".github/workflows/prepare-release.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/stale-issues.yml",
+      ".github/workflows/sync-dockerhub-readme.yml"
+    ]
+  },
+  {
+    "repo": "DIYgod/RSSHub",
+    "sha": "54b31f3f599d818aae1faa80d7e2df0aeeb2a2e5"
   },
   {
     "repo": "django/django",
@@ -668,8 +957,16 @@
     "sha": "6967150595bb60d67bbca17c5bce398049c23f1f"
   },
   {
+    "repo": "Dokploy/dokploy",
+    "sha": "3393476934b2e7ac0754b1180d655c46972e72da"
+  },
+  {
     "repo": "doocs/advanced-java",
     "sha": "9ea42df9fa11f9db5617e9e0b863316f36939818"
+  },
+  {
+    "repo": "DopplerHQ/awesome-interview-questions",
+    "sha": "bcb0c90a0ab3c495857ca9ea63f367e68848346c"
   },
   {
     "repo": "dream-num/univer",
@@ -684,16 +981,56 @@
     "sha": "475d8087b4cb7d3f1caba5da0a9e720b40a4ee2a"
   },
   {
+    "repo": "Ebony-Vinyl/dsh-our-free-model",
+    "sha": "80a430b3e75a70beb0f021fd23ff245fa2c07450"
+  },
+  {
+    "repo": "EbookFoundation/free-programming-books",
+    "sha": "ea3ddd6db19fb96cbafe67fc3f8b189ae76cac8e"
+  },
+  {
+    "repo": "Egonex-AI/Understand-Anything",
+    "sha": "772c02e7e29f686adeb863a6424ad34d119bc8bc"
+  },
+  {
     "repo": "elastic/elasticsearch",
     "sha": "373603c12c8a96d2738b49dd1c577ed512c47941"
   },
   {
     "repo": "electron/electron",
-    "sha": "06ff7ce5de9c1fb5de41684eff496864b635e658"
+    "sha": "06ff7ce5de9c1fb5de41684eff496864b635e658",
+    "files": [
+      ".github/actions/build-electron/action.yml",
+      ".github/actions/dismiss-windows-first-sign-in/action.yml",
+      ".github/actions/paths-filter/action.yml",
+      ".github/workflows/apply-patches.yml",
+      ".github/workflows/benchmarks.yml",
+      ".github/workflows/build-git-cache.yml",
+      ".github/workflows/clean-src-cache.yml",
+      ".github/workflows/issue-commented.yml",
+      ".github/workflows/issue-labeled.yml",
+      ".github/workflows/macos-ubsan-schedule.yml",
+      ".github/workflows/pipeline-electron-build-and-test.yml",
+      ".github/workflows/pipeline-electron-build-and-tidy-and-test-and-nan.yml",
+      ".github/workflows/pipeline-segment-benchmarks.yml",
+      ".github/workflows/pipeline-segment-electron-build.yml",
+      ".github/workflows/pipeline-segment-electron-clang-tidy.yml",
+      ".github/workflows/pipeline-segment-electron-gn-check.yml",
+      ".github/workflows/pipeline-segment-electron-test.yml",
+      ".github/workflows/pr-template-check.yml",
+      ".github/workflows/pr-triage-automation.yml",
+      ".github/workflows/remove-pr-need-issue.yml",
+      ".github/workflows/update-website-docs.yml",
+      ".github/workflows/windows-publish.yml"
+    ]
   },
   {
     "repo": "eternity4719/HowToLiveBetter",
     "sha": "5611283dc9421f2b8510399554d78519a6b10bc1"
+  },
+  {
+    "repo": "Eugeny/tabby",
+    "sha": "4f0654da4b95ed5b68a34abd09e15d268535c82d"
   },
   {
     "repo": "excalidraw/excalidraw",
@@ -701,7 +1038,30 @@
   },
   {
     "repo": "expo/expo",
-    "sha": "008b9ea1b9ea89a63b3cfd63f52a83ef7fbda9bf"
+    "sha": "008b9ea1b9ea89a63b3cfd63f52a83ef7fbda9bf",
+    "files": [
+      ".github/actions/detect-platform-change/action.yml",
+      ".github/actions/eas-build/action.yml",
+      ".github/actions/slack-notify/action.yml",
+      ".github/workflows/cli.yml",
+      ".github/workflows/codemention.yaml",
+      ".github/workflows/create-expo-app.yml",
+      ".github/workflows/create-expo-module.yml",
+      ".github/workflows/docs-ja-sync.yml",
+      ".github/workflows/docs-link-health-reporter.yml",
+      ".github/workflows/docs-pr.yml",
+      ".github/workflows/docs-sdk-beta.yml",
+      ".github/workflows/expo-bot-help.yml",
+      ".github/workflows/expo-code-review-dismiss.yml",
+      ".github/workflows/expo-code-review.yml",
+      ".github/workflows/ios-prebuild-external-xcframeworks.yml",
+      ".github/workflows/ios-unit-tests.yml",
+      ".github/workflows/pr-contributor-labeler.yml",
+      ".github/workflows/test-suite-macos.yml",
+      ".github/workflows/test-suite.yml",
+      ".github/workflows/validate-npm-owners.yml",
+      ".github/workflows/verify-evidence.yml"
+    ]
   },
   {
     "repo": "expressjs/express",
@@ -721,7 +1081,22 @@
   },
   {
     "repo": "fastapi/full-stack-fastapi-template",
-    "sha": "a79cf1cd4c4b3884b24a9361844726736ae423fb"
+    "sha": "a79cf1cd4c4b3884b24a9361844726736ae423fb",
+    "files": [
+      ".github/workflows/add-to-project.yml",
+      ".github/workflows/coverage-status.yml",
+      ".github/workflows/create-draft-release.yml",
+      ".github/workflows/deploy-docker-compose.yml",
+      ".github/workflows/deploy.yml",
+      ".github/workflows/guard-dependencies.yml",
+      ".github/workflows/issue-manager.yml",
+      ".github/workflows/playwright.yml",
+      ".github/workflows/pre-commit.yml",
+      ".github/workflows/prepare-release.yml",
+      ".github/workflows/test-backend.yml",
+      ".github/workflows/test-docker-compose.yml",
+      ".github/workflows/zizmor.yml"
+    ]
   },
   {
     "repo": "fatedier/frp",
@@ -733,31 +1108,174 @@
   },
   {
     "repo": "firecrawl/firecrawl",
-    "sha": "8209d4a3d971668c526bf75efa55a9ff4f83d214"
+    "sha": "8209d4a3d971668c526bf75efa55a9ff4f83d214",
+    "files": [
+      ".github/actions/release-summary/action.yml",
+      ".github/workflows/deploy-go-service.yaml",
+      ".github/workflows/deploy-image-staging.yml",
+      ".github/workflows/deploy-image.yml",
+      ".github/workflows/deploy-nuq-postgres.yml",
+      ".github/workflows/deploy-playwright.yml",
+      ".github/workflows/docker-build.yml",
+      ".github/workflows/eval-prod.yml",
+      ".github/workflows/npm-audit.yml",
+      ".github/workflows/publish-elixir-sdk.yml",
+      ".github/workflows/publish-local.yml",
+      ".github/workflows/publish-ruby-sdk.yml",
+      ".github/workflows/sync-skills-catalog.yml",
+      ".github/workflows/test-ci-scripts.yml",
+      ".github/workflows/test-elixir-sdk.yml",
+      ".github/workflows/test-go-html-to-md-service.yml",
+      ".github/workflows/test-go-sdk.yml",
+      ".github/workflows/test-local.yml",
+      ".github/workflows/test-php-sdk.yml",
+      ".github/workflows/test-server.yml",
+      ".github/workflows/warm-ci-cache.yml"
+    ]
+  },
+  {
+    "repo": "Fission-AI/OpenSpec",
+    "sha": "7413e4142d8e1639f03dd718f654b771cc2b874d"
   },
   {
     "repo": "floating-ui/floating-ui",
     "sha": "c3042f1f37d96dfadff1d8894daa31e120d89ed4"
   },
   {
+    "repo": "FlowiseAI/Flowise",
+    "sha": "9291856d1ea4a4ceea9f8fef8ce14f4f6c81e8eb"
+  },
+  {
     "repo": "flutter/flutter",
-    "sha": "3b56dde3bba2051225d3eaba7eb0e284bed357be"
+    "sha": "3b56dde3bba2051225d3eaba7eb0e284bed357be",
+    "files": [
+      ".github/actions/has-engine-changes/action.yml",
+      ".github/workflows/cp-trigger.yml",
+      ".github/workflows/cut-release-branch.yml",
+      ".github/workflows/delete-bot-branches-trigger.yml",
+      ".github/workflows/delete-bot-branches.yml",
+      ".github/workflows/easy-cp.yml",
+      ".github/workflows/freeze-comment.yml",
+      ".github/workflows/freeze.yml",
+      ".github/workflows/labeler-trigger.yml",
+      ".github/workflows/labeler.yml",
+      ".github/workflows/lock.yaml",
+      ".github/workflows/mac-verify-binaries.yml",
+      ".github/workflows/no-main-prs-comment.yaml",
+      ".github/workflows/no-response.yaml",
+      ".github/workflows/quarterly-scheduled-tasks.yml",
+      ".github/workflows/release-tracker.yml",
+      ".github/workflows/revert-trigger.yml",
+      ".github/workflows/revert.yml",
+      ".github/workflows/roll-dart-dependencies.yml",
+      ".github/workflows/tool-test-general.yml",
+      ".github/workflows/tree-analyze.yml"
+    ]
+  },
+  {
+    "repo": "FoundationAgents/MetaGPT",
+    "sha": "11cdf466d042aece04fc6cfd13b28e1a70341b1f"
   },
   {
     "repo": "freeCodeCamp/freeCodeCamp",
     "sha": "0d0fce2daf039284eb03b75364099bf32c040969"
   },
   {
+    "repo": "FuelLabs/fuels-ts",
+    "sha": "cf60741cd11ca56a46c131bed17f0afd9dee2094"
+  },
+  {
+    "repo": "FuelLabs/sway",
+    "sha": "d449927012a6d7bf748b268232c03d016965d1c6"
+  },
+  {
     "repo": "garrytan/gbrain",
-    "sha": "37c3d2c1fa968a0791f30a1715ed0747c8f674c7"
+    "sha": "37c3d2c1fa968a0791f30a1715ed0747c8f674c7",
+    "files": [
+      ".github/workflows/actionlint.yml",
+      ".github/workflows/ci-health.yml",
+      ".github/workflows/e2e.yml",
+      ".github/workflows/fix-wave-closeout.yml",
+      ".github/workflows/harness-check.yml",
+      ".github/workflows/macos-validation.yml",
+      ".github/workflows/nightly-watch.yml",
+      ".github/workflows/production-soak.yml",
+      ".github/workflows/promote-stable.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/rust-master-preserved-base.yml",
+      ".github/workflows/rust-master-preserved.yml",
+      ".github/workflows/scale-tier.yml",
+      ".github/workflows/semgrep.yml",
+      ".github/workflows/skill-resolver-bench.yml",
+      ".github/workflows/stable-daily.yml",
+      ".github/workflows/stress.yml",
+      ".github/workflows/sync-freshness-gate.yml",
+      ".github/workflows/test.yml",
+      ".github/workflows/upgrade-matrix.yml",
+      ".github/workflows/vorflux-notify.yml"
+    ]
   },
   {
     "repo": "garrytan/gstack",
-    "sha": "dd7688186c74cb7fe05b82048b2163c57118b59b"
+    "sha": "dd7688186c74cb7fe05b82048b2163c57118b59b",
+    "files": [
+      ".github/actions/fix-bun-temp/action.yml",
+      ".github/actions/register-gstack-skills/action.yml",
+      ".github/actions/restore-deps/action.yml",
+      ".github/workflows/arm-setup-smoke.yml",
+      ".github/workflows/ci-audit-weekly.yml",
+      ".github/workflows/codex-hooks.yml",
+      ".github/workflows/dependency-review.yml",
+      ".github/workflows/eval-sweep.yml",
+      ".github/workflows/evals.yml",
+      ".github/workflows/free-tests.yml",
+      ".github/workflows/measure-journal-read.yml",
+      ".github/workflows/mutation-report.yml",
+      ".github/workflows/native-qualification.yml",
+      ".github/workflows/plain-title.yml",
+      ".github/workflows/quality-gate.yml",
+      ".github/workflows/receipt-count.yml",
+      ".github/workflows/release-gate.yml",
+      ".github/workflows/scorecard.yml",
+      ".github/workflows/skill-docs.yml",
+      ".github/workflows/version-gate.yml",
+      ".github/workflows/windows-scoped-tests.yml"
+    ]
+  },
+  {
+    "repo": "Gathin23/cleanyourtv",
+    "sha": "e48b61303a96f5b1af30b9b879355d3d8863c72a"
+  },
+  {
+    "repo": "Genymobile/scrcpy",
+    "sha": "c939183a7cdca4599cee337e60bc0e147b6c9828"
   },
   {
     "repo": "ggml-org/llama.cpp",
-    "sha": "0a59041a37667478c8dd35f5b37ed264455372ef"
+    "sha": "0a59041a37667478c8dd35f5b37ed264455372ef",
+    "files": [
+      ".github/actions/ccache-buckets/action.yml",
+      ".github/actions/get-tag-name/action.yml",
+      ".github/actions/linux-setup-openvino/action.yml",
+      ".github/actions/linux-setup-spacemit/action.yml",
+      ".github/workflows/behavior-check.yml",
+      ".github/workflows/build-cache.yml",
+      ".github/workflows/build-cross.yml",
+      ".github/workflows/build-cuda-ubuntu.yml",
+      ".github/workflows/build-opencl.yml",
+      ".github/workflows/build-openvino.yml",
+      ".github/workflows/build-sanitize.yml",
+      ".github/workflows/build-virtgpu.yml",
+      ".github/workflows/check-vendor.yml",
+      ".github/workflows/ci-self-hosted-kleidiai.yml",
+      ".github/workflows/code-style.yml",
+      ".github/workflows/labeler.yml",
+      ".github/workflows/models-check.yml",
+      ".github/workflows/python-lint.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/server-speculative.yml",
+      ".github/workflows/ui-publish.yml"
+    ]
   },
   {
     "repo": "ghostty-org/ghostty",
@@ -777,7 +1295,20 @@
   },
   {
     "repo": "github/spec-kit",
-    "sha": "80556f5d4e9c12ae1d0ea99118ce8d28495245b3"
+    "sha": "80556f5d4e9c12ae1d0ea99118ce8d28495245b3",
+    "files": [
+      ".github/workflows/bug-assess.lock.yml",
+      ".github/workflows/catalog-assign.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/docs.yml",
+      ".github/workflows/extension-version-guard.yml",
+      ".github/workflows/lint.yml",
+      ".github/workflows/publish-pypi.yml",
+      ".github/workflows/release-trigger.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/stale.yml",
+      ".github/workflows/test.yml"
+    ]
   },
   {
     "repo": "gitroomhq/postiz-app",
@@ -797,7 +1328,30 @@
   },
   {
     "repo": "google-gemini/gemini-cli",
-    "sha": "47337ee168e88a99efc7a3f88fefcb539156d9e6"
+    "sha": "47337ee168e88a99efc7a3f88fefcb539156d9e6",
+    "files": [
+      ".github/actions/post-coverage-comment/action.yml",
+      ".github/actions/verify-release/action.yml",
+      ".github/workflows/build-unsigned-mac-binaries.yml",
+      ".github/workflows/chained_e2e.yml",
+      ".github/workflows/deflake.yml",
+      ".github/workflows/eval-pr.yml",
+      ".github/workflows/evals-nightly.yml",
+      ".github/workflows/gemini-automated-issue-dedup.yml",
+      ".github/workflows/gemini-scheduled-issue-dedup.yml",
+      ".github/workflows/gemini-scheduled-issue-triage.yml",
+      ".github/workflows/label-backlog-child-issues.yml",
+      ".github/workflows/memory-nightly.yml",
+      ".github/workflows/perf-nightly.yml",
+      ".github/workflows/pr-size-labeler-batch-run.yml",
+      ".github/workflows/release-manual.yml",
+      ".github/workflows/release-notes.yml",
+      ".github/workflows/release-patch-0-from-comment.yml",
+      ".github/workflows/release-promote.yml",
+      ".github/workflows/release-rollback.yml",
+      ".github/workflows/release-sandbox.yml",
+      ".github/workflows/unassign-inactive-assignees.yml"
+    ]
   },
   {
     "repo": "gorhill/uBlock",
@@ -805,11 +1359,19 @@
   },
   {
     "repo": "grafana/grafana",
-    "sha": "d622ed7f6dab9783e8032e31252b3095488f8d5b"
+    "sha": "9f212d11d0ac9c38ada62a7db830844bb9b02905"
+  },
+  {
+    "repo": "Graphify-Labs/graphify",
+    "sha": "b2d70c5cfb1c125f26d323da933844a23802487d"
   },
   {
     "repo": "gsd-build/get-shit-done",
     "sha": "bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815"
+  },
+  {
+    "repo": "Hack-with-Github/Awesome-Hacking",
+    "sha": "440486fd08b0a0d9ad9a041a0bb234dcdf65dee2"
   },
   {
     "repo": "hacksider/Deep-Live-Cam",
@@ -825,7 +1387,30 @@
   },
   {
     "repo": "headroomlabs-ai/headroom",
-    "sha": "42d681b673ed6c753db9f730c12b1ff437192b66"
+    "sha": "42d681b673ed6c753db9f730c12b1ff437192b66",
+    "files": [
+      ".github/actions/commitlint/action.yml",
+      ".github/actions/release-slack-notification/action.yml",
+      ".github/workflows/changelog-guard.yml",
+      ".github/workflows/codeql-triage.yml",
+      ".github/workflows/devcontainers.yml",
+      ".github/workflows/docker.yml",
+      ".github/workflows/docs.yml",
+      ".github/workflows/init-e2e.yml",
+      ".github/workflows/merge-conflicts.yml",
+      ".github/workflows/network-diff-capture.yml",
+      ".github/workflows/opencode-plugin.yml",
+      ".github/workflows/pr-health.yml",
+      ".github/workflows/publish.yml",
+      ".github/workflows/release-metadata-sync.yml",
+      ".github/workflows/release-please.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/rust.yml",
+      ".github/workflows/security.yml",
+      ".github/workflows/tools-hash-refresh.yml",
+      ".github/workflows/wrap-e2e.yml",
+      ".github/workflows/wrap-native-e2e.yml"
+    ]
   },
   {
     "repo": "hexojs/hexo",
@@ -833,7 +1418,34 @@
   },
   {
     "repo": "heygen-com/hyperframes",
-    "sha": "a3881de5e54f7ff55e69537b5611f746e0841b77"
+    "sha": "a3881de5e54f7ff55e69537b5611f746e0841b77",
+    "files": [
+      ".github/actions/edit-already-passed/action.yml",
+      ".github/actions/install-ffmpeg-linux/action.yml",
+      ".github/actions/install-ffmpeg-windows/action.yml",
+      ".github/actions/opencv-test-cache/action.yml",
+      ".github/actions/prepare-ffmpeg-bin/action.yml",
+      ".github/workflows/canary-sunset.yml",
+      ".github/workflows/catalog-publish.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/comments.yml",
+      ".github/workflows/docs.yml",
+      ".github/workflows/fast-video-validation.yml",
+      ".github/workflows/lambda-arm64-image.yml",
+      ".github/workflows/mcp-registry-watch.yml",
+      ".github/workflows/motion-blur-nightly.yml",
+      ".github/workflows/player-safari-audio.yml",
+      ".github/workflows/preview-regression.yml",
+      ".github/workflows/publish-mcp-registry.yml",
+      ".github/workflows/publish.yml",
+      ".github/workflows/regression.yml",
+      ".github/workflows/windows-render.yml"
+    ]
+  },
+  {
+    "repo": "HeyPuter/puter",
+    "sha": "4e36619aef742e5e3f1052b6fa502d6f856d5e61"
   },
   {
     "repo": "hindsightai/hindsight",
@@ -844,8 +1456,38 @@
     "sha": "29db0cef3c14160ed4e36fb26dfca8a476f9b7ad"
   },
   {
+    "repo": "HKUDS/CLI-Anything",
+    "sha": "34f519533bc175d2fe287ab8316b0dd99bb9cc43"
+  },
+  {
+    "repo": "HKUDS/DeepTutor",
+    "sha": "2f3eada2f7e756d8ff1efa0045722357b6ecd3a6"
+  },
+  {
     "repo": "home-assistant/core",
-    "sha": "6abc4748ec51fe24cb7b1155dee6d04ba0769c0b"
+    "sha": "6abc4748ec51fe24cb7b1155dee6d04ba0769c0b",
+    "files": [
+      ".github/actions/cache-apt-packages/action.yml",
+      ".github/actions/restore-or-build-venv/action.yml",
+      ".github/actions/setup-uv-python/action.yml",
+      ".github/workflows/actions-lock.yml",
+      ".github/workflows/agentic-workflows-lock.yml",
+      ".github/workflows/builder.yml",
+      ".github/workflows/check-requirements-deterministic.yml",
+      ".github/workflows/ci.yaml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/detect-duplicate-issues.yml",
+      ".github/workflows/detect-non-english-issues.yml",
+      ".github/workflows/e2e-tests.yml",
+      ".github/workflows/lock.yml",
+      ".github/workflows/quality-scale-reviewer-trigger.yml",
+      ".github/workflows/quality-scale-reviewer.lock.yml",
+      ".github/workflows/restrict-task-creation.yml",
+      ".github/workflows/stale.yml",
+      ".github/workflows/translations.yml",
+      ".github/workflows/wheels.yml",
+      ".github/workflows/zizmor.yml"
+    ]
   },
   {
     "repo": "honojs/hono",
@@ -857,15 +1499,36 @@
   },
   {
     "repo": "huggingface/transformers",
-    "sha": "5cae48904109d566abca842923786e7fd63fd16c"
+    "sha": "5cae48904109d566abca842923786e7fd63fd16c",
+    "files": [
+      ".github/workflows/add-model-like.yml",
+      ".github/workflows/ai-review.yml",
+      ".github/workflows/build-docker-images.yml",
+      ".github/workflows/build-nightly-ci-docker-images.yml",
+      ".github/workflows/build-past-ci-docker-images.yml",
+      ".github/workflows/build_pr_documentation.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/get-pr-number.yml",
+      ".github/workflows/model_jobs_intel_gaudi.yml",
+      ".github/workflows/self-comment-ci-amd.yml",
+      ".github/workflows/self-comment-ci.yml",
+      ".github/workflows/self-nightly-past-ci-caller.yml",
+      ".github/workflows/self-past-caller.yml",
+      ".github/workflows/self-scheduled-amd-mi250-caller.yml",
+      ".github/workflows/self-scheduled-amd-radeon-r9700-caller.yml",
+      ".github/workflows/self-scheduled-intel-caller.yml",
+      ".github/workflows/self-scheduled-intel-gaudi.yml",
+      ".github/workflows/self-scheduled-intel-gaudi3-caller.yml",
+      ".github/workflows/self-scheduled-intel-xpu-caller.yml",
+      ".github/workflows/ssh-runner.yml",
+      ".github/workflows/trufflehog.yml",
+      ".github/workflows/update_metdata.yml",
+      ".github/workflows/vllm-ci-caller.yml"
+    ]
   },
   {
     "repo": "hypit-ai/hypit",
     "sha": "3297121b44aec2483d73b9f9615dfd25d85e875a"
-  },
-  {
-    "repo": "iOfficeAI/AionUi",
-    "sha": "e108b6b56b1a6eb99a00904878d0582f657b2908"
   },
   {
     "repo": "iluwatar/java-design-patterns",
@@ -873,7 +1536,30 @@
   },
   {
     "repo": "immich-app/immich",
-    "sha": "6ab39f8567c5e72c7ac56f42c167ce9cb4cc94ed"
+    "sha": "6ab39f8567c5e72c7ac56f42c167ce9cb4cc94ed",
+    "files": [
+      ".github/workflows/auto-close.yml",
+      ".github/workflows/backport.yml",
+      ".github/workflows/build-mobile.yml",
+      ".github/workflows/cache-cleanup.yml",
+      ".github/workflows/check-openapi.yml",
+      ".github/workflows/cli.yml",
+      ".github/workflows/close-duplicates.yml",
+      ".github/workflows/codeql-analysis.yml",
+      ".github/workflows/docker.yml",
+      ".github/workflows/docs-build.yml",
+      ".github/workflows/docs-destroy.yml",
+      ".github/workflows/draft-release.yml",
+      ".github/workflows/fdroid.yml",
+      ".github/workflows/fix-format.yml",
+      ".github/workflows/merge-translations.yml",
+      ".github/workflows/migration-order.yml",
+      ".github/workflows/org-pr-require-conventional-commit.yml",
+      ".github/workflows/org-zizmor.yml",
+      ".github/workflows/pr-label-validation.yml",
+      ".github/workflows/test.yml",
+      ".github/workflows/weblate-lock.yml"
+    ]
   },
   {
     "repo": "immutable-js/immutable-js",
@@ -884,16 +1570,75 @@
     "sha": "e978d9a75751564a3cf1b88d28413ad94cd5cd72"
   },
   {
+    "repo": "Infisical/infisical",
+    "sha": "e3340ec936d23b5785ab360ada1cd018a16172cf",
+    "files": [
+      ".github/actions/generate-openapi-spec/action.yml",
+      ".github/actions/trivy-image-scan/action.yml",
+      ".github/workflows/bump-helm-infisical-core-app-version.yml",
+      ".github/workflows/check-api-for-breaking-changes.yml",
+      ".github/workflows/check-be-ts-and-lint.yml",
+      ".github/workflows/check-docs-style.yml",
+      ".github/workflows/check-fe-ts-and-lint.yml",
+      ".github/workflows/check-migration-file-edited.yml",
+      ".github/workflows/check-non-re2-regex.yml",
+      ".github/workflows/check-v3-v4-parity.yml",
+      ".github/workflows/check-v4-design-lint.yml",
+      ".github/workflows/generate-release-changelog.yml",
+      ".github/workflows/helm-docs.yml",
+      ".github/workflows/issue-labeler.yml",
+      ".github/workflows/publish-fips-toolchain.yml",
+      ".github/workflows/release-freeze-check.yml",
+      ".github/workflows/release-standalone-docker-img-postgres-offical.yml",
+      ".github/workflows/run-backend-tests.yml",
+      ".github/workflows/run-blackbox-tests.yml",
+      ".github/workflows/run-helm-chart-tests-infisical-standalone-postgres.yml",
+      ".github/workflows/validate-db-schemas.yml",
+      ".github/workflows/validate-pr-title.yml"
+    ]
+  },
+  {
     "repo": "inkonchain/ink-kit",
     "sha": "767f5a2f03c9055803bb47a3701e046ee1efc131"
   },
   {
+    "repo": "iOfficeAI/AionUi",
+    "sha": "e108b6b56b1a6eb99a00904878d0582f657b2908"
+  },
+  {
     "repo": "ionic-team/ionic-framework",
-    "sha": "054a4ad136c18c21fbb74a54df0b0abe150b5edd"
+    "sha": "054a4ad136c18c21fbb74a54df0b0abe150b5edd",
+    "files": [
+      ".github/workflows/actions/build-angular-server/action.yml",
+      ".github/workflows/actions/build-angular/action.yml",
+      ".github/workflows/actions/build-core/action.yml",
+      ".github/workflows/actions/build-react-router/action.yml",
+      ".github/workflows/actions/build-react/action.yml",
+      ".github/workflows/actions/build-vue-router/action.yml",
+      ".github/workflows/actions/download-archive/action.yml",
+      ".github/workflows/actions/test-angular-e2e/action.yml",
+      ".github/workflows/actions/test-angular-package/action.yml",
+      ".github/workflows/actions/test-core-lint/action.yml",
+      ".github/workflows/actions/test-react-e2e/action.yml",
+      ".github/workflows/actions/update-reference-screenshots/action.yml",
+      ".github/workflows/build.yml",
+      ".github/workflows/codeql-analysis.yml",
+      ".github/workflows/dev-build.yml",
+      ".github/workflows/label.yml",
+      ".github/workflows/migrate.yml",
+      ".github/workflows/nightly.yml",
+      ".github/workflows/release-ionic.yml",
+      ".github/workflows/release-orchestrator.yml",
+      ".github/workflows/stencil-nightly.yml"
+    ]
   },
   {
     "repo": "iptv-org/iptv",
     "sha": "8f681d90893e49d7a1293e7c2f55bf487383d83b"
+  },
+  {
+    "repo": "ItzCrazyKns/Vane",
+    "sha": "81b04e803e4b286f5be6b4a937d4d5904542b298"
   },
   {
     "repo": "jamiepine/voicebox",
@@ -908,6 +1653,246 @@
     "sha": "62836ceb979b7d1d66e2103f30d675eb36048609"
   },
   {
+    "repo": "JCodesMore/ai-website-cloner-template",
+    "sha": "14085f8ba2a15b5e7f509c78dfc4017dbbfced6d"
+  },
+  {
+    "repo": "jdx/aube",
+    "sha": "e924579a9793b8c1332ae22b94508dac9037fe42"
+  },
+  {
+    "repo": "jdx/aube-action",
+    "sha": "18ef59f1c9b3ecf0d81ab69981f8a01916cb5c4c",
+    "files": [
+      ".github/workflows/auto-merge-release.yml",
+      ".github/workflows/rebuild-dist.yml",
+      ".github/workflows/release-plz.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/semantic-pr-lint.yml",
+      ".github/workflows/test.yml"
+    ]
+  },
+  {
+    "repo": "jdx/clx",
+    "sha": "04c9e54f162ed79f47d1fc9672522040f633503b"
+  },
+  {
+    "repo": "jdx/communique",
+    "sha": "a2ceb17ecf3d43a9df135e658a40c0b9700520d9",
+    "files": [
+      ".github/workflows/auto-merge-release.yml",
+      ".github/workflows/ci-impl.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/comment-release-fixes.yml",
+      ".github/workflows/docs.yml",
+      ".github/workflows/mise-lock.yml",
+      ".github/workflows/notify-docs-failure.yml",
+      ".github/workflows/release-plz.yml",
+      ".github/workflows/release.yml"
+    ]
+  },
+  {
+    "repo": "jdx/demand",
+    "sha": "5cc44630bd67535871d07173de66058c246eec88"
+  },
+  {
+    "repo": "jdx/ensembler",
+    "sha": "c0b697425a141c9fdefaf0c7ab49b65ce1d069c2",
+    "files": [".github/workflows/auto-merge-release.yml", ".github/workflows/ci.yml"]
+  },
+  {
+    "repo": "jdx/fnox",
+    "sha": "694d7295b92956a8b6771fdbab050b38e555cf4a"
+  },
+  {
+    "repo": "jdx/mbx-cache",
+    "sha": "1349ce9be65425f10c5ca74f8c280cde5273ee1b",
+    "files": [
+      ".github/workflows/advisories.yml",
+      ".github/workflows/auto-merge-release.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/container.yml",
+      ".github/workflows/release-plz.yml",
+      ".github/workflows/release.yml"
+    ]
+  },
+  {
+    "repo": "jdx/mise",
+    "sha": "b7b1676066ff47a8506cffc41465413763c5a071",
+    "files": [
+      ".github/actions/fetch-token/action.yml",
+      ".github/actions/mise-tools/action.yml",
+      ".github/actions/registry-diff/action.yml",
+      ".github/workflows/aube-lock.yml",
+      ".github/workflows/auto-merge-release.yml",
+      ".github/workflows/cloudflare-deploy.yml",
+      ".github/workflows/comment-release-fixes.yml",
+      ".github/workflows/copr-publish.yml",
+      ".github/workflows/deny-advisories.yml",
+      ".github/workflows/docker.yml",
+      ".github/workflows/docs-impl.yml",
+      ".github/workflows/docs-showreel.yml",
+      ".github/workflows/docs.yml",
+      ".github/workflows/mise-m4-pilot.yml",
+      ".github/workflows/notify-docs-failure.yml",
+      ".github/workflows/notify-release-failure.yml",
+      ".github/workflows/npm-publish.yml",
+      ".github/workflows/perf-pr-preflight.yml",
+      ".github/workflows/perf-pr.yml",
+      ".github/workflows/perf.yml",
+      ".github/workflows/ppa-publish.yml",
+      ".github/workflows/pr-closer.yml",
+      ".github/workflows/prune-r2-releases.yml",
+      ".github/workflows/publish-version.yml",
+      ".github/workflows/registry-impl.yml",
+      ".github/workflows/registry.yml",
+      ".github/workflows/release-alpine.yml",
+      ".github/workflows/release-notes-preview.yml",
+      ".github/workflows/release-plz.yml",
+      ".github/workflows/release-window.yml",
+      ".github/workflows/release-windows.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/snapcraft-publish.yml",
+      ".github/workflows/test-impl.yml",
+      ".github/workflows/test-plugins.yml",
+      ".github/workflows/test-vfox-impl.yml",
+      ".github/workflows/test-vfox.yml",
+      ".github/workflows/test.yml",
+      ".github/workflows/vendored-file-warning.yml",
+      ".github/workflows/windows-cache.yml",
+      ".github/workflows/winget.yml"
+    ]
+  },
+  {
+    "repo": "jdx/mise-action",
+    "sha": "138657d3802327733c2c415677eb495ff96a46ca"
+  },
+  {
+    "repo": "jdx/mise-versions",
+    "sha": "cd4fb97632c01fb5cfa8d2b5708bae78f8af2130"
+  },
+  {
+    "repo": "jdx/mr-boxington",
+    "sha": "5f57e96afb7195b662cbbb4c3ea919dabee7ac82",
+    "files": [
+      ".github/workflows/advisories.yml",
+      ".github/workflows/aube-lock.yml",
+      ".github/workflows/auto-merge-release.yml",
+      ".github/workflows/bench-ci-caches-job.yml",
+      ".github/workflows/bench-ci-caches-row.yml",
+      ".github/workflows/bench-ci-caches.yml",
+      ".github/workflows/bench-refresh.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/comment-release-fixes.yml",
+      ".github/workflows/docs.yml",
+      ".github/workflows/measure.yml",
+      ".github/workflows/notify-docs-failure.yml",
+      ".github/workflows/perf-pr.yml",
+      ".github/workflows/pr-closer.yml",
+      ".github/workflows/release-plz.yml",
+      ".github/workflows/release.yml"
+    ]
+  },
+  {
+    "repo": "jdx/mr-boxington-action",
+    "sha": "3f106fb3da31d787c9c05b5b3fdb3f9b4ffca0b6"
+  },
+  {
+    "repo": "jdx/omapac",
+    "sha": "a1ef839f4ab3d17f348f1c724b8871257862713c"
+  },
+  {
+    "repo": "jdx/packslip",
+    "sha": "3520eed4ba0d6d49da976054f9c7af545f730d96",
+    "files": [
+      ".github/workflows/auto-merge-release.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/comment-release-fixes.yml",
+      ".github/workflows/distro-source.yml",
+      ".github/workflows/mise-lock.yml",
+      ".github/workflows/notify-docs-failure.yml",
+      ".github/workflows/package-repositories.yml",
+      ".github/workflows/packslip-go.yml",
+      ".github/workflows/packslip-releases.yml",
+      ".github/workflows/release-plz.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/site.yml"
+    ]
+  },
+  {
+    "repo": "jdx/pitchfork",
+    "sha": "133b74a83bffeb8601a6d9dfe0355ec4672d5de6",
+    "files": [
+      ".github/workflows/aube-lock.yml",
+      ".github/workflows/auto-merge-release.yml",
+      ".github/workflows/ci-impl.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/comment-release-fixes.yml",
+      ".github/workflows/docs.yml",
+      ".github/workflows/mise-lock.yml",
+      ".github/workflows/notify-docs-failure.yml",
+      ".github/workflows/perf-pr-preflight.yml",
+      ".github/workflows/perf-pr.yml",
+      ".github/workflows/perf.yml",
+      ".github/workflows/pr-closer.yml",
+      ".github/workflows/release-plz.yml",
+      ".github/workflows/release.yml"
+    ]
+  },
+  {
+    "repo": "jdx/pklr",
+    "sha": "ecf92d3e5145de526e92f53d75373188acf523d1"
+  },
+  {
+    "repo": "jdx/renovate-config",
+    "sha": "673bd80ee0b75fed9586ac98486dd91ba9b9de9d"
+  },
+  {
+    "repo": "jdx/tak",
+    "sha": "f9bbea91a14a2234bc07e05a3b3f0005a1e9f683",
+    "files": [
+      ".github/workflows/auto-merge-release.yml",
+      ".github/workflows/ci-impl.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/comment-release-fixes.yml",
+      ".github/workflows/docs.yml",
+      ".github/workflows/mise-lock.yml",
+      ".github/workflows/notify-docs-failure.yml",
+      ".github/workflows/perf-pr.yml",
+      ".github/workflows/perf.yml",
+      ".github/workflows/release-plz.yml",
+      ".github/workflows/release.yml"
+    ]
+  },
+  {
+    "repo": "jdx/usage",
+    "sha": "1003e33a17d8d56f23b4c1a246500fe334ae9835",
+    "files": [
+      ".github/workflows/aube-lock.yml",
+      ".github/workflows/auto-merge-release.yml",
+      ".github/workflows/comment-release-fixes.yml",
+      ".github/workflows/docs.yml",
+      ".github/workflows/draft-limit.yml",
+      ".github/workflows/mise-lock.yml",
+      ".github/workflows/notify-docs-failure.yml",
+      ".github/workflows/perf-pr.yml",
+      ".github/workflows/perf.yml",
+      ".github/workflows/publish-cli.yml",
+      ".github/workflows/release-plz.yml",
+      ".github/workflows/size.yml",
+      ".github/workflows/test-impl.yml",
+      ".github/workflows/test.yml"
+    ]
+  },
+  {
+    "repo": "jdx/usage-sh",
+    "sha": "68cdabc268021e5801d6a722b6d8219d2ed97f1a"
+  },
+  {
+    "repo": "jdx/xx",
+    "sha": "329d37f4f33fe885978145a6b68819aba5cf534b"
+  },
+  {
     "repo": "jesseduffield/lazygit",
     "sha": "b7ffecd6d5741c50166137a89462d904cd8bb1ab"
   },
@@ -918,6 +1903,10 @@
   {
     "repo": "jgraph/drawio-desktop",
     "sha": "729a0ea81db9e5397c8aad95c6dd013fc758829a"
+  },
+  {
+    "repo": "JuliusBrussee/caveman",
+    "sha": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
   },
   {
     "repo": "junegunn/fzf",
@@ -936,28 +1925,179 @@
     "sha": "5ca4f3afb426a2dcdc8a1083ae70f607076a4400"
   },
   {
+    "repo": "KeygraphHQ/shannon",
+    "sha": "ccd96a286f635c6d1d7ccab1e353f7146ed81fc0"
+  },
+  {
     "repo": "koala73/worldmonitor",
-    "sha": "c7bfa6d5c0a50d61e61c13a81700ae28676cde14"
+    "sha": "c7bfa6d5c0a50d61e61c13a81700ae28676cde14",
+    "files": [
+      ".github/workflows/alert-preclassifier-audit.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/crawlable-pulse-rehearsal.yml",
+      ".github/workflows/deploy-worker.yml",
+      ".github/workflows/github-stars-refresh.yml",
+      ".github/workflows/live-api-cache-auth.yml",
+      ".github/workflows/mcp-live-smoke.yml",
+      ".github/workflows/mcp-preset-liveness.yml",
+      ".github/workflows/open-data-chokepoints.yml",
+      ".github/workflows/postmerge-deploy-monitor.yml",
+      ".github/workflows/proto-check.yml",
+      ".github/workflows/publish-cli.yml",
+      ".github/workflows/publish-mcp-registry.yml",
+      ".github/workflows/publish-python.yml",
+      ".github/workflows/publish-ruby.yml",
+      ".github/workflows/railway-deploy-drift.yml",
+      ".github/workflows/security-audit.yml",
+      ".github/workflows/sentry-resolve-pin-audit.yml",
+      ".github/workflows/seo-gsc-weekly.yml",
+      ".github/workflows/status-page-monitor.yml",
+      ".github/workflows/test.yml"
+    ]
+  },
+  {
+    "repo": "Kong/insomnia",
+    "sha": "524e093bdfa616d6e3f4ba817937e207c4b1b3ef"
   },
   {
     "repo": "krahets/hello-algo",
     "sha": "e6bd76fb753374929829a9cfb1d330d4c85ad82e"
   },
   {
+    "repo": "LadybirdBrowser/ladybird",
+    "sha": "158a4ad0ebaa67eabfd2cb9b258d3309566e81f1",
+    "files": [
+      ".github/actions/cache-restore/action.yml",
+      ".github/actions/cache-save/action.yml",
+      ".github/actions/setup/action.yml",
+      ".github/workflows/backport-labels.yml",
+      ".github/workflows/backport.yml",
+      ".github/workflows/bench-pr.yml",
+      ".github/workflows/build-and-test.yml",
+      ".github/workflows/build-release.yml",
+      ".github/workflows/ci-image.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/dev-container.yml",
+      ".github/workflows/js-and-wasm-artifacts.yml",
+      ".github/workflows/js-and-wasm-benchmarks.yml",
+      ".github/workflows/libjs-test262.yml",
+      ".github/workflows/lint-code.yml",
+      ".github/workflows/lint-commits.yml",
+      ".github/workflows/macos-accessibility-tests.yml",
+      ".github/workflows/merge-conflict-labeler.yml",
+      ".github/workflows/nightly-lagom.yml",
+      ".github/workflows/notes-push.yml",
+      ".github/workflows/web-benchmarks.yml"
+    ]
+  },
+  {
     "repo": "langchain-ai/langchain",
-    "sha": "7df1c492807897957a76410f82da7062afea782e"
+    "sha": "7df1c492807897957a76410f82da7062afea782e",
+    "files": [
+      ".github/actions/uv_setup/action.yml",
+      ".github/workflows/_lint.yml",
+      ".github/workflows/_refresh_model_profiles.yml",
+      ".github/workflows/_release.yml",
+      ".github/workflows/_test_pydantic.yml",
+      ".github/workflows/_test_vcr.yml",
+      ".github/workflows/block_fork_main_prs.yml",
+      ".github/workflows/check_extras_sync.yml",
+      ".github/workflows/check_release_deps.yml",
+      ".github/workflows/check_versions.yml",
+      ".github/workflows/codspeed.yml",
+      ".github/workflows/openwiki-update.yml",
+      ".github/workflows/pr_labeler.yml",
+      ".github/workflows/pr_labeler_backfill.yml",
+      ".github/workflows/pr_lint.yml",
+      ".github/workflows/pr_lint_trailer.yml",
+      ".github/workflows/refresh_model_profiles.yml",
+      ".github/workflows/remove_waiting_on_author.yml",
+      ".github/workflows/reopen_on_assignment.yml",
+      ".github/workflows/require_issue_link.yml",
+      ".github/workflows/tag-external-issues.yml"
+    ]
   },
   {
     "repo": "langflow-ai/langflow",
-    "sha": "effd1a5dd0e4db1aca3f97599be9b1ca18dacf58"
+    "sha": "effd1a5dd0e4db1aca3f97599be9b1ca18dacf58",
+    "files": [
+      ".github/workflows/a11y-scan.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/community-label.yml",
+      ".github/workflows/conventional-labels-on-validation.yml",
+      ".github/workflows/cross-bundle-test.yml",
+      ".github/workflows/cross-platform-test.yml",
+      ".github/workflows/docker-build-v2.yml",
+      ".github/workflows/docker-nightly-build-arch.yml",
+      ".github/workflows/docs_test.yml",
+      ".github/workflows/gp-download.yml",
+      ".github/workflows/js_autofix.yml",
+      ".github/workflows/migration-validation.yml",
+      ".github/workflows/prepare-release-tag.yml",
+      ".github/workflows/python_test.yml",
+      ".github/workflows/release-inventory-gate.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/release_bundles.yml",
+      ".github/workflows/release_nightly.yml",
+      ".github/workflows/smoke-tests.yml",
+      ".github/workflows/stress-tests.yml",
+      ".github/workflows/test-coverage-advisor.yml"
+    ]
   },
   {
     "repo": "langfuse/langfuse",
-    "sha": "5060ca7a0b2d44aa2f65d2677aec6b3b475d2769"
+    "sha": "5060ca7a0b2d44aa2f65d2677aec6b3b475d2769",
+    "files": [
+      ".github/actions/notify-slack-failure/action.yml",
+      ".github/actions/preview-comment/action.yml",
+      ".github/workflows/api-spec-preview.yml",
+      ".github/workflows/cla-gate.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/cut-release.yml",
+      ".github/workflows/deploy.yml",
+      ".github/workflows/label-cursor-prs.yml",
+      ".github/workflows/langfuse-skills-sync.yml",
+      ".github/workflows/licencecheck.yml",
+      ".github/workflows/pipeline.yml",
+      ".github/workflows/preview-build.yml",
+      ".github/workflows/preview-health-check.yml",
+      ".github/workflows/preview-stale-cleanup.yml",
+      ".github/workflows/promote-main-to-production.yml",
+      ".github/workflows/rebase-security-pr.yml",
+      ".github/workflows/snyk-web.yml",
+      ".github/workflows/snyk-worker.yml",
+      ".github/workflows/stale_issues.yml",
+      ".github/workflows/validate-pr-title.yml",
+      ".github/workflows/warm-caches.yml"
+    ]
   },
   {
     "repo": "langgenius/dify",
-    "sha": "c835e4a1fd3b05c83f2c10b5105e102bc027c381"
+    "sha": "c835e4a1fd3b05c83f2c10b5105e102bc027c381",
+    "files": [
+      ".github/workflows/accessibility-e2e.yml",
+      ".github/workflows/build-push.yml",
+      ".github/workflows/cli-release.yml",
+      ".github/workflows/db-compatibility-matrix.yml",
+      ".github/workflows/db-migration-test.yml",
+      ".github/workflows/deploy-hitl-im-dev.yml",
+      ".github/workflows/deploy-saas.yml",
+      ".github/workflows/dify-ui-release.yml",
+      ".github/workflows/docker-build.yml",
+      ".github/workflows/hotfix-cherry-pick.yml",
+      ".github/workflows/labeler.yml",
+      ".github/workflows/main-ci.yml",
+      ".github/workflows/mysql-transaction-tests.yml",
+      ".github/workflows/pyrefly-diff-comment.yml",
+      ".github/workflows/pyrefly-diff.yml",
+      ".github/workflows/pyrefly-type-coverage-comment.yml",
+      ".github/workflows/pyrefly-type-coverage.yml",
+      ".github/workflows/sandbox-runtime-tests.yml",
+      ".github/workflows/semantic-pull-request.yml",
+      ".github/workflows/size-labeler.yml",
+      ".github/workflows/style.yml",
+      ".github/workflows/web-e2e.yml"
+    ]
   },
   {
     "repo": "laravel/laravel",
@@ -972,12 +2112,43 @@
     "sha": "16d0d95c02b19df6a8c841f1a0012d7b7367a340"
   },
   {
+    "repo": "Leonxlnx/taste-skill",
+    "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0"
+  },
+  {
     "repo": "lerna/lerna",
     "sha": "5ceef10ca02a938a65662371a1e16e900170d376"
   },
   {
     "repo": "lfnovo/open-notebook",
     "sha": "7836c770d2733c4f10c3b90aa657e4bfb1fe2ef3"
+  },
+  {
+    "repo": "LibreChat-AI/LibreChat",
+    "sha": "7b580c48848bfefd26d5777eb8cd1ca87f8ac9d9",
+    "files": [
+      ".github/actions/redis-binaries/action.yml",
+      ".github/workflows/a11y.yml",
+      ".github/workflows/bun-lockfile.yml",
+      ".github/workflows/cache-integration-tests.yml",
+      ".github/workflows/change-quality.yml",
+      ".github/workflows/channel-gateway.yml",
+      ".github/workflows/client.yml",
+      ".github/workflows/codegraph-e2e-vote-gate.yml",
+      ".github/workflows/data-provider.yml",
+      ".github/workflows/docker-publish.yml",
+      ".github/workflows/docker-smoke.yml",
+      ".github/workflows/langfuse-fanout.yml",
+      ".github/workflows/lighthouse.yml",
+      ".github/workflows/main-image-workflow.yml",
+      ".github/workflows/merge-gate-tests.yml",
+      ".github/workflows/merge-gate.yml",
+      ".github/workflows/playwright-mock.yml",
+      ".github/workflows/playwright-timings.yml",
+      ".github/workflows/retry-docker-builds.yml",
+      ".github/workflows/static-checks.yml",
+      ".github/workflows/sync-helm-chart-tags.yml"
+    ]
   },
   {
     "repo": "linshenkx/prompt-optimizer",
@@ -989,7 +2160,31 @@
   },
   {
     "repo": "lobehub/lobehub",
-    "sha": "6a9e6bc77bd66784e77a8da7d6191720d7e2f45b"
+    "sha": "6a9e6bc77bd66784e77a8da7d6191720d7e2f45b",
+    "files": [
+      ".github/actions/business-overlay/action.yml",
+      ".github/actions/desktop-build-setup/action.yml",
+      ".github/actions/desktop-cleanup-s3/action.yml",
+      ".github/actions/desktop-publish-sparkle/action.yml",
+      ".github/actions/desktop-upload-artifacts/action.yml",
+      ".github/actions/overlay-token/action.yml",
+      ".github/actions/overlay-type-check/action.yml",
+      ".github/actions/setup-node-pnpm/action.yml",
+      ".github/workflows/auto-i18n.yml",
+      ".github/workflows/auto-tag-release.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/desktop-release-request.yml",
+      ".github/workflows/e2e.yml",
+      ".github/workflows/pr-build-desktop.yml",
+      ".github/workflows/release-cli.yml",
+      ".github/workflows/release-desktop-core-ota.yml",
+      ".github/workflows/release-desktop-stable.yml",
+      ".github/workflows/release-model-bank.yml",
+      ".github/workflows/release-pr-version.yml",
+      ".github/workflows/revalidate-docs.yml",
+      ".github/workflows/sync.yml",
+      ".github/workflows/test.yml"
+    ]
   },
   {
     "repo": "localsend/localsend",
@@ -997,7 +2192,30 @@
   },
   {
     "repo": "localstack/localstack",
-    "sha": "8b9a79f05846835cf4dff63ab7eefdde9df83783"
+    "sha": "8b9a79f05846835cf4dff63ab7eefdde9df83783",
+    "files": [
+      ".github/workflows/asf-updates.yml",
+      ".github/workflows/aws-main.yml",
+      ".github/workflows/aws-tests-mamr.yml",
+      ".github/workflows/aws-tests-s3-image.yml",
+      ".github/workflows/aws-tests.yml",
+      ".github/workflows/create_artifact_with_features_files.yml",
+      ".github/workflows/dockerhub-description.yml",
+      ".github/workflows/marker-report.yml",
+      ".github/workflows/pr-cla.yml",
+      ".github/workflows/pr-enforce-no-major-minor-main.yml",
+      ".github/workflows/pr-validate-features-files.yml",
+      ".github/workflows/pr-welcome-first-time-contributors.yml",
+      ".github/workflows/rebase-release-prs.yml",
+      ".github/workflows/rebase-release-targeting-prs.yml",
+      ".github/workflows/stale-bot.yml",
+      ".github/workflows/sync-labels.yml",
+      ".github/workflows/tests-pro-integration.yml",
+      ".github/workflows/update-cfn-resources.yml",
+      ".github/workflows/update-openapi-spec.yml",
+      ".github/workflows/update-test-durations.yml",
+      ".github/workflows/validate-codeowners.yml"
+    ]
   },
   {
     "repo": "lodash/lodash",
@@ -1005,7 +2223,30 @@
   },
   {
     "repo": "louislam/uptime-kuma",
-    "sha": "d8e08ffb17a8ce7bfffaf362e303fb4f60be2048"
+    "sha": "d8e08ffb17a8ce7bfffaf362e303fb4f60be2048",
+    "files": [
+      ".github/actions/setup-atlascloud/action.yml",
+      ".github/workflows/ai-review.yml",
+      ".github/workflows/ai-slop.yml",
+      ".github/workflows/auto-test.yml",
+      ".github/workflows/autofix.yml",
+      ".github/workflows/build-docker-base.yml",
+      ".github/workflows/build-docker-push.yml",
+      ".github/workflows/codeql-analysis.yml",
+      ".github/workflows/conflict-labeler.yml",
+      ".github/workflows/deleted-pr.yml",
+      ".github/workflows/duplicate-issues.yml",
+      ".github/workflows/mark-as-draft-on-requesting-changes.yml",
+      ".github/workflows/new-contributor-pr.yml",
+      ".github/workflows/npm-update.yml",
+      ".github/workflows/pr-description-check.yml",
+      ".github/workflows/pr-title.yml",
+      ".github/workflows/prevent-file-change.yml",
+      ".github/workflows/release-3.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/stale-bot.yml",
+      ".github/workflows/validate.yml"
+    ]
   },
   {
     "repo": "lyswhut/lx-music-desktop",
@@ -1021,7 +2262,30 @@
   },
   {
     "repo": "mattermost/mattermost",
-    "sha": "22b4b373263f4e215f7cd7dda31ab6ff4c34f24d"
+    "sha": "22b4b373263f4e215f7cd7dda31ab6ff4c34f24d",
+    "files": [
+      ".github/actions/load-buildenv/action.yml",
+      ".github/actions/pack-cypress-deps/action.yml",
+      ".github/actions/unpack-cypress-deps/action.yml",
+      ".github/workflows/docs-ime-render.yml",
+      ".github/workflows/docs-preview-fork.yml",
+      ".github/workflows/docs-preview-template.yml",
+      ".github/workflows/docs-writer-merged-pr.yml",
+      ".github/workflows/e2e-ci-cache-warm.yml",
+      ".github/workflows/e2e-tests-cypress.yml",
+      ".github/workflows/e2e-tests-override-status.yml",
+      ".github/workflows/e2e-tests-playwright-rolling-upgrades-template.yml",
+      ".github/workflows/e2e-tests-playwright.yml",
+      ".github/workflows/e2e-tests-status-wiring.yml",
+      ".github/workflows/generate-changelog.yml",
+      ".github/workflows/i18n-ci-pr.yml",
+      ".github/workflows/mmctl-test-template.yml",
+      ".github/workflows/server-ci-cache-warm.yml",
+      ".github/workflows/server-ci-nightly-race.yml",
+      ".github/workflows/server-ci-report.yml",
+      ".github/workflows/server-image-check.yml",
+      ".github/workflows/tag-public-module.yaml"
+    ]
   },
   {
     "repo": "mattpocock/skills",
@@ -1029,11 +2293,59 @@
   },
   {
     "repo": "medusajs/medusa",
-    "sha": "b574d7764ecb390eb2e9f686ffeaea09b522281d"
+    "sha": "b574d7764ecb390eb2e9f686ffeaea09b522281d",
+    "files": [
+      ".github/actions/cache-deps/action.yml",
+      ".github/workflows/action.yml",
+      ".github/workflows/admin-i18n-validation.yml",
+      ".github/workflows/agent-docs-scan.yml",
+      ".github/workflows/ai-rewrite-timer.yml",
+      ".github/workflows/algolia-api-indexer.yml",
+      ".github/workflows/cloud-webhooks-docs-automation.yml",
+      ".github/workflows/dependency-checks.yml",
+      ".github/workflows/docs-automation.yml",
+      ".github/workflows/docs-test.yml",
+      ".github/workflows/draft-release.yml",
+      ".github/workflows/fix-docs-action.yml",
+      ".github/workflows/notify-docs-consumers.yml",
+      ".github/workflows/notify-os-bot-prs.yml",
+      ".github/workflows/nudge-preview-bump.yml",
+      ".github/workflows/release-reminder.yml",
+      ".github/workflows/stale-bot.yml",
+      ".github/workflows/sync-docs-to-r2.yml",
+      ".github/workflows/triage-dependabot-alerts.yml",
+      ".github/workflows/triage-issue-action.yml",
+      ".github/workflows/triage-issues.yml",
+      ".github/workflows/update-dependencies.yml",
+      ".github/workflows/validate-http-types.yml"
+    ]
   },
   {
     "repo": "mem0ai/mem0",
-    "sha": "50d6f4435b39a94fcc410fc25b45e237849d3bc5"
+    "sha": "50d6f4435b39a94fcc410fc25b45e237849d3bc5",
+    "files": [
+      ".github/workflows/agent-plugins-python-checks.yml",
+      ".github/workflows/agent-plugins-typescript-checks.yml",
+      ".github/workflows/ci-gate.yml",
+      ".github/workflows/cli-node-ci.yml",
+      ".github/workflows/cli-python-cd.yml",
+      ".github/workflows/cli-python-ci.yml",
+      ".github/workflows/deepseek-plugin-cd.yml",
+      ".github/workflows/deepseek-plugin-checks.yml",
+      ".github/workflows/docs-llms-txt-check.yml",
+      ".github/workflows/mem0-strands-cd.yml",
+      ".github/workflows/mem0-strands-checks.yml",
+      ".github/workflows/n8n-nodes-mem0-checks.yml",
+      ".github/workflows/openclaw-cd.yml",
+      ".github/workflows/openclaw-checks.yml",
+      ".github/workflows/opencode-plugin-checks.yml",
+      ".github/workflows/pi-agent-plugin-checks.yml",
+      ".github/workflows/pr-gate.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/vercel-ai-cd.yml",
+      ".github/workflows/zapier-mem0-cd.yml",
+      ".github/workflows/zapier-mem0-checks.yml"
+    ]
   },
   {
     "repo": "mermaid-js/mermaid",
@@ -1041,35 +2353,42 @@
   },
   {
     "repo": "meta/astryx",
-    "sha": "63b4f0fd359c8f6897a19a6d989a3b2dc4741c8f"
+    "sha": "63b4f0fd359c8f6897a19a6d989a3b2dc4741c8f",
+    "files": [
+      ".github/actions/ci-admission/action.yml",
+      ".github/actions/heavy-caps/action.yml",
+      ".github/workflows/audits-at-head.yml",
+      ".github/workflows/ci-review-pass.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/cli-global-mode-smoke.yml",
+      ".github/workflows/cli-smoke-test.yml",
+      ".github/workflows/crowdin-upload.yml",
+      ".github/workflows/deploy.yml",
+      ".github/workflows/hardening-issue.yml",
+      ".github/workflows/interaction-record-refresh.yml",
+      ".github/workflows/lint.yml",
+      ".github/workflows/perf-nightly.yml",
+      ".github/workflows/platform-only-tests.yml",
+      ".github/workflows/prune-branches.yml",
+      ".github/workflows/release-recheck.yml",
+      ".github/workflows/rerequest-review-on-update.yml",
+      ".github/workflows/review-clear.yml",
+      ".github/workflows/review-signal.yml",
+      ".github/workflows/roster-drift.yml",
+      ".github/workflows/vibe-screenshots.yml"
+    ]
   },
   {
     "repo": "meta/docusaurus",
     "sha": "1223ca77b185b984d6e92a8caf9fa6794adba545"
   },
   {
-    "repo": "microsoft/AI-For-Beginners",
-    "sha": "1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3"
-  },
-  {
-    "repo": "microsoft/ML-For-Beginners",
-    "sha": "8e5c0dfffdb56181450363f9ccd880bc69737ae8"
-  },
-  {
-    "repo": "microsoft/PowerToys",
-    "sha": "dd9de352d28eb374cf07a089fdcb9f0b4104978e"
-  },
-  {
-    "repo": "microsoft/TypeScript",
-    "sha": "d4911ef5daef000febd87a3720fc5a4fdd039f76"
-  },
-  {
-    "repo": "microsoft/Web-Dev-For-Beginners",
-    "sha": "93b9967af14efd43246c713217dad40d7c27c2f5"
-  },
-  {
     "repo": "microsoft/ai-agents-for-beginners",
     "sha": "ee20681bf677292124454a047e8c1908305fced3"
+  },
+  {
+    "repo": "microsoft/AI-For-Beginners",
+    "sha": "1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3"
   },
   {
     "repo": "microsoft/autogen",
@@ -1084,20 +2403,90 @@
     "sha": "06dd724d5ea980f03a25de87a02f5d25c68addd3"
   },
   {
+    "repo": "microsoft/ML-For-Beginners",
+    "sha": "8e5c0dfffdb56181450363f9ccd880bc69737ae8"
+  },
+  {
     "repo": "microsoft/playwright",
-    "sha": "ba31ecceed0f6ad4d421ef3c25fdaabade3d9599"
+    "sha": "ba31ecceed0f6ad4d421ef3c25fdaabade3d9599",
+    "files": [
+      ".github/actions/ci-env/action.yml",
+      ".github/workflows/agent-review.yml",
+      ".github/workflows/agent-task.yml",
+      ".github/workflows/daily-roll-chromium-tip-of-tree.yml",
+      ".github/workflows/daily-roll-chromium.yml",
+      ".github/workflows/daily-roll-deps.yml",
+      ".github/workflows/daily-roll-stable-test-runner.yml",
+      ".github/workflows/daily-tests-bidi.yml",
+      ".github/workflows/daily-update-test-results-db.yml",
+      ".github/workflows/manual-list-copilot-models.yml",
+      ".github/workflows/manual-make-release-branch.yml",
+      ".github/workflows/manual-publish-extension.yml",
+      ".github/workflows/pr-publish-test-results.yml",
+      ".github/workflows/pr-tests-bidi.yml",
+      ".github/workflows/pr-tests-chromium-roll.yml",
+      ".github/workflows/pr-tests-docker.yml",
+      ".github/workflows/pr-tests-webview-simulator.yml",
+      ".github/workflows/publish_manual.yml",
+      ".github/workflows/publish_release.yml",
+      ".github/workflows/release-tests-docker.yml",
+      ".github/workflows/reusable-tests-docker.yml"
+    ]
   },
   {
     "repo": "microsoft/playwright-mcp",
-    "sha": "24f972d84083d56f87e95e41cf7dfa617b76f8a0"
+    "sha": "24f972d84083d56f87e95e41cf7dfa617b76f8a0",
+    "files": [
+      ".github/workflows/agent-release.yml",
+      ".github/workflows/agent-task.yml",
+      ".github/workflows/agent-triage.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/publish.yml",
+      ".github/workflows/weekly-roll-playwright.yml"
+    ]
+  },
+  {
+    "repo": "microsoft/PowerToys",
+    "sha": "dd9de352d28eb374cf07a089fdcb9f0b4104978e"
   },
   {
     "repo": "microsoft/terminal",
     "sha": "74da6b602c25b333e24261e39fc39a3820ddd0d0"
   },
   {
+    "repo": "microsoft/TypeScript",
+    "sha": "d4911ef5daef000febd87a3720fc5a4fdd039f76"
+  },
+  {
     "repo": "microsoft/vscode",
-    "sha": "aaee035af7e4f8124a9a2385fb0d37c6d4153e3c"
+    "sha": "aaee035af7e4f8124a9a2385fb0d37c6d4153e3c",
+    "files": [
+      ".github/actions/detect-agent-host-e2e-changes/action.yml",
+      ".github/actions/detect-missing-caches/action.yml",
+      ".github/actions/install-linux-packages/action.yml",
+      ".github/actions/issue-triage/action.yml",
+      ".github/actions/milestone-assignment/action.yml",
+      ".github/actions/restore-playwright/action.yml",
+      ".github/actions/save-pnpm-store/action.yml",
+      ".github/actions/setup-electron/action.yml",
+      ".github/actions/test-chat-lib/action.yml",
+      ".github/workflows/chat-lib-package.yml",
+      ".github/workflows/chat-perf.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/component-fixtures.yml",
+      ".github/workflows/css-order-scan.yml",
+      ".github/workflows/milestone-assignment.yml",
+      ".github/workflows/pr-darwin-test.yml",
+      ".github/workflows/pr-linux-test.yml",
+      ".github/workflows/pr-win32-test.yml",
+      ".github/workflows/pr-workspace-images.yml",
+      ".github/workflows/pr.yml",
+      ".github/workflows/sessions-e2e.yml"
+    ]
+  },
+  {
+    "repo": "microsoft/Web-Dev-For-Beginners",
+    "sha": "93b9967af14efd43246c713217dad40d7c27c2f5"
   },
   {
     "repo": "mifi/lossless-cut",
@@ -1108,8 +2497,43 @@
     "sha": "7aac2a2c5b7c882e68c1ce017d8256be2feea27f"
   },
   {
+    "repo": "Mintplex-Labs/anything-llm",
+    "sha": "6addb45d6659a573e35d7b33794d2e9e81c7e0ba"
+  },
+  {
+    "repo": "mise-plugins/vfox-gcloud",
+    "sha": "e13c7fc901f73895ad8ccb53296943bf2999a0a7"
+  },
+  {
+    "repo": "MisterBooo/LeetCodeAnimation",
+    "sha": "e853d7a5a893292b9d4636c78c080daf11552c81"
+  },
+  {
     "repo": "moby/moby",
-    "sha": "761d0d672254d063debff51485b856cc5b74777b"
+    "sha": "761d0d672254d063debff51485b856cc5b74777b",
+    "files": [
+      ".github/actions/ensure-windows-docker/action.yml",
+      ".github/actions/setup-runner/action.yml",
+      ".github/actions/setup-tracing/action.yml",
+      ".github/actions/setup-windows-test-daemon/action.yml",
+      ".github/workflows/.dco.yml",
+      ".github/workflows/.test-unit.yml",
+      ".github/workflows/.test.yml",
+      ".github/workflows/.vm.yml",
+      ".github/workflows/.windows.yml",
+      ".github/workflows/bin-image.yml",
+      ".github/workflows/buildkit.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/labeler.yml",
+      ".github/workflows/pr-review-trigger.yml",
+      ".github/workflows/pr-review.yml",
+      ".github/workflows/vm.yml",
+      ".github/workflows/windows-2022.yml",
+      ".github/workflows/windows-2025.yml",
+      ".github/workflows/windows-integration-flaky.yml",
+      ".github/workflows/zizmor.yml"
+    ]
   },
   {
     "repo": "modelcontextprotocol/servers",
@@ -1117,15 +2541,57 @@
   },
   {
     "repo": "moeru-ai/airi",
-    "sha": "5850a7d960509436e6cec0babe9dc15706194dee"
+    "sha": "5850a7d960509436e6cec0babe9dc15706194dee",
+    "files": [
+      ".github/actions/save-turbo-cache/action.yml",
+      ".github/workflows/agent-scan.yml",
+      ".github/workflows/alint.yml",
+      ".github/workflows/deploy-cloudflare-auth-ui.yml",
+      ".github/workflows/deploy-cloudflare-workers-dev-server.yml",
+      ".github/workflows/deploy-cloudflare-workers-preview-prepare.yml",
+      ".github/workflows/i18n-locale-check.yml",
+      ".github/workflows/native-backdrop.yml",
+      ".github/workflows/ops-slash-command-dispatch.yml",
+      ".github/workflows/ops-slash-command-hold.yml",
+      ".github/workflows/plugin-entrypoints.yml",
+      ".github/workflows/pr-review-labels.yml",
+      ".github/workflows/pr-triage-dispatch.yml",
+      ".github/workflows/release-docker.yaml",
+      ".github/workflows/release-pkg.yaml",
+      ".github/workflows/release-pocket-android.yml",
+      ".github/workflows/release-tamagotchi-steam.yml",
+      ".github/workflows/release-tamagotchi.yml",
+      ".github/workflows/release-vsix.yaml",
+      ".github/workflows/sponsors-svg.yml",
+      ".github/workflows/update-nix-pnpm-deps-hash.yaml"
+    ]
   },
   {
     "repo": "morluto/rea",
-    "sha": "3c37ca5d3510705afe87fb97825c84b4f5674c99"
-  },
-  {
-    "repo": "motiondivision/motion",
-    "sha": "a0edfa4242aa3571eaea010e258e702117a1be6e"
+    "sha": "3c37ca5d3510705afe87fb97825c84b4f5674c99",
+    "files": [
+      ".github/actions/host-apt-packages/action.yml",
+      ".github/actions/portable-build-cache/action.yml",
+      ".github/actions/publish-mcp/action.yml",
+      ".github/actions/windows-cross-compiler/action.yml",
+      ".github/workflows/cache-retention.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/nativeaot-fixtures.yml",
+      ".github/workflows/pages.yml",
+      ".github/workflows/real-agentenv.yml",
+      ".github/workflows/real-browser.yml",
+      ".github/workflows/real-evm-interface.yml",
+      ".github/workflows/real-ghidra-windows.yml",
+      ".github/workflows/real-packet-capture.yml",
+      ".github/workflows/real-recorded-crash.yml",
+      ".github/workflows/real-signal-recording.yml",
+      ".github/workflows/real-web-network-captures.yml",
+      ".github/workflows/release-abandon.yml",
+      ".github/workflows/release-recovery.yml",
+      ".github/workflows/website-check.yml",
+      ".github/workflows/website-pages.yml"
+    ]
   },
   {
     "repo": "mrdoob/three.js",
@@ -1140,6 +2606,10 @@
     "sha": "ade045b9b0c87d929dfd70a090e477435ad3a27d"
   },
   {
+    "repo": "MunGell/awesome-for-beginners",
+    "sha": "f7305759152e612c4f77bc373b04f2a700669741"
+  },
+  {
     "repo": "musistudio/claude-code-router",
     "sha": "6b6ca0cbc47398fb95d55cf01cc5734d45da1130"
   },
@@ -1149,7 +2619,36 @@
   },
   {
     "repo": "n8n-io/n8n",
-    "sha": "ace6709c37c7a461cbf4b346803a1a4d1bb22f53"
+    "sha": "ace6709c37c7a461cbf4b346803a1a4d1bb22f53",
+    "files": [
+      ".github/actions/run-workflow-script/action.yml",
+      ".github/actions/setup-nodejs/action.yml",
+      ".github/workflows/backport.yml",
+      ".github/workflows/build-node-pc-image.yml",
+      ".github/workflows/build-windows.yml",
+      ".github/workflows/ci-mcp-evals.yml",
+      ".github/workflows/docker-build-smoke.yml",
+      ".github/workflows/release-docs-backend.yml",
+      ".github/workflows/release-promote-backport-labels.yml",
+      ".github/workflows/release-publish-new-package.yml",
+      ".github/workflows/release-set-stable-npm-packages-to-latest.yml",
+      ".github/workflows/security-trivy-scan-callable.yml",
+      ".github/workflows/test-deployment-cells.yml",
+      ".github/workflows/test-e2e-reusable.yml",
+      ".github/workflows/test-evals-ai-release.yml",
+      ".github/workflows/test-evals-ai.yml",
+      ".github/workflows/test-evals-mcp.yml",
+      ".github/workflows/test-release-smoke.yml",
+      ".github/workflows/test-workflows-nightly.yml",
+      ".github/workflows/util-refresh-cubic-schema.yml",
+      ".github/workflows/util-update-boundaries-baseline.yml",
+      ".github/workflows/util-update-get-n8n-versions.yml",
+      ".github/workflows/util-update-node-popularity.yml"
+    ]
+  },
+  {
+    "repo": "NationalSecurityAgency/ghidra",
+    "sha": "22a486da46cb5c5a5404e2264c3fbc6e0e36b76e"
   },
   {
     "repo": "nativefier/nativefier",
@@ -1161,7 +2660,34 @@
   },
   {
     "repo": "neovim/neovim",
-    "sha": "4fe31d8fbb06f3c085ede7cab8d0490978f35d2a"
+    "sha": "4fe31d8fbb06f3c085ede7cab8d0490978f35d2a",
+    "files": [
+      ".github/actions/cache/action.yml",
+      ".github/workflows/backport.yml",
+      ".github/workflows/build.yml",
+      ".github/workflows/build_dummy.yml",
+      ".github/workflows/build_wasm.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/coverity.yml",
+      ".github/workflows/docs.yml",
+      ".github/workflows/labeler_issue.yml",
+      ".github/workflows/labeler_pr.yml",
+      ".github/workflows/lintcommit_dummy.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/response.yml",
+      ".github/workflows/reviewers_add.yml",
+      ".github/workflows/reviewers_remove.yml",
+      ".github/workflows/test.yml",
+      ".github/workflows/test_bsd.yml",
+      ".github/workflows/test_wasm.yml",
+      ".github/workflows/test_windows.yml",
+      ".github/workflows/vim_patches.yml",
+      ".github/workflows/zizmor.yml"
+    ]
+  },
+  {
+    "repo": "NervJS/taro",
+    "sha": "e4296978c80b41c72fb2b99b64580059592cdaa2"
   },
   {
     "repo": "nestjs/nest",
@@ -1169,7 +2695,30 @@
   },
   {
     "repo": "netdata/netdata",
-    "sha": "7c9cb4ef01c5dd3c08f4cf10d1b2fdc1f0fdf539"
+    "sha": "7c9cb4ef01c5dd3c08f4cf10d1b2fdc1f0fdf539",
+    "files": [
+      ".github/workflows/build.yml",
+      ".github/workflows/check-markdown.yml",
+      ".github/workflows/checks.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/credential-file-tests.yml",
+      ".github/workflows/dem-runtime-companion-check.yml",
+      ".github/workflows/dem-runtime-node-tests.yml",
+      ".github/workflows/docker.yml",
+      ".github/workflows/generate-integrations.yml",
+      ".github/workflows/go-tests.yml",
+      ".github/workflows/labeler.yml",
+      ".github/workflows/nd-run-tests.yml",
+      ".github/workflows/platform-eol-check.yml",
+      ".github/workflows/prometheus-profile-tests.yml",
+      ".github/workflows/rust-advisories.yml",
+      ".github/workflows/rust-tests.yml",
+      ".github/workflows/snmp-topology-tests.yml",
+      ".github/workflows/tests.yml",
+      ".github/workflows/topology-container-tests.yml",
+      ".github/workflows/trigger-learn-update.yml",
+      ".github/workflows/updater-upload.yml"
+    ]
   },
   {
     "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -1177,7 +2726,30 @@
   },
   {
     "repo": "nexu-io/open-design",
-    "sha": "cfd8c4fa3a1eafcbc229808d1c55dd8de086924b"
+    "sha": "cfd8c4fa3a1eafcbc229808d1c55dd8de086924b",
+    "files": [
+      ".github/actions/bake-previews/action.yml",
+      ".github/actions/configure-ci-parallelism/action.yml",
+      ".github/actions/defer-pack-cache/action.yml",
+      ".github/workflows/autofix.atom.yml",
+      ".github/workflows/backport.yml",
+      ".github/workflows/bake-plugin-previews.yml",
+      ".github/workflows/cache-maintenance.yml",
+      ".github/workflows/catalog-publish.yml",
+      ".github/workflows/contributor-maintainer-check.yml",
+      ".github/workflows/convergence-exact.atom.yml",
+      ".github/workflows/cut-release.yml",
+      ".github/workflows/discord-resolved.yml",
+      ".github/workflows/e2e-coverage-reminder.yml",
+      ".github/workflows/main-prerelease-win-smoke.yml",
+      ".github/workflows/refresh-contributors-wall.yml",
+      ".github/workflows/release-gate.yml",
+      ".github/workflows/release-prerelease.yml",
+      ".github/workflows/release-rollback.yml",
+      ".github/workflows/release-stable.yml",
+      ".github/workflows/release-withdraw.yml",
+      ".github/workflows/stale-issues.yml"
+    ]
   },
   {
     "repo": "nilbuild/developer-roadmap",
@@ -1189,19 +2761,120 @@
   },
   {
     "repo": "nodejs/node",
-    "sha": "b8a3d23a15d03aa4d0607c57acf1da1f4c09034d"
+    "sha": "b8a3d23a15d03aa4d0607c57acf1da1f4c09034d",
+    "files": [
+      ".github/actions/undici-wpt-current/action.yml",
+      ".github/workflows/auto-start-ci.yml",
+      ".github/workflows/build-shared.yml",
+      ".github/workflows/close-stalled.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/contributor-guidance.yml",
+      ".github/workflows/coverage-linux-without-intl.yml",
+      ".github/workflows/coverage-windows.yml",
+      ".github/workflows/create-release-proposal.yml",
+      ".github/workflows/daily.yml",
+      ".github/workflows/find-inactive-collaborators.yml",
+      ".github/workflows/find-inactive-tsc.yml",
+      ".github/workflows/label-flaky-test-issue.yml",
+      ".github/workflows/label-pr.yml",
+      ".github/workflows/lint-release-proposal.yml",
+      ".github/workflows/scorecard.yml",
+      ".github/workflows/stress-test.yml",
+      ".github/workflows/test-linux-perfetto.yml",
+      ".github/workflows/test-macos.yml",
+      ".github/workflows/tools.yml",
+      ".github/workflows/update-v8.yml"
+    ]
   },
   {
     "repo": "nomic-ai/gpt4all",
     "sha": "b666d16db5aeab8b91aaf7963adcee9c643734d7"
   },
   {
+    "repo": "NousResearch/hermes-agent",
+    "sha": "6f87f5263d215034a1d442ba361e43c64a393264",
+    "files": [
+      ".github/actions/desktop-build-cache/action.yml",
+      ".github/actions/e2e-screen-record/action.yml",
+      ".github/actions/nix-setup/action.yml",
+      ".github/workflows/archive-inputs.yml",
+      ".github/workflows/bootstrap-installer.yml",
+      ".github/workflows/canary-release.yml",
+      ".github/workflows/catalog-core-imports.yml",
+      ".github/workflows/catalog-dead-repos.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/deploy-site.yml",
+      ".github/workflows/desktop-bundled-release.yml",
+      ".github/workflows/docker.yml",
+      ".github/workflows/docs-search-monitor.yml",
+      ".github/workflows/install-e2e-macos-run.yml",
+      ".github/workflows/lint.yml",
+      ".github/workflows/remote-backends.yml",
+      ".github/workflows/rust-tests.yml",
+      ".github/workflows/sandbox-image.yml",
+      ".github/workflows/stable-release.yml",
+      ".github/workflows/tests.yml",
+      ".github/workflows/windows-desktop-attach-e2e.yml"
+    ]
+  },
+  {
     "repo": "novuhq/novu",
-    "sha": "4def5cecce7dd8e82750d7336af576bc3415e15d"
+    "sha": "4def5cecce7dd8e82750d7336af576bc3415e15d",
+    "files": [
+      ".github/actions/cache/action.yml",
+      ".github/actions/checkout-submodules/action.yml",
+      ".github/actions/run-backend/action.yml",
+      ".github/actions/setup-project-minimal/action.yml",
+      ".github/actions/setup-redis-cluster/action.yml",
+      ".github/actions/slack-notify-on-failure/action.yml",
+      ".github/actions/start-localstack/action.yml",
+      ".github/workflows/agent-evals.yml",
+      ".github/workflows/agent-onboarding-webhook.yml",
+      ".github/workflows/check-only.yml",
+      ".github/workflows/check-submodule-sync-merge.yaml",
+      ".github/workflows/codeql-analysis.yml",
+      ".github/workflows/community-label.yml",
+      ".github/workflows/contributor-checks.yml",
+      ".github/workflows/deploy.yml",
+      ".github/workflows/novu-box-nightly.yml",
+      ".github/workflows/on-pr.yml",
+      ".github/workflows/on-push-trigger.yml",
+      ".github/workflows/prod-deploy-web.yml",
+      ".github/workflows/reusable-inbound-mail-e2e.yml",
+      ".github/workflows/rollback.yml",
+      ".github/workflows/sync-skills.yml"
+    ]
+  },
+  {
+    "repo": "Nutlope/hallmark",
+    "sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
   },
   {
     "repo": "nuxt/nuxt",
-    "sha": "3c11bd6e536bb30501af031b3e5782a11f369d71"
+    "sha": "3c11bd6e536bb30501af031b3e5782a11f369d71",
+    "files": [
+      ".github/workflows/agent-scan.yml",
+      ".github/workflows/autofix.yml",
+      ".github/workflows/bench.yml",
+      ".github/workflows/cache-cleanup.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/dependency-review.yml",
+      ".github/workflows/detect-bot-opt-in.yml",
+      ".github/workflows/docs-check-links.yml",
+      ".github/workflows/issue-labelled.yml",
+      ".github/workflows/label-pr.yml",
+      ".github/workflows/lint-workflows.yml",
+      ".github/workflows/notify-resolved-issues.yml",
+      ".github/workflows/possible-bot.yml",
+      ".github/workflows/pull-preview.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/scorecards.yml",
+      ".github/workflows/semantic-pull-requests.yml",
+      ".github/workflows/stale.yml",
+      ".github/workflows/team-triage.yml",
+      ".github/workflows/translations.yml",
+      ".github/workflows/zizmor.yml"
+    ]
   },
   {
     "repo": "nvbn/thefuck",
@@ -1213,7 +2886,32 @@
   },
   {
     "repo": "obsproject/obs-studio",
-    "sha": "d6101e1a8a38447f10eddc434c30f347ea827452"
+    "sha": "d6101e1a8a38447f10eddc434c30f347ea827452",
+    "files": [
+      ".github/actions/build-obs/action.yaml",
+      ".github/actions/compatibility-validator/action.yaml",
+      ".github/actions/flatpak-builder-lint/action.yaml",
+      ".github/actions/flatpak-manifest-validator/action.yaml",
+      ".github/actions/generate-docs/action.yaml",
+      ".github/actions/package-obs/action.yaml",
+      ".github/actions/qt-xml-validator/action.yaml",
+      ".github/actions/run-clang-format/action.yaml",
+      ".github/actions/run-swift-format/action.yaml",
+      ".github/actions/services-validator/action.yaml",
+      ".github/actions/setup-macos-codesigning/action.yaml",
+      ".github/actions/sparkle-appcast/action.yaml",
+      ".github/actions/steam-upload/action.yaml",
+      ".github/actions/windows-analysis/action.yaml",
+      ".github/actions/windows-patches/action.yaml",
+      ".github/actions/windows-signing/action.yaml",
+      ".github/workflows/analyze-project.yaml",
+      ".github/workflows/build-project.yaml",
+      ".github/workflows/check-format.yaml",
+      ".github/workflows/dispatch.yaml",
+      ".github/workflows/pr-pull.yaml",
+      ".github/workflows/push.yaml",
+      ".github/workflows/sign-windows.yaml"
+    ]
   },
   {
     "repo": "ocornut/imgui",
@@ -1237,7 +2935,33 @@
   },
   {
     "repo": "openai/codex",
-    "sha": "6933743d6eeabb395edd053583b3a89968cecd5b"
+    "sha": "6933743d6eeabb395edd053583b3a89968cecd5b",
+    "files": [
+      ".github/actions/build-bazel-release/action.yml",
+      ".github/actions/build-cargo-package-binaries/action.yml",
+      ".github/actions/linux-code-sign/action.yml",
+      ".github/actions/publish-dotslash/action.yml",
+      ".github/actions/setup-akv-pkcs11-codesigning/action.yaml",
+      ".github/actions/setup-bazel-windows/action.yml",
+      ".github/actions/setup-ci/action.yml",
+      ".github/actions/setup-msvc-env/action.yml",
+      ".github/actions/setup-python-release-tools/action.yml",
+      ".github/actions/setup-rusty-v8/action.yml",
+      ".github/workflows/bazel.yml",
+      ".github/workflows/blob-size-policy.yml",
+      ".github/workflows/cargo-deny.yml",
+      ".github/workflows/cla.yml",
+      ".github/workflows/close-stale-contributor-prs.yml",
+      ".github/workflows/issue-labeler.yml",
+      ".github/workflows/python-sdk-cli-release.yml",
+      ".github/workflows/python-sdk-release.yml",
+      ".github/workflows/r2-release.yml",
+      ".github/workflows/rust-ci-full.yml",
+      ".github/workflows/rust-release-provisioned-macos.yml",
+      ".github/workflows/rust-release-windows.yml",
+      ".github/workflows/rust-release.yml",
+      ".github/workflows/v8-canary.yml"
+    ]
   },
   {
     "repo": "openai/openai-cookbook",
@@ -1249,11 +2973,64 @@
   },
   {
     "repo": "openbq-org/OpenBB",
-    "sha": "97d575ea360144bafb71e986040f27f9df5d6cef"
+    "sha": "97d575ea360144bafb71e986040f27f9df5d6cef",
+    "files": [
+      ".github/workflows/build-desktop-win64.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/draft-release.yml",
+      ".github/workflows/lint-openbb-cli.yml",
+      ".github/workflows/lint-openbb-platform.yml",
+      ".github/workflows/publish-openbb-fred.yml",
+      ".github/workflows/publish-openbb-imf.yml",
+      ".github/workflows/publish-openbb-index.yml",
+      ".github/workflows/publish-openbb-jodi.yml",
+      ".github/workflows/publish-openbb-nasdaq.yml",
+      ".github/workflows/publish-openbb-news.yml",
+      ".github/workflows/publish-openbb-platform-api.yml",
+      ".github/workflows/publish-openbb-technical.yml",
+      ".github/workflows/publish-openbb-tmx.yml",
+      ".github/workflows/publish-openbb.yml",
+      ".github/workflows/test-unit-cli.yml",
+      ".github/workflows/test-unit-openbb-cftc.yml",
+      ".github/workflows/test-unit-openbb-charting.yml",
+      ".github/workflows/test-unit-openbb-deribit.yml",
+      ".github/workflows/test-unit-openbb-econometrics.yml",
+      ".github/workflows/test-unit-openbb-famafrench.yml",
+      ".github/workflows/test-unit-openbb-quantitative.yml",
+      ".github/workflows/test-unit-openbb-sec.yml"
+    ]
   },
   {
     "repo": "openclaw/openclaw",
-    "sha": "bbc0f5306b1ed53d0079872239eaeaae724e23f6"
+    "sha": "bbc0f5306b1ed53d0079872239eaeaae724e23f6",
+    "files": [
+      ".github/actions/postgres-conformance/action.yml",
+      ".github/actions/setup-ripgrep/action.yml",
+      ".github/workflows/authorized-beta-focused-validation.yml",
+      ".github/workflows/auto-response.yml",
+      ".github/workflows/ci-build-artifacts-testbox.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/docker-release.yml",
+      ".github/workflows/full-release-candidate.yml",
+      ".github/workflows/ios-periphery.yml",
+      ".github/workflows/labeler.yml",
+      ".github/workflows/linux-app-release.yml",
+      ".github/workflows/mantis-discord-smoke.yml",
+      ".github/workflows/mantis-discord-status-reactions.yml",
+      ".github/workflows/mantis-discord-thread-attachment.yml",
+      ".github/workflows/openclaw-npm-release.yml",
+      ".github/workflows/openclaw-release-prepare.yml",
+      ".github/workflows/plugin-npm-trust-closeout.yml",
+      ".github/workflows/plugin-prerelease.yml",
+      ".github/workflows/postgres-conformance-weekly.yml",
+      ".github/workflows/shared-openclawkit-periphery.yml",
+      ".github/workflows/update-migration.yml"
+    ]
+  },
+  {
+    "repo": "OpenCut-app/OpenCut",
+    "sha": "e668010778568641babef2cc40be4703ae6916d6"
   },
   {
     "repo": "opencv/opencv",
@@ -1264,8 +3041,62 @@
     "sha": "b43b76e09c1b8693fbad199e88f416e61324cfa0"
   },
   {
+    "repo": "OpenHands/OpenHands",
+    "sha": "866c20e347267c5b05ecd728d549fd99e799a716",
+    "files": [
+      ".github/workflows/bump-pins.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/desktop-linux.yml",
+      ".github/workflows/desktop-macos.yml",
+      ".github/workflows/desktop-windows.yml",
+      ".github/workflows/docker.yml",
+      ".github/workflows/issue-duplicate-checker.yml",
+      ".github/workflows/issue-readiness-check.yml",
+      ".github/workflows/mock-llm-e2e.yml",
+      ".github/workflows/npm-publish.yml",
+      ".github/workflows/pr-artifacts-comment.yml",
+      ".github/workflows/pr-artifacts.yml",
+      ".github/workflows/pr-description-check.yml",
+      ".github/workflows/pr-label.yml",
+      ".github/workflows/pr.yml",
+      ".github/workflows/release-ready.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/sdk-version-sync.yml",
+      ".github/workflows/update-debian-snapshot.yml",
+      ".github/workflows/verify-skill-isolation.yml",
+      ".github/workflows/windows-install-e2e.yml"
+    ]
+  },
+  {
     "repo": "openinterpreter/openinterpreter",
-    "sha": "7a61085a57d1ffd527cfeed88e953438f456e40e"
+    "sha": "7a61085a57d1ffd527cfeed88e953438f456e40e",
+    "files": [
+      ".github/actions/build-bazel-package-binaries/action.yml",
+      ".github/actions/build-codex-packages/action.yml",
+      ".github/actions/check-clean-worktree/action.yml",
+      ".github/actions/windows-code-sign/action.yml",
+      ".github/workflows/bazel.yml",
+      ".github/workflows/blocking-ci.yml",
+      ".github/workflows/cargo-ci-full.yml",
+      ".github/workflows/cargo-ci.yml",
+      ".github/workflows/public-ci.yml",
+      ".github/workflows/python-runtime-build.yml",
+      ".github/workflows/python-sdk-build.yml",
+      ".github/workflows/python-sdk-cli-release.yml",
+      ".github/workflows/python-sdk-release.yml",
+      ".github/workflows/r2-release.yml",
+      ".github/workflows/rust-ci-full.yml",
+      ".github/workflows/rust-ci.yml",
+      ".github/workflows/rust-release-provisioned-macos.yml",
+      ".github/workflows/rust-release-windows.yml",
+      ".github/workflows/rust-release.yml",
+      ".github/workflows/sdk.yml",
+      ".github/workflows/v8-canary.yml"
+    ]
+  },
+  {
+    "repo": "OpenMontageInc/OpenMontage",
+    "sha": "4b5c6d96a37d0e271737e51ba7e1ec4627eb5957"
   },
   {
     "repo": "ossu/computer-science",
@@ -1277,15 +3108,69 @@
   },
   {
     "repo": "oven-sh/bun",
-    "sha": "ff812d42052bc5fece7521cff1965320f5f638a5"
+    "sha": "ff812d42052bc5fece7521cff1965320f5f638a5",
+    "files": [
+      ".github/actions/rust-lint-setup/action.yml",
+      ".github/actions/setup-bun/action.yml",
+      ".github/workflows/auto-assign-types.yml",
+      ".github/workflows/auto-label-claude-prs.yml",
+      ".github/workflows/bun-types.yml",
+      ".github/workflows/cancel-buildkite-on-pr-close.yml",
+      ".github/workflows/close-linked-issues.yml",
+      ".github/workflows/close-stale-robobun-prs.yml",
+      ".github/workflows/comment-cop.yml",
+      ".github/workflows/deploy-site.yml",
+      ".github/workflows/format.yml",
+      ".github/workflows/freebsd-smoke.yml",
+      ".github/workflows/lint.yml",
+      ".github/workflows/on-slop.yml",
+      ".github/workflows/packages-ci.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/rust-lints.yml",
+      ".github/workflows/stale.yaml",
+      ".github/workflows/update-highway.yml",
+      ".github/workflows/update-sqlite3.yml",
+      ".github/workflows/update-vendor.yml"
+    ]
+  },
+  {
+    "repo": "PaddlePaddle/PaddleOCR",
+    "sha": "5cf92330404ea5860077b488557bdce2268e980e"
   },
   {
     "repo": "pallets/flask",
     "sha": "49943b5a94413a530761350f04e896f76e8d620e"
   },
   {
+    "repo": "Panniantong/Agent-Reach",
+    "sha": "8d9ecc1f5521fe7d223cde782aaa4005695e2671"
+  },
+  {
     "repo": "paperclipai/paperclip",
-    "sha": "3baf67151873842fb8f79f835e2ccc3524618f94"
+    "sha": "3baf67151873842fb8f79f835e2ccc3524618f94",
+    "files": [
+      ".github/workflows/canary-finalize.yml",
+      ".github/workflows/ci-test-durations.yml",
+      ".github/workflows/cloud-migrator-artifacts.yml",
+      ".github/workflows/commitperclip-review.yml",
+      ".github/workflows/crash-points.yml",
+      ".github/workflows/docker-merge-group.yml",
+      ".github/workflows/docker.yml",
+      ".github/workflows/e2e.yml",
+      ".github/workflows/merge-queue-checks.yml",
+      ".github/workflows/pr-merge-review.yml",
+      ".github/workflows/pr-review-api-access.yml",
+      ".github/workflows/pr-trusted.yml",
+      ".github/workflows/pr.yml",
+      ".github/workflows/refresh-lockfile.yml",
+      ".github/workflows/release-smoke.yml",
+      ".github/workflows/release-verify.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/runner-full-stack-e2e.yml",
+      ".github/workflows/runner-image.yml",
+      ".github/workflows/runner-live-evals.yml",
+      ".github/workflows/runner-protocol-live-evals.yml"
+    ]
   },
   {
     "repo": "papers-we-love/papers-we-love",
@@ -1297,7 +3182,31 @@
   },
   {
     "repo": "payloadcms/payload",
-    "sha": "bb348ba83afc1504db5071202e422b84a7dfee33"
+    "sha": "bb348ba83afc1504db5071202e422b84a7dfee33",
+    "files": [
+      ".github/actions/release-commenter/action.yml",
+      ".github/actions/setup-playwright/action.yml",
+      ".github/actions/setup/action.yml",
+      ".github/actions/start-services/action.yml",
+      ".github/actions/triage/action.yml",
+      ".github/workflows/activity-notifications.yml",
+      ".github/workflows/audit-dependencies-branch.yml",
+      ".github/workflows/audit-dependencies.yml",
+      ".github/workflows/dismiss-stale-community-approvals.yml",
+      ".github/workflows/dispatch-event.yml",
+      ".github/workflows/label-on-change.yml",
+      ".github/workflows/lock-issues.yml",
+      ".github/workflows/main.yml",
+      ".github/workflows/notify-next-canary.yml",
+      ".github/workflows/post-release-templates.yml",
+      ".github/workflows/post-release.yml",
+      ".github/workflows/pr-title.yml",
+      ".github/workflows/publish-canary.yml",
+      ".github/workflows/publish-prerelease.yml",
+      ".github/workflows/publish-release.yml",
+      ".github/workflows/stale.yml",
+      ".github/workflows/sync-issue-engagement.yml"
+    ]
   },
   {
     "repo": "pbakaus/impeccable",
@@ -1309,7 +3218,30 @@
   },
   {
     "repo": "penpot/penpot",
-    "sha": "96a39f8fd81d71a829f18ea2b24eb5af08e6651a"
+    "sha": "96a39f8fd81d71a829f18ea2b24eb5af08e6651a",
+    "files": [
+      ".github/actions/pr-context/action.yml",
+      ".github/workflows/build-adhoc.yml",
+      ".github/workflows/build-bundle.yml",
+      ".github/workflows/build-docker-admin-console.yml",
+      ".github/workflows/build-docker-devenv.yml",
+      ".github/workflows/build-docker.yml",
+      ".github/workflows/build-tag.yml",
+      ".github/workflows/build-tmp-tokens.yml",
+      ".github/workflows/issues-close-on-merge.yml",
+      ".github/workflows/lint-workflows.yml",
+      ".github/workflows/plugins-deploy-api-doc.yml",
+      ".github/workflows/plugins-deploy-packages.yml",
+      ".github/workflows/plugins-deploy-styles-doc.yml",
+      ".github/workflows/preview-build.yml",
+      ".github/workflows/prs-gate.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/review-opencode.yml",
+      ".github/workflows/tests-backend.yml",
+      ".github/workflows/tests-common.yml",
+      ".github/workflows/tests-library.yml",
+      ".github/workflows/tests-wasm.yml"
+    ]
   },
   {
     "repo": "pi-hole/pi-hole",
@@ -1317,11 +3249,40 @@
   },
   {
     "repo": "pingdotgg/t3code",
-    "sha": "024bfc73585cbdd05148bbc67312bd3051ded880"
+    "sha": "024bfc73585cbdd05148bbc67312bd3051ded880",
+    "files": [
+      ".github/actions/ci-changes/action.yml",
+      ".github/actions/drop-checkout-credentials/action.yml",
+      ".github/actions/eas-local-build/action.yml",
+      ".github/actions/record-build-tag/action.yml",
+      ".github/workflows/deploy-relay.yml",
+      ".github/workflows/desktop-macos-preview.yml",
+      ".github/workflows/issue-labels.yml",
+      ".github/workflows/issue-vouch.yml",
+      ".github/workflows/mobile-eas-preview-build.yml",
+      ".github/workflows/mobile-eas-preview-fork.yml",
+      ".github/workflows/mobile-eas-production-build.yml",
+      ".github/workflows/mobile-eas-production.yml",
+      ".github/workflows/mobile-fingerprint-check.yml",
+      ".github/workflows/mobile-fingerprint-label.yml",
+      ".github/workflows/mobile-nitro-cd.yml",
+      ".github/workflows/pr-limits.yml",
+      ".github/workflows/pr-vouch.yml",
+      ".github/workflows/publish-aur.yml",
+      ".github/workflows/relay-preview.yml",
+      ".github/workflows/release-desktop.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/web-preview.yml",
+      ".github/workflows/windows-tests.yml"
+    ]
   },
   {
     "repo": "pixijs/pixijs",
     "sha": "5e6694b9b23ba16d0449d3a7a2ff053d8ed9aaa5"
+  },
+  {
+    "repo": "PKUFlyingPig/cs-self-learning",
+    "sha": "2c591834a1e4101e2e7579dc7f49bdeb4a6153a2"
   },
   {
     "repo": "pmndrs/react-three-fiber",
@@ -1341,7 +3302,30 @@
   },
   {
     "repo": "prisma/orm",
-    "sha": "c0b7668b513e83ca13d829ec2d22eb0ab5aa5327"
+    "sha": "c0b7668b513e83ca13d829ec2d22eb0ab5aa5327",
+    "files": [
+      ".github/actions/detect-inert-diff/action.yml",
+      ".github/actions/integration-tests/action.yml",
+      ".github/actions/mongod-binary/action.yml",
+      ".github/actions/setup/action.yml",
+      ".github/actions/supabase-cli/action.yml",
+      ".github/workflows/api-changes.yml",
+      ".github/workflows/bundle-size.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/codeql-analysis.yml",
+      ".github/workflows/init-journey-nightly.yml",
+      ".github/workflows/integration.yml",
+      ".github/workflows/pr-code-security.yml",
+      ".github/workflows/preview-publish.yml",
+      ".github/workflows/promote.yml",
+      ".github/workflows/publish.yml",
+      ".github/workflows/supabase-images.yml",
+      ".github/workflows/v7-daily-buildpulse.yml",
+      ".github/workflows/v7-daily-test.yml",
+      ".github/workflows/v7-manage-dist-tag.yml",
+      ".github/workflows/v7-update-engines-version.yml",
+      ".github/workflows/v7-update-studio-version.yml"
+    ]
   },
   {
     "repo": "prometheus/prometheus",
@@ -1349,7 +3333,30 @@
   },
   {
     "repo": "protocolbuffers/protobuf",
-    "sha": "9f3d1399447d51e505811bff0466b493053d8f85"
+    "sha": "9f3d1399447d51e505811bff0466b493053d8f85",
+    "files": [
+      ".github/workflows/forked_pr_workflow_check.yml",
+      ".github/workflows/janitor.yml",
+      ".github/workflows/publish_to_bcr.yaml",
+      ".github/workflows/release_bazel_module.yaml",
+      ".github/workflows/scorecard.yml",
+      ".github/workflows/staleness_check.yml",
+      ".github/workflows/staleness_refresh.yml",
+      ".github/workflows/test_cpp.yml",
+      ".github/workflows/test_csharp.yml",
+      ".github/workflows/test_hpb.yml",
+      ".github/workflows/test_java.yml",
+      ".github/workflows/test_objectivec.yml",
+      ".github/workflows/test_php.yml",
+      ".github/workflows/test_php_ext.yml",
+      ".github/workflows/test_python.yml",
+      ".github/workflows/test_release_branches.yml",
+      ".github/workflows/test_runner.yml",
+      ".github/workflows/test_rust.yml",
+      ".github/workflows/test_upb.yml",
+      ".github/workflows/test_yaml.yml",
+      ".github/workflows/update_php_repo.yml"
+    ]
   },
   {
     "repo": "public-apis/public-apis",
@@ -1365,11 +3372,40 @@
   },
   {
     "repo": "python/cpython",
-    "sha": "b2ba612265b1973b186d43eed616c83579a89d41"
+    "sha": "48f88310044c6ef877f3b0761cf7afece2f8fb3a"
   },
   {
     "repo": "pytorch/pytorch",
-    "sha": "2d1addfff595b222cd85768b489a55f40783331e"
+    "sha": "2d1addfff595b222cd85768b489a55f40783331e",
+    "files": [
+      ".github/actions/auto-pr-triage/action.yml",
+      ".github/actions/binary-docker-build/action.yml",
+      ".github/actions/download-td-artifacts/action.yml",
+      ".github/actions/ecr-login/action.yml",
+      ".github/actions/teardown-win/action.yml",
+      ".github/actions/upload-sccache-stats/action.yml",
+      ".github/workflows/_linux-test-stable-fa3.yml",
+      ".github/workflows/apply-lint.yml",
+      ".github/workflows/claude-code.yml",
+      ".github/workflows/cpp-faketensor-weekly.yml",
+      ".github/workflows/generated-linux-aarch64-binary-manywheel-nightly.yml",
+      ".github/workflows/generated-linux-binary-manywheel-nightly.yml",
+      ".github/workflows/hardened-pr-review-run.yml",
+      ".github/workflows/inductor-micro-benchmark.yml",
+      ".github/workflows/inductor-perf-test-b200.yml",
+      ".github/workflows/lint.yml",
+      ".github/workflows/nightly.yml",
+      ".github/workflows/periodic.yml",
+      ".github/workflows/revert.yml",
+      ".github/workflows/rocm-rx7900.yml",
+      ".github/workflows/s390.yml",
+      ".github/workflows/s390x-periodic.yml",
+      ".github/workflows/upload-docs-preview.yml"
+    ]
+  },
+  {
+    "repo": "Raphire/Win11Debloat",
+    "sha": "a4549167bbae9729d57a49643cfc4dca9f64e009"
   },
   {
     "repo": "rasbt/LLMs-from-scratch",
@@ -1389,11 +3425,61 @@
   },
   {
     "repo": "react/react",
-    "sha": "ec57b8ff4b6e9ae7f2de1f71968648c99b252130"
+    "sha": "ec57b8ff4b6e9ae7f2de1f71968648c99b252130",
+    "files": [
+      ".github/workflows/compiler_discord_notify.yml",
+      ".github/workflows/compiler_playground.yml",
+      ".github/workflows/compiler_prereleases.yml",
+      ".github/workflows/compiler_prereleases_manual.yml",
+      ".github/workflows/compiler_prereleases_nightly.yml",
+      ".github/workflows/compiler_rust_publish.yml",
+      ".github/workflows/compiler_rust_version.yml",
+      ".github/workflows/devtools_cdt_mcp_publish.yml",
+      ".github/workflows/devtools_discord_notify.yml",
+      ".github/workflows/devtools_regression_tests.yml",
+      ".github/workflows/runtime_build_and_test.yml",
+      ".github/workflows/runtime_commit_artifacts.yml",
+      ".github/workflows/runtime_discord_notify.yml",
+      ".github/workflows/runtime_fuzz_tests.yml",
+      ".github/workflows/runtime_sizebot_comment.yml",
+      ".github/workflows/shared_check_maintainer.yml",
+      ".github/workflows/shared_cleanup_stale_branch_caches.yml",
+      ".github/workflows/shared_close_direct_sync_branch_prs.yml",
+      ".github/workflows/shared_label_core_team_prs.yml",
+      ".github/workflows/shared_lint.yml",
+      ".github/workflows/shared_stale.yml"
+    ]
   },
   {
     "repo": "react/react-native",
-    "sha": "656ddf6182fda72f4ce629972771b6399ed5b1b6"
+    "sha": "656ddf6182fda72f4ce629972771b6399ed5b1b6",
+    "files": [
+      ".github/actions/build-android/action.yml",
+      ".github/actions/build-fantom-runner/action.yml",
+      ".github/actions/build-npm-package/action.yml",
+      ".github/actions/create-release/action.yml",
+      ".github/actions/diff-js-api-changes/action.yml",
+      ".github/actions/maestro-ios/action.yml",
+      ".github/actions/post-pr-comment/action.yml",
+      ".github/actions/prepare-ios-tests/action.yml",
+      ".github/actions/run-fantom-tests/action.yml",
+      ".github/actions/test-ios-rntester/action.yml",
+      ".github/actions/yarn-install/action.yml",
+      ".github/workflows/analyze-pr.yml",
+      ".github/workflows/api-changes.yml",
+      ".github/workflows/build-android-templateapp.yml",
+      ".github/workflows/cache-reaper.yml",
+      ".github/workflows/check-for-reproducer.yml",
+      ".github/workflows/e2e-android-templateapp.yml",
+      ".github/workflows/expo-code-review-dismiss.yml",
+      ".github/workflows/format.yml",
+      ".github/workflows/prebuild-ios-core.yml",
+      ".github/workflows/test-all.yml",
+      ".github/workflows/test-android.yml",
+      ".github/workflows/visual-approve-rntester.yml",
+      ".github/workflows/visual-capture-rntester.yml",
+      ".github/workflows/visual-compare-rntester.yml"
+    ]
   },
   {
     "repo": "reactive-resume/reactive-resume",
@@ -1421,11 +3507,38 @@
   },
   {
     "repo": "remix-run/react-router",
-    "sha": "0eb3031a20d35b6c3c03ceb618018550c8ba3406"
+    "sha": "0eb3031a20d35b6c3c03ceb618018550c8ba3406",
+    "files": [
+      ".github/workflows/aw-command-review-issue.lock.yml",
+      ".github/workflows/change-file-check.yml",
+      ".github/workflows/deduplicate-lock-file.yml",
+      ".github/workflows/docs.yml",
+      ".github/workflows/feature-request.yml",
+      ".github/workflows/format.yml",
+      ".github/workflows/issue-checks.yml",
+      ".github/workflows/no-response.yml",
+      ".github/workflows/preview.yml",
+      ".github/workflows/release-comments-manual.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/test-integration-run.yml",
+      ".github/workflows/test-integration.yml",
+      ".github/workflows/test-unit.yml"
+    ]
   },
   {
     "repo": "remix-run/remix",
-    "sha": "5052d59d92ca1bfb1e1fd4715cb43b061ad62fad"
+    "sha": "5052d59d92ca1bfb1e1fd4715cb43b061ad62fad",
+    "files": [
+      ".github/actions/setup-node-pnpm-cache/action.yaml",
+      ".github/workflows/aw-command-review-issue.lock.yml",
+      ".github/workflows/check-main.yaml",
+      ".github/workflows/check-pr.yaml",
+      ".github/workflows/format.yml",
+      ".github/workflows/generate-remix.yaml",
+      ".github/workflows/preview.yml",
+      ".github/workflows/publish.yaml",
+      ".github/workflows/release-pr.yaml"
+    ]
   },
   {
     "repo": "remotion-dev/remotion",
@@ -1436,8 +3549,40 @@
     "sha": "18b073ab05b2902e1d052c3d2799786d8623b5e5"
   },
   {
+    "repo": "RocketChat/Rocket.Chat",
+    "sha": "cf64ba109c878dc25a109e7b67948e10c88b8224",
+    "files": [
+      ".github/actions/build-docker/action.yml",
+      ".github/actions/docker-image-size-tracker/action.yml",
+      ".github/actions/meteor-build/action.yml",
+      ".github/actions/restore-packages/action.yml",
+      ".github/actions/setup-node/action.yml",
+      ".github/actions/setup-playwright/action.yml",
+      ".github/actions/update-version-durability/action.yml",
+      ".github/workflows/auto-close-duplicates.yml",
+      ".github/workflows/ci-code-check.yml",
+      ".github/workflows/ci-deploy-gh-pages.yml",
+      ".github/workflows/ci-docs-links.yml",
+      ".github/workflows/ci-size-report.yml",
+      ".github/workflows/ci-test-e2e.yml",
+      ".github/workflows/ci-test-storybook.yml",
+      ".github/workflows/ci-test-visual-regression.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/codeql-analysis.yml",
+      ".github/workflows/dedupe-issues.yml",
+      ".github/workflows/pr-update-description.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/stale.yml",
+      ".github/workflows/update-version-durability.yml"
+    ]
+  },
+  {
     "repo": "rohitg00/ai-engineering-from-scratch",
     "sha": "37de61e822a7b7054554a94e099cd3bf65d6427b"
+  },
+  {
+    "repo": "RSSNext/Folo",
+    "sha": "aeb683e31680039796791675b79ebe0d2401e362"
   },
   {
     "repo": "rtk-ai/rtk",
@@ -1456,12 +3601,59 @@
     "sha": "c8fcee54fa301850cbe22190e0c2dc38ba4f67bf"
   },
   {
-    "repo": "ruvnet/RuView",
-    "sha": "ac573401e290f894bae13bf01d4b7cbda71b5995"
+    "repo": "ruvnet/ruflo",
+    "sha": "5d50375c5d9266dab0ca8b3f59e2675e18c3eecd",
+    "files": [
+      ".github/workflows/aidefence-tests.yml",
+      ".github/workflows/business-pods-smoke.yml",
+      ".github/workflows/clone-tracker.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/codex-activity.yml",
+      ".github/workflows/cve-audit.yml",
+      ".github/workflows/e2e-host-matrix.yml",
+      ".github/workflows/funnel-gates.yml",
+      ".github/workflows/helpers-manifest-guard.yml",
+      ".github/workflows/integration-tests.yml",
+      ".github/workflows/managed-dynamic-workflows.yml",
+      ".github/workflows/metaharness-ci.yml",
+      ".github/workflows/mod-guidance.yml",
+      ".github/workflows/phone-host.yml",
+      ".github/workflows/planner-safe-agent-descriptor.yml",
+      ".github/workflows/rollback-manager.yml",
+      ".github/workflows/ruflo-agent-smoke.yml",
+      ".github/workflows/stable-npm-release.yml",
+      ".github/workflows/status-badges.yml",
+      ".github/workflows/v3-ci.yml",
+      ".github/workflows/validate-marketplace.yml"
+    ]
   },
   {
-    "repo": "ruvnet/ruflo",
-    "sha": "5d50375c5d9266dab0ca8b3f59e2675e18c3eecd"
+    "repo": "ruvnet/RuView",
+    "sha": "ac573401e290f894bae13bf01d4b7cbda71b5995",
+    "files": [
+      ".github/workflows/aether-arena-harness.yml",
+      ".github/workflows/bench-regression.yml",
+      ".github/workflows/bfld-mqtt-integration.yml",
+      ".github/workflows/cd.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/clone-tracking.yml",
+      ".github/workflows/csi-data-policy.yml",
+      ".github/workflows/dashboard-pages.yml",
+      ".github/workflows/desktop-release.yml",
+      ".github/workflows/firmware-ci.yml",
+      ".github/workflows/model-release-gate.yml",
+      ".github/workflows/pip-release.yml",
+      ".github/workflows/pointcloud-pages.yml",
+      ".github/workflows/rf-diagnostics.yml",
+      ".github/workflows/ruforecast-ci.yml",
+      ".github/workflows/ruview-device-e2e.yml",
+      ".github/workflows/ruview-kernel-npm.yml",
+      ".github/workflows/ruview-npm-release.yml",
+      ".github/workflows/security-scan.yml",
+      ".github/workflows/semconv.yml",
+      ".github/workflows/sensing-server-docker.yml",
+      ".github/workflows/threejs-pages.yml"
+    ]
   },
   {
     "repo": "ryanoasis/nerd-fonts",
@@ -1473,7 +3665,31 @@
   },
   {
     "repo": "scikit-learn/scikit-learn",
-    "sha": "0fd88d8b9c9383bf583b6a0a3bdb1dae54179e37"
+    "sha": "0fd88d8b9c9383bf583b6a0a3bdb1dae54179e37",
+    "files": [
+      ".github/workflows/agentscan.yml",
+      ".github/workflows/artifact-redirector.yml",
+      ".github/workflows/autoclose-comment.yml",
+      ".github/workflows/bot-lint-comment.yml",
+      ".github/workflows/check-changelog.yml",
+      ".github/workflows/check-sdist.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/contributor-type-labeler.yml",
+      ".github/workflows/cuda-ci.yml",
+      ".github/workflows/cuda-label-remover.yml",
+      ".github/workflows/emscripten.yml",
+      ".github/workflows/label-blank-issue.yml",
+      ".github/workflows/labeler-title-regex.yml",
+      ".github/workflows/lint.yml",
+      ".github/workflows/needs-decision.yml",
+      ".github/workflows/not-ready-for-pr-warning.yml",
+      ".github/workflows/publish_pypi.yml",
+      ".github/workflows/pull-request-opened-or-edited.yml",
+      ".github/workflows/unit-tests.yml",
+      ".github/workflows/update-lock-files.yml",
+      ".github/workflows/verify-actions-lock.yml",
+      ".github/workflows/wheels.yml"
+    ]
   },
   {
     "repo": "scrapy/scrapy",
@@ -1496,8 +3712,43 @@
     "sha": "8d04b636979db6f0895c16e2526e7e21f0184526"
   },
   {
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "sha": "6927eee5c8d460b17bf44c05915d15ca9bd94098"
+  },
+  {
     "repo": "siddharthvaddem/openscreen",
     "sha": "ca8104c279da0d4b4481ec992ff103949e22c772"
+  },
+  {
+    "repo": "Significant-Gravitas/AutoGPT",
+    "sha": "835eab3dfedacd392c73bd48cbdee6ef4187d926",
+    "files": [
+      ".github/actions/generate-prisma-client/action.yml",
+      ".github/workflows/batch-command-handler.yml",
+      ".github/workflows/batch-command-listener.yml",
+      ".github/workflows/cla-label-sync.yml",
+      ".github/workflows/classic-autogpt-docker-cache-clean.yml",
+      ".github/workflows/classic-autogpt-docker-release.yml",
+      ".github/workflows/classic-autogpts-ci.yml",
+      ".github/workflows/classic-benchmark_publish_package.yml",
+      ".github/workflows/classic-forge-ci.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/docs-block-sync.yml",
+      ".github/workflows/docs-gitbook-sync.yml",
+      ".github/workflows/platform-autogpt-deploy-prod.yml",
+      ".github/workflows/platform-dev-deploy-event-dispatcher.yml",
+      ".github/workflows/platform-frontend-ci.yml",
+      ".github/workflows/platform-fullstack-ci.yml",
+      ".github/workflows/platform-supabase-auth-sweep.yml",
+      ".github/workflows/platform-swap-proxy-ci.yml",
+      ".github/workflows/platform-version-bump.yml",
+      ".github/workflows/security-advisory-sync-test.yml",
+      ".github/workflows/security-advisory-sync.yml"
+    ]
+  },
+  {
+    "repo": "SigNoz/signoz",
+    "sha": "2c2532a98a8257a05c1c5bc60cd8540e4914af20"
   },
   {
     "repo": "sindresorhus/awesome",
@@ -1516,6 +3767,10 @@
     "sha": "dd05e1d93e4fd1aa23ff68714f25886abac92be2"
   },
   {
+    "repo": "Snailclimb/JavaGuide",
+    "sha": "ac89ada9fe70b922d5e422b8cdc3ddfe1c15e06d"
+  },
+  {
     "repo": "socketio/socket.io",
     "sha": "9ed4e11549a1d6606cb67bcb4fcc92fd0dff27f9"
   },
@@ -1525,19 +3780,120 @@
   },
   {
     "repo": "spring-projects/spring-boot",
-    "sha": "5562bd68aa68b5e477ed374adc672b08bc040049"
+    "sha": "5562bd68aa68b5e477ed374adc672b08bc040049",
+    "files": [
+      ".github/actions/await-http-resource/action.yml",
+      ".github/actions/create-github-release/action.yml",
+      ".github/actions/prepare-gradle-build/action.yml",
+      ".github/actions/print-jvm-thread-dumps/action.yml",
+      ".github/actions/publish-to-sdkman/action.yml",
+      ".github/actions/release-train-build/action.yml",
+      ".github/actions/release-train-test/action.yml",
+      ".github/actions/send-notification/action.yml",
+      ".github/actions/update-homebrew-tap/action.yml",
+      ".github/workflows/build-and-deploy-snapshot.yml",
+      ".github/workflows/build-pull-request.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/publicize-milestone.yml",
+      ".github/workflows/publicize-release.yml",
+      ".github/workflows/release-train-build.yml",
+      ".github/workflows/release-train-join.yml",
+      ".github/workflows/release-train-leave.yml",
+      ".github/workflows/release-train-ready.yml",
+      ".github/workflows/release-train-retry.yml",
+      ".github/workflows/release-train-test.yml",
+      ".github/workflows/run-codeql-analysis.yml",
+      ".github/workflows/run-system-tests.yml",
+      ".github/workflows/trigger-docs-build.yml",
+      ".github/workflows/verify.yml"
+    ]
   },
   {
     "repo": "stablyai/orca",
-    "sha": "5b4761041f395fc56a42d2f2893f4f0bdb17c87c"
+    "sha": "5b4761041f395fc56a42d2f2893f4f0bdb17c87c",
+    "files": [
+      ".github/actions/download-pinned-orca-release/action.yml",
+      ".github/actions/prepare-dependency-audit/action.yml",
+      ".github/actions/prepare-orcad-prebuilds/action.yml",
+      ".github/actions/prepare-windows-agent-hook/action.yml",
+      ".github/actions/restore-pnpm-verification/action.yml",
+      ".github/actions/wait-for-run-artifact/action.yml",
+      ".github/workflows/ci-cache-warmup-platforms.yml",
+      ".github/workflows/ci-closed-pr-caches.yml",
+      ".github/workflows/dev-channel-win-publish.yml",
+      ".github/workflows/e2e.yml",
+      ".github/workflows/journal-file-lock.yml",
+      ".github/workflows/mobile-android-release.yml",
+      ".github/workflows/mobile-native-fingerprint.yml",
+      ".github/workflows/node-next-compat.yml",
+      ".github/workflows/performance-contracts.yml",
+      ".github/workflows/pr.yml",
+      ".github/workflows/pullfrog.yml",
+      ".github/workflows/release-cut.yml",
+      ".github/workflows/release-policy.yml",
+      ".github/workflows/unit-selection-evidence.yml",
+      ".github/workflows/windows-wsl-e2e.yml"
+    ]
   },
   {
     "repo": "starship/starship",
     "sha": "f60930caab1ddd0bce316151edc8cbe59ec0868b"
   },
   {
+    "repo": "Stirling-Tools/Stirling-PDF",
+    "sha": "6b95ffabaff8cece3d7fb57ae2725c91bbcbe9a7",
+    "files": [
+      ".github/actions/java/action.yml",
+      ".github/workflows/PR-Demo-Comment-with-react.yml",
+      ".github/workflows/PR-Demo-cleanup.yml",
+      ".github/workflows/ai-engine.yml",
+      ".github/workflows/aur-publish.yml",
+      ".github/workflows/backend-build.yml",
+      ".github/workflows/build.yml",
+      ".github/workflows/check-licence.yml",
+      ".github/workflows/check-openapi.yml",
+      ".github/workflows/check_toml.yml",
+      ".github/workflows/db-migration-test.yml",
+      ".github/workflows/e2e-live.yml",
+      ".github/workflows/frontend-a11y.yml",
+      ".github/workflows/frontend-backend-licenses-update.yml",
+      ".github/workflows/gradle-cache-prime.yml",
+      ".github/workflows/manage-label.yml",
+      ".github/workflows/multiOSReleases.yml",
+      ".github/workflows/nightly.yml",
+      ".github/workflows/pr-conflict-labeler.yml",
+      ".github/workflows/pre_commit.yml",
+      ".github/workflows/push-docker.yml",
+      ".github/workflows/scorecards.yml",
+      ".github/workflows/update-docker-tool-versions.yml"
+    ]
+  },
+  {
     "repo": "storybookjs/storybook",
-    "sha": "9fe3ce579e0e4e271280919f5dee924a42054beb"
+    "sha": "9fe3ce579e0e4e271280919f5dee924a42054beb",
+    "files": [
+      ".github/actions/setup-node-and-install/action.yml",
+      ".github/workflows/agent-scan.yml",
+      ".github/workflows/agentic-ref-eval.yml",
+      ".github/workflows/circleci-cancelled-as-pending.yml",
+      ".github/workflows/claude-code-review.yml",
+      ".github/workflows/claude.yml",
+      ".github/workflows/copilot-setup-steps.yml",
+      ".github/workflows/danger-js.yml",
+      ".github/workflows/ecosystem-qa.yml",
+      ".github/workflows/fork-checks.yml",
+      ".github/workflows/generate-sandboxes.yml",
+      ".github/workflows/handle-release-branches.yml",
+      ".github/workflows/nx.yml",
+      ".github/workflows/prepare-non-patch-release.yml",
+      ".github/workflows/prepare-patch-release.yml",
+      ".github/workflows/publish-canary-pr-body.yml",
+      ".github/workflows/publish-canary.yml",
+      ".github/workflows/publish.yml",
+      ".github/workflows/stale.yml",
+      ".github/workflows/trigger-circle-ci-workflow.yml",
+      ".github/workflows/zizmor.yml"
+    ]
   },
   {
     "repo": "storytold/photocraft",
@@ -1545,7 +3901,31 @@
   },
   {
     "repo": "strapi/strapi",
-    "sha": "896ca219d3cb8db255dc2c282ab9bacb77447031"
+    "sha": "896ca219d3cb8db255dc2c282ab9bacb77447031",
+    "files": [
+      ".github/actions/check-pr-status/action.yml",
+      ".github/actions/pr_diff/action.yml",
+      ".github/actions/run-api-tests/action.yml",
+      ".github/actions/run-build/action.yml",
+      ".github/workflows/checks.yml",
+      ".github/workflows/clean-up-pr-caches.yml",
+      ".github/workflows/close_stale_issues.yml",
+      ".github/workflows/commitlint.yml",
+      ".github/workflows/community-label.yml",
+      ".github/workflows/community-pr-cla.yml",
+      ".github/workflows/community-pr-lifecycle.yml",
+      ".github/workflows/community-pr-report.yml",
+      ".github/workflows/community-pr-sync.yml",
+      ".github/workflows/draft-release.yml",
+      ".github/workflows/find_duplicate_issue.yml",
+      ".github/workflows/issues_handleLabel.yml",
+      ".github/workflows/label_stale_issues.yml",
+      ".github/workflows/nightly.yml",
+      ".github/workflows/pr-reviewer.yml",
+      ".github/workflows/publish-release.yml",
+      ".github/workflows/rerun-failed-tests.yml",
+      ".github/workflows/tests.yml"
+    ]
   },
   {
     "repo": "streamich/react-use",
@@ -1557,7 +3937,30 @@
   },
   {
     "repo": "supabase/supabase",
-    "sha": "f608d720e963d19d5b832292c932cc9e4715100c"
+    "sha": "f608d720e963d19d5b832292c932cc9e4715100c",
+    "files": [
+      ".github/workflows/ai-tests.yml",
+      ".github/workflows/autofix_linters.yml",
+      ".github/workflows/avoid-typos.yml",
+      ".github/workflows/docs-e2e.yml",
+      ".github/workflows/docs-master-alert.yml",
+      ".github/workflows/docs-search-v2-ingest.yml",
+      ".github/workflows/external-pr-comment.yml",
+      ".github/workflows/kb-e2e.yml",
+      ".github/workflows/label_prs.yml",
+      ".github/workflows/lint-ratchet-decrease.yml",
+      ".github/workflows/og_images.yml",
+      ".github/workflows/pg-meta-tests.yml",
+      ".github/workflows/studio-docker-build.yml",
+      ".github/workflows/studio-knip.yml",
+      ".github/workflows/studio-lint-ratchet.yml",
+      ".github/workflows/studio-master-alert.yml",
+      ".github/workflows/studio-unit-tests.yml",
+      ".github/workflows/ui-patterns-tests.yml",
+      ".github/workflows/ui-tests.yml",
+      ".github/workflows/verify-production-api-types.yml",
+      ".github/workflows/www-partner-form-sync.yml"
+    ]
   },
   {
     "repo": "sveltejs/svelte",
@@ -1580,12 +3983,43 @@
     "sha": "ca814191bda1d89d736dd67e66df3cf04832e9d1"
   },
   {
+    "repo": "TanStack/query",
+    "sha": "e5e5f4d807f3a1c47924ad8fc2afa9c0d8207881"
+  },
+  {
     "repo": "tashfeenahmed/freellmapi",
     "sha": "cada613cc1fcf62ac5d00f21487ef8d8cdd1d593"
   },
   {
     "repo": "tauri-apps/tauri",
-    "sha": "4d6afebc6b90d1390b136d32b4a527ef019593e4"
+    "sha": "4d6afebc6b90d1390b136d32b4a527ef019593e4",
+    "files": [
+      ".github/workflows/audit.yml",
+      ".github/workflows/bench.yml",
+      ".github/workflows/check-generated-files.yml",
+      ".github/workflows/covector-comment-on-fork.yml",
+      ".github/workflows/covector-status.yml",
+      ".github/workflows/covector-version-or-publish.yml",
+      ".github/workflows/deploy-schema-worker.yml",
+      ".github/workflows/docker.yml",
+      ".github/workflows/fmt.yml",
+      ".github/workflows/lint-js.yml",
+      ".github/workflows/lint-rust.yml",
+      ".github/workflows/publish-cli-js.yml",
+      ".github/workflows/publish-cli-rs.yml",
+      ".github/workflows/supply-chain.yml",
+      ".github/workflows/test-android.yml",
+      ".github/workflows/test-api-e2e-mobile.yml",
+      ".github/workflows/test-api-e2e.yml",
+      ".github/workflows/test-cli-js.yml",
+      ".github/workflows/test-cli-rs.yml",
+      ".github/workflows/test-cli-xcode-script.yml",
+      ".github/workflows/test-core.yml"
+    ]
+  },
+  {
+    "repo": "TauricResearch/TradingAgents",
+    "sha": "647ae8b7dde9571767a466cae08fe4290ef58f22"
   },
   {
     "repo": "tensorflow/models",
@@ -1604,6 +4038,14 @@
     "sha": "9e26afd2c86f7398dd1eea3259ff12c2c6cd1f21"
   },
   {
+    "repo": "TheAlgorithms/Java",
+    "sha": "242d0f88dcf281cfd9eadfc7356b112fa577c2fd"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "9059f70e80e3be3c987b9e7c20d63f5053b0d440"
+  },
+  {
     "repo": "thedaviddias/Front-End-Checklist",
     "sha": "4bab469fa87246679a299596e619e730a174e1f9"
   },
@@ -1612,12 +4054,40 @@
     "sha": "7e0f725b35f1d32ca93468319f3b29f95d6939d4"
   },
   {
+    "repo": "THU-MAIC/OpenMAIC",
+    "sha": "8cd1f0f759e4dcb0e48f6c786ac4968d62340ad2"
+  },
+  {
     "repo": "tldr-pages/tldr",
     "sha": "be92b29277007a4f868e89aad1339d5aad14cea6"
   },
   {
     "repo": "tldraw/tldraw",
-    "sha": "18a8c5a50b37aa90c443b994d60162dee14ee721"
+    "sha": "18a8c5a50b37aa90c443b994d60162dee14ee721",
+    "files": [
+      ".github/actions/build-cache/action.yml",
+      ".github/actions/setup-playwright/action.yml",
+      ".github/workflows/checks.yml",
+      ".github/workflows/ci-changes.yml",
+      ".github/workflows/close-stale-issues.yml",
+      ".github/workflows/deploy-analytics.yml",
+      ".github/workflows/deploy-dotcom.yml",
+      ".github/workflows/deploy-mcp-app.yml",
+      ".github/workflows/e2e-device.yml",
+      ".github/workflows/issue-triage.yml",
+      ".github/workflows/license-report.yml",
+      ".github/workflows/playwright-examples.yml",
+      ".github/workflows/playwright-mermaid.yml",
+      ".github/workflows/post-release-crew.yml",
+      ".github/workflows/post-release-marketing.yml",
+      ".github/workflows/prune-preview-deploys.yml",
+      ".github/workflows/publish-editor-extensions.yml",
+      ".github/workflows/publish-templates.yml",
+      ".github/workflows/publish.yml",
+      ".github/workflows/staging-cleanup-daily.yml",
+      ".github/workflows/staging-e2e.yml",
+      ".github/workflows/trigger-sdk-hotfix.yml"
+    ]
   },
   {
     "repo": "toeverything/AFFiNE",
@@ -1640,8 +4110,65 @@
     "sha": "85293e3e2b88f4d2ce330d956b139cf628aa1e82"
   },
   {
+    "repo": "TriliumNext/Trilium",
+    "sha": "6c82297e0623dc43a8dec565db47c325d92e8d20",
+    "files": [
+      ".github/actions/build-mobile/action.yml",
+      ".github/actions/build-server/action.yml",
+      ".github/actions/deploy-to-cloudflare-pages/action.yml",
+      ".github/actions/report-size/action.yml",
+      ".github/actions/upload-cloudflare-preview/action.yml",
+      ".github/workflows/changelog-comment.yml",
+      ".github/workflows/checks.yml",
+      ".github/workflows/cloudflare-preview.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/deploy-app.yml",
+      ".github/workflows/deploy-docs.yml",
+      ".github/workflows/deploy-previews.yml",
+      ".github/workflows/dev.yml",
+      ".github/workflows/docker-publish.yml",
+      ".github/workflows/i18n.yml",
+      ".github/workflows/mirror-legacy-docker.yml",
+      ".github/workflows/nightly.yml",
+      ".github/workflows/playwright.yml",
+      ".github/workflows/release-flathub.yml",
+      ".github/workflows/release-winget.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/startup.yml",
+      ".github/workflows/update-nix-flake.yml",
+      ".github/workflows/web-clipper.yml"
+    ]
+  },
+  {
     "repo": "trpc/trpc",
     "sha": "482067a92bb3820e298506f1abe669e923a99cfc"
+  },
+  {
+    "repo": "TryGhost/Ghost",
+    "sha": "71084d685d7909ae1d6c935a61237a466b83424f",
+    "files": [
+      ".github/actions/install-hyperfine/action.yml",
+      ".github/actions/report-boot-benchmark/action.yml",
+      ".github/actions/setup-node-pnpm/action.yml",
+      ".github/actions/setup-playwright/action.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/cleanup-ghcr.yml",
+      ".github/workflows/copilot-setup-steps.yml",
+      ".github/workflows/create-release-branch.yml",
+      ".github/workflows/deploy-to-staging.yml",
+      ".github/workflows/e2e-runner-image.yml",
+      ".github/workflows/e2e-scheduled.yml",
+      ".github/workflows/e2e-tests.yml",
+      ".github/workflows/embed-renderer.yml",
+      ".github/workflows/i18n-review-checks.yml",
+      ".github/workflows/label-actions.yml",
+      ".github/workflows/migration-review.yml",
+      ".github/workflows/pr-preview.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/renovate.yml",
+      ".github/workflows/stale-i18n.yml",
+      ".github/workflows/sync-fork.yml"
+    ]
   },
   {
     "repo": "tt-a1i/archify",
@@ -1661,7 +4188,38 @@
   },
   {
     "repo": "twentyhq/twenty",
-    "sha": "2a12be85c49ceb3de2b9d8dab2a56fe3c904d022"
+    "sha": "2a12be85c49ceb3de2b9d8dab2a56fe3c904d022",
+    "files": [
+      ".github/actions/nx-affected/action.yaml",
+      ".github/actions/restore-cache/action.yaml",
+      ".github/actions/save-cache/action.yaml",
+      ".github/actions/spawn-twenty-server/action.yml",
+      ".github/actions/test-twenty-app/action.yml",
+      ".github/actions/upgrade-mutation-guard/action.yaml",
+      ".github/actions/yarn-install/action.yaml",
+      ".github/workflows/cd-storybook-ui.yaml",
+      ".github/workflows/ci-breaking-changes.yaml",
+      ".github/workflows/ci-cache-warm.yaml",
+      ".github/workflows/ci-example-app-hello-world.yaml",
+      ".github/workflows/ci-front-storybook-test.yaml",
+      ".github/workflows/ci-main.yaml",
+      ".github/workflows/ci-merge-queue.yaml",
+      ".github/workflows/ci-sensitive-paths-approval.yaml",
+      ".github/workflows/ci-server-integration-test.yaml",
+      ".github/workflows/ci-server.yaml",
+      ".github/workflows/ci-shared.yaml",
+      ".github/workflows/ci-twenty-apps.yaml",
+      ".github/workflows/ci-utils-test.yaml",
+      ".github/workflows/ci-zapier.yaml",
+      ".github/workflows/external-contributor-pr-auto-draft.yaml",
+      ".github/workflows/open-pull-request.yaml",
+      ".github/workflows/visual-regression-dispatch.yaml",
+      ".github/workflows/website-preview-dispatch.yaml"
+    ]
+  },
+  {
+    "repo": "Twigpine/openclaude",
+    "sha": "be214d9480400f18c1ea19efa6e1349d0ef495d9"
   },
   {
     "repo": "type-challenges/type-challenges",
@@ -1705,7 +4263,35 @@
   },
   {
     "repo": "unslothai/unsloth",
-    "sha": "c29f5bd7bb6fa74a24be62f1ddbaf5ba0795d560"
+    "sha": "c29f5bd7bb6fa74a24be62f1ddbaf5ba0795d560",
+    "files": [
+      ".github/actions/core-cpu-setup/action.yml",
+      ".github/actions/install-unsloth-local/action.yml",
+      ".github/workflows/ci-capacity.yml",
+      ".github/workflows/clean-machine-install-ci.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/consolidated-tests-ci.yml",
+      ".github/workflows/cross-platform-parity-ci.yml",
+      ".github/workflows/desktop-app-clean-machine-ci.yml",
+      ".github/workflows/docker-credential-probe.yml",
+      ".github/workflows/docker-publish.yml",
+      ".github/workflows/kaggle-collect.yml",
+      ".github/workflows/kaggle-t4-notebook-ci.yml",
+      ".github/workflows/kaggle-t4-studio-gpu-ci.yml",
+      ".github/workflows/lemonade-pins-update.yml",
+      ".github/workflows/local-agent-guides-ci.yml",
+      ".github/workflows/mlx-ci.yml",
+      ".github/workflows/mxc-pin-network-check.yml",
+      ".github/workflows/prebuilt-cuda-wheels.yml",
+      ".github/workflows/security-audit.yml",
+      ".github/workflows/studio-ui-smoke.yml",
+      ".github/workflows/studio-windows-installer-smoke.yml",
+      ".github/workflows/studio-windows-ui-smoke.yml",
+      ".github/workflows/studiobench-ui-parity.yml",
+      ".github/workflows/version-compat-ci.yml",
+      ".github/workflows/windows-arm64-ci.yml",
+      ".github/workflows/workflow-trigger-lint.yml"
+    ]
   },
   {
     "repo": "upscayl/upscayl",
@@ -1745,7 +4331,30 @@
   },
   {
     "repo": "vercel/next.js",
-    "sha": "4850cd5f14f623c5dda631000fa65e9c6e6c0298"
+    "sha": "4850cd5f14f623c5dda631000fa65e9c6e6c0298",
+    "files": [
+      ".github/actions/needs-triage/action.yaml",
+      ".github/actions/pr-auto-label/action.yml",
+      ".github/actions/pr-stack-ci-gate/action.yml",
+      ".github/actions/setup-datadog-ci/action.yml",
+      ".github/actions/warm-go-build-cache/action.yml",
+      ".github/workflows/build_and_test.yml",
+      ".github/workflows/delete_release_branch.yml",
+      ".github/workflows/integration_tests_reusable.yml",
+      ".github/workflows/issue_lock.yml",
+      ".github/workflows/next-upgrade-evals.yml",
+      ".github/workflows/pull_request_auto_label.yml",
+      ".github/workflows/release-next-rspack.yml",
+      ".github/workflows/retry_deploy_test.yml",
+      ".github/workflows/rspack-nextjs-build-integration-tests.yml",
+      ".github/workflows/rspack-nextjs-dev-integration-tests.yml",
+      ".github/workflows/rspack-update-tests-manifest.yml",
+      ".github/workflows/test_e2e_deploy_release.yml",
+      ".github/workflows/test_e2e_project_reset_cron.yml",
+      ".github/workflows/turbopack-benchmark.yml",
+      ".github/workflows/update_fonts_data.yml",
+      ".github/workflows/upload_preview_tarballs.yml"
+    ]
   },
   {
     "repo": "videojs/video.js",
@@ -1761,7 +4370,30 @@
   },
   {
     "repo": "vllm-project/vllm",
-    "sha": "04e567badea97c485316d8a1bfd97fea0138419c"
+    "sha": "04e567badea97c485316d8a1bfd97fea0138419c",
+    "files": [
+      ".github/workflows/_reusable-add-label-automerge.yml",
+      ".github/workflows/_reusable-notify-ci-authorized.yml",
+      ".github/workflows/_reusable-pre-commit.yml",
+      ".github/workflows/_reusable-record-ci-approval.yml",
+      ".github/workflows/add_label_automerge.yml",
+      ".github/workflows/buf.yml",
+      ".github/workflows/ci-command-tests.yml",
+      ".github/workflows/issue_autolabel.yml",
+      ".github/workflows/macos-smoke-test.yml",
+      ".github/workflows/new_pr_bot.yml",
+      ".github/workflows/notify-ci-authorized.yml",
+      ".github/workflows/pip-compile-drift.yml",
+      ".github/workflows/pr-title.yml",
+      ".github/workflows/pre-commit.yml",
+      ".github/workflows/proto-crate.yml",
+      ".github/workflows/recipes-preview.yml",
+      ".github/workflows/recipes.yml",
+      ".github/workflows/record-ci-approval.yml",
+      ".github/workflows/rocm-image-cache.yml",
+      ".github/workflows/run-ci-command.yml",
+      ".github/workflows/stale.yml"
+    ]
   },
   {
     "repo": "vuejs/awesome-vue",
@@ -1781,7 +4413,30 @@
   },
   {
     "repo": "warpdotdev/warp",
-    "sha": "bf6b9079fb3b11964f39915396ce35adc7a192fe"
+    "sha": "bf6b9079fb3b11964f39915396ce35adc7a192fe",
+    "files": [
+      ".github/actions/bundle_arch_package/action.yml",
+      ".github/actions/docubot/action.yml",
+      ".github/actions/get_channel_config/action.yml",
+      ".github/actions/prepare_environment/action.yml",
+      ".github/workflows/check_approvals.yml",
+      ".github/workflows/create_release.yml",
+      ".github/workflows/cut_new_release_candidate.yml",
+      ".github/workflows/cut_new_releases.yml",
+      ".github/workflows/delete_release.yml",
+      ".github/workflows/docubot_reply_to_comment.yml",
+      ".github/workflows/feature_flag_cleanup.yml",
+      ".github/workflows/label_external_contributors.yml",
+      ".github/workflows/notify-docs-settings-changed.yml",
+      ".github/workflows/populate_build_cache.yml",
+      ".github/workflows/publish-agent-dev-image.yml",
+      ".github/workflows/repo-sync.yml",
+      ".github/workflows/stale_requested_changes_prs.yml",
+      ".github/workflows/sync-pr-checks.yml",
+      ".github/workflows/update-dedupe-local.yml",
+      ".github/workflows/update-pr-review-local.yml",
+      ".github/workflows/update-triage-local.yml"
+    ]
   },
   {
     "repo": "webadderallorg/Recordly",
@@ -1793,7 +4448,34 @@
   },
   {
     "repo": "withastro/astro",
-    "sha": "b50947affa33ed3893016b393f5304c1e7c0b594"
+    "sha": "b50947affa33ed3893016b393f5304c1e7c0b594",
+    "files": [
+      ".github/workflows/check-merge.yml",
+      ".github/workflows/check.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/congrats.yml",
+      ".github/workflows/continuous_benchmark.yml",
+      ".github/workflows/diff-dependencies.yml",
+      ".github/workflows/factory-preview.yml",
+      ".github/workflows/format.yml",
+      ".github/workflows/issue-assign.yml",
+      ".github/workflows/issue-needs-repro.yml",
+      ".github/workflows/issue-state-issue.yml",
+      ".github/workflows/issue-wontfix.yml",
+      ".github/workflows/label.yml",
+      ".github/workflows/merge-main-to-next.yml",
+      ".github/workflows/preview-release.yml",
+      ".github/workflows/release-docs-prs.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/scripts.yml",
+      ".github/workflows/semgrep.yml",
+      ".github/workflows/sync-examples.yml",
+      ".github/workflows/zizmor.yml"
+    ]
+  },
+  {
+    "repo": "woodruffw/gha-hazmat",
+    "sha": "da3c3cd39b2f95080099af6b4e897d3676fd6dc8"
   },
   {
     "repo": "xtekky/gpt4free",
@@ -1808,6 +4490,14 @@
     "sha": "e1d28e8886c0b6ff3e50da991ce0e895134ddc59"
   },
   {
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "sha": "a1ae209c28689111e35f71886a04f4ebf61d3188"
+  },
+  {
+    "repo": "Yeachan-Heo/oh-my-codex",
+    "sha": "0ab46ff73ab6c828fac9b723e532f9a13c79b635"
+  },
+  {
     "repo": "yt-dlp/yt-dlp",
     "sha": "65bef5dc8cfe1776c4d79da35e439dbdbb13a708"
   },
@@ -1816,7 +4506,42 @@
     "sha": "41b8560994f9c9a6d1591cd48e0b5d768634b100"
   },
   {
+    "repo": "Z4nzu/hackingtool",
+    "sha": "0bd4a71553e6c8db5a33fe3dc52f30b2b732a4ce"
+  },
+  {
     "repo": "zed-industries/zed",
-    "sha": "dae18d9b7141c2860032fcdd03e1221b0771da8e"
+    "sha": "dae18d9b7141c2860032fcdd03e1221b0771da8e",
+    "files": [
+      ".github/workflows/add_commented_closed_issue_to_project.yml",
+      ".github/workflows/bump_collab_staging.yml",
+      ".github/workflows/bump_patch_version.yml",
+      ".github/workflows/catch_blank_issues.yml",
+      ".github/workflows/cherry_pick.yml",
+      ".github/workflows/community_close_stale_issues.yml",
+      ".github/workflows/community_update_all_top_ranking_issues.yml",
+      ".github/workflows/compliance_check.yml",
+      ".github/workflows/deploy_collab.yml",
+      ".github/workflows/deploy_docs.yml",
+      ".github/workflows/deploy_nightly_docs.yml",
+      ".github/workflows/extension_workflow_rollout.yml",
+      ".github/workflows/guild_new_pr_notify.yml",
+      ".github/workflows/guild_stale_assignments.yml",
+      ".github/workflows/nix_build.yml",
+      ".github/workflows/publish_gpui.yml",
+      ".github/workflows/release_nightly.yml",
+      ".github/workflows/run_tests.yml",
+      ".github/workflows/slack_notify_first_responders.yml",
+      ".github/workflows/update_duplicate_magnets.yml",
+      ".github/workflows/welcome_first_contribution.yml"
+    ]
+  },
+  {
+    "repo": "ZhuLinsen/daily_stock_analysis",
+    "sha": "c170cf1fdf4e187b01f6a11aa92bde2d778de99f"
+  },
+  {
+    "repo": "ZuodaoTech/everyone-can-use-english",
+    "sha": "3d799132046993eade5a364ddd1e557906854eda"
   }
 ]
