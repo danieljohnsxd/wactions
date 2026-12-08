@@ -50,7 +50,8 @@ identical. Dependencies stay pinned to exact versions so the patch always applie
 
 **TODO (check whenever `@actions/workflow-parser` is bumped, e.g. by Dependabot):**
 
-- [ ] Upstream issue and PR: not yet opened (pending a choice of GitHub account). If the PR is merged and released, bump to that
+- [ ] Upstream [issue #401](https://github.com/actions/languageservices/issues/401) and
+      [PR #402](https://github.com/actions/languageservices/pull/402) (from `danieljohnsxd`). If the PR is merged and released, bump to that
       release, delete the patch and its `patchedDependencies` entry, and confirm `pnpm bench:check`
       still shows identical findings and no regression.
 - [ ] If not merged, regenerate the patch for the new version (`pnpm patch
