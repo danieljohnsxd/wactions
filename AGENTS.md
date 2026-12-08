@@ -29,6 +29,8 @@ Conventions for this repo. Follow them for all changes.
   against `dist/` (`pnpm test` builds first).
 - oxlint (type-aware) and oxfmt. `pnpm check` runs format check, lint and typecheck.
 - Run TypeScript directly with Node (`node --test`); never `tsx`.
+- `pre-commit install` (optional) audits staged workflows with the latest release. Its version
+  pin, like the README's, must match `package.json`; `registry_test.ts` checks.
 
 ## Tests
 

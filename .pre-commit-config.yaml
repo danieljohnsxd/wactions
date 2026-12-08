@@ -1,0 +1,13 @@
+# Dogfood: audit staged workflows with the latest release. Opt in with `pre-commit install`;
+# CI already audits every change with the build under test. A local hook rather than this
+# repo's own `.pre-commit-hooks.yaml`: inside the wactions checkout, `npx wactions@X` resolves
+# to the local package (same name and version), which has no linked bin. `pnpm dlx` does not.
+repos:
+  - repo: local
+    hooks:
+      - id: wactions
+        name: wactions
+        entry: pnpm dlx wactions@0.2.0 --strict
+        language: system
+        files: ^(\.github/workflows/[^/]+\.ya?ml|(.*/)?action\.ya?ml)$
+        require_serial: true

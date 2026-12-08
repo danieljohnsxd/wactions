@@ -47,11 +47,13 @@ describe("rule registry", () => {
     assert.deepEqual(missing, [], "tag the matching item in WRITING-WORKFLOWS.md");
   });
 
-  test("README, skill and pre-commit hook pin the published version", () => {
+  test("README and pre-commit files pin the published version", () => {
     const pkg: unknown = JSON.parse(read("package.json"));
     assert.ok(typeof pkg === "object" && pkg !== null && "version" in pkg);
     const { version } = pkg;
-    const docs = ["README.md", ".pre-commit-hooks.yaml"].map(read).join("\n");
+    const docs = ["README.md", ".pre-commit-hooks.yaml", ".pre-commit-config.yaml"]
+      .map(read)
+      .join("\n");
     const pins = [...docs.matchAll(/wactions@(\d+\.\d+\.\d+)|rev: v(\d+\.\d+\.\d+)/g)];
     assert.ok(pins.length > 2);
     for (const m of pins) assert.equal(m[1] ?? m[2], version);
