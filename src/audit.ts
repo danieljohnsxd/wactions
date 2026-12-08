@@ -1,8 +1,7 @@
-import { NoOperationTraceWriter, parseWorkflow } from "@actions/workflow-parser";
-import { parseAction } from "@actions/workflow-parser/actions/index";
 import type { LineCounter } from "yaml";
 import { applyEdits } from "./edit.ts";
-import { isActionPath, load } from "./model.ts";
+import { load } from "./model.ts";
+import { schemaErrors } from "./schema.ts";
 import { type Report, rules, schemaRule } from "./rules.ts";
 import type { AuditOptions, Finding, Fix, Source } from "./types.ts";
 
@@ -51,7 +50,7 @@ function auditOne({ path, text }: Source, options: AuditOptions): Finding[] {
     push(schemaRule.id, "high", { start: e.start, end: e.end, message: `YAML: ${e.message}` });
   if (!model) return out;
 
-  for (const e of schemaErrors(path, text)) {
+  for (const e of schemaErrors(model)) {
     // GitHub ships syntax (cache-mode, background steps, …) before its published parser
     // learns it, so unknown keys are only reported in strict mode.
     if (options.strict !== true && e.message.startsWith("Unexpected value")) continue;
@@ -61,26 +60,6 @@ function auditOne({ path, text }: Source, options: AuditOptions): Finding[] {
   for (const rule of rules)
     rule.check(model, (r) => push(rule.id, rule.severity, r), options.strict ?? false);
   return out;
-}
-
-/** Schema errors from GitHub's own parser, minus the ones our rules already explain. */
-function schemaErrors(
-  path: string,
-  content: string,
-): { line: number; col: number; message: string }[] {
-  const file = { name: path, content };
-  const trace = new NoOperationTraceWriter();
-  let result;
-  try {
-    result = isActionPath(path) ? parseAction(file, trace) : parseWorkflow(file, trace);
-  } catch {
-    return [];
-  }
-  return result.context.errors.getErrors().map((e) => ({
-    line: e.range?.start.line ?? 1,
-    col: e.range?.start.column ?? 1,
-    message: e.rawMessage,
-  }));
 }
 
 function pos(lines: LineCounter, offset: number): { line: number; col: number } {

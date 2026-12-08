@@ -56,7 +56,13 @@ export function isActionPath(path: string): boolean {
 
 export function load(path: string, source: string): Parsed {
   const lines = new LineCounter();
-  const doc = parseDocument(source, { lineCounter: lines, uniqueKeys: false });
+  // keepSourceTokens: GitHub's schema reader reuses this document (see schema.ts) and reads
+  // block-scalar headers from the source tokens.
+  const doc = parseDocument(source, {
+    lineCounter: lines,
+    uniqueKeys: false,
+    keepSourceTokens: true,
+  });
   const errors = doc.errors.map((e) => ({ start: e.pos[0], end: e.pos[1], message: e.message }));
   const root = doc.contents;
   if (errors.length > 0 || !isMap(root)) return { errors, lines };

@@ -54,8 +54,10 @@ Profile of the first baseline (commit after `d55b4b6`, Apple Silicon, Node 24), 
 | 3%    | wactions' own code                       |
 | 9%    | native, GC, program                      |
 
-Every file is parsed by `yaml` twice: once by wactions (`model.ts`) and once inside
-`@actions/workflow-parser`'s `YamlObjectReader`, which also re-walks the tree.
+At this baseline every file was parsed by `yaml` twice: once by wactions (`model.ts`) and
+once inside `@actions/workflow-parser`'s `YamlObjectReader`. The first experiment below
+removed the second parse; `yaml` remains the largest cost (the parse alone is ~58% of audit
+time after it).
 
 ## Experiment log
 
@@ -63,9 +65,9 @@ Status: **Adopted** (shipped), **Rejected** (built, measured, removed: do not re
 **Declined** (bounded below what it would cost), **Open** (not tried). Record before/after
 pairs from one run; never compare totals across rows.
 
-| Status | Idea                                                                                                                    | Upper bound / result     | Notes                                                                                                       |
-| ------ | ----------------------------------------------------------------------------------------------------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| Open   | Parse YAML once and hand the same tree to GitHub's schema reader                                                        | ~35% (one of two parses) | `YamlObjectReader` is internal; needs a reader over our `Document`, or our model built from its token tree. |
-| Open   | Skip GitHub's schema pass unless a cheap pre-check (unknown top-level keys, missing `jobs`/`runs-on`) suggests an error | up to ~15%               | Must keep `schema` findings identical.                                                                      |
-| Open   | Lexer-only (CST) model instead of `parseDocument` composition                                                           | part of the 70%          | `compose-*` and `Node` allocation are ~10% of samples.                                                      |
-| Open   | Cache findings by content hash in the CLI                                                                               | repeat runs only         | Agents rerun after each fix; most files are unchanged.                                                      |
+| Status  | Idea                                                                                                                    | Upper bound / result                                                           | Notes                                                                                                                                                                                                            |
+| ------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Adopted | Parse YAML once and hand the same `Document` to GitHub's schema reader (`src/schema.ts`)                                | audit 10,521 → 6,650 ms (−36.8%); pytorch CLI 433 → 317 ms; findings identical | Subclasses `YamlObjectReader` and swaps in our document, so `@actions/workflow-parser` stays pinned to an exact version. Parse keeps `keepSourceTokens` because the reader reads block-scalar headers from them. |
+| Open    | Skip GitHub's schema pass unless a cheap pre-check (unknown top-level keys, missing `jobs`/`runs-on`) suggests an error | up to ~15%                                                                     | Must keep `schema` findings identical.                                                                                                                                                                           |
+| Open    | Lexer-only (CST) model instead of `parseDocument` composition                                                           | part of the 70%                                                                | `compose-*` and `Node` allocation are ~10% of samples.                                                                                                                                                           |
+| Open    | Cache findings by content hash in the CLI                                                                               | repeat runs only                                                               | Agents rerun after each fix; most files are unchanged.                                                                                                                                                           |
