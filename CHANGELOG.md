@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.1.0 (2026-12-08)
+## 0.1.1 (2026-12-08)
+
+First published release, through npm trusted publishing with provenance. 0.1.0 was tagged but never
+published (a staged laptop publish blocked it); 0.1.1 has the same contents.
+
+## 0.1.0 (2026-12-08, not published)
 
 First release: an agent-first GitHub Actions security linter.
 

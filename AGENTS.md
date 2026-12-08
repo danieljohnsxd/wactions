@@ -67,7 +67,10 @@ test, check, a `--strict` self-audit and an `npx` smoke test of the packed tarba
 token anywhere) and creates the GitHub release. Never publish from a laptop once trusted
 publishing is set up.
 
-One-time setup, done by hand: a GitHub environment named `npm` on the repository, and on
-npmjs.com a trusted publisher for `wactions` = GitHub Actions, `danieljohnsxd/wactions`,
-workflow `release.yml`, environment `npm`. If npm requires the package to exist first, publish
-0.1.0 once by hand and set up the trusted publisher right after.
+One-time setup (done, December 2026): a GitHub environment `npm` on the repository, and an npm
+trusted publisher for `wactions` = GitHub Actions, `danieljohnsxd/wactions`, workflow
+`release.yml`, environment `npm` (`npm trust list wactions`). Lessons from the first release:
+`npm trust` only works once the package exists, and with the account set to require 2FA and
+disallow bypass tokens, a laptop `pnpm publish` is _staged_ (held for approval) rather than
+published, and a staged version blocks CI from publishing that same version (409). 0.1.0 was
+lost that way; 0.1.1 is the first published version. Never publish from a laptop.

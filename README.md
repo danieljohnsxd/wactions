@@ -78,7 +78,7 @@ const { text: fixed } = fix({ path: ".github/workflows/ci.yml", text });
 ## GitHub Action
 
 ```yaml
-- run: npx wactions@0.1.0 --format github
+- run: npx wactions@0.1.1 --format github
 ```
 
 ## Design

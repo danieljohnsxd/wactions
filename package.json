@@ -1,6 +1,6 @@
 {
   "name": "wactions",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "GitHub Actions security linter for agents and humans. Pure TypeScript on GitHub's own workflow parser: npx-only, no native binary, no network, no config.",
   "keywords": [
     "actions",
