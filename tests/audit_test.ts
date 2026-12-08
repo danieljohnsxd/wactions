@@ -174,6 +174,42 @@ runs:
     );
   });
 
+  test("schema errors match GitHub's own parseWorkflow (block scalars, aliases, merge keys)", () => {
+    // Expected values were produced by @actions/workflow-parser 0.3.62 parseWorkflow on this
+    // text. They pin error positions inside block-scalar expressions, which depend on the
+    // source text the schema reader is fed, whatever YAML parser produces it.
+    const text = `on: push
+x: &a
+  y: 1
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - name: block
+        run: |
+          echo ok
+          echo \${{ github.event.foo( }}
+      - run: >-
+          echo \${{ fromJSON( }}
+      - <<: *a
+        run: echo \${{ 'unterminated }}
+`;
+    const got = audit(wf(text), { strict: true })
+      .filter((f) => f.rule === "schema")
+      .map((f) => [f.line, f.column, f.message]);
+    assert.deepEqual(got, [
+      [2, 1, "Unexpected value 'x'"],
+      [11, 16, "Unexpected symbol: '('"],
+      [13, 16, "Unexpected end of expression: '('"],
+      [14, 9, "Unexpected value '<<'"],
+      [
+        15,
+        14,
+        "The expression is not closed. An unescaped ${{ sequence was found, but the closing }} sequence was not found.",
+      ],
+    ]);
+  });
+
   test("same-repo $/ and ./ references need no pin", () => {
     const src = `${CLEAN}      - uses: $/.github/actions/setup\n      - uses: ./local\n`;
     assert.deepEqual(ids(audit(wf(src))), []);

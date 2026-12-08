@@ -3,16 +3,25 @@
  * bench-data/corpus.json, at its pinned commit, into bench-data/corpus/.
  * Sparse, shallow and blob-filtered, so it downloads only workflow files.
  *
- *   pnpm corpus            # fetch what is missing (idempotent)
+ *   pnpm corpus            # fetch what is missing (idempotent), prune what is not audited
+ *   pnpm corpus --zip      # also write bench-data/corpus.local.zip of exactly the audited files
  *
  * The corpus is third-party code, so it is gitignored; only names and SHAs are
  * committed. Pinning keeps every benchmark and findings snapshot reproducible.
  */
 import { execFile } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { promisify } from "node:util";
-import { CORPUS_DIR, type Pin, pins, repoDir } from "./lib/corpus.ts";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { join, relative } from "node:path";
+import { parseArgs, promisify } from "node:util";
+import { CORPUS_DIR, loadCorpus, type Pin, pins, repoDir } from "./lib/corpus.ts";
 
 const run = promisify(execFile);
 
@@ -56,4 +65,40 @@ await Promise.all(
 );
 console.log(`corpus: ${counts.ok} fetched, ${counts.cached} cached, ${counts.failed} failed`);
 if (failed.length > 0) console.log(`failed: ${failed.join(", ")}`);
-process.exitCode = failed.length > 0 ? 1 : 0;
+if (failed.length > 0) {
+  process.exitCode = 1;
+} else {
+  // Prune: keep only the files the bench audits (plus each repo's .sha marker), and drop repos
+  // no longer pinned. Everything removed can be fetched again.
+  const keep = new Set(loadCorpus().map((s) => join(CORPUS_DIR, s.path.replace("/", "__"))));
+  const pinned = new Set(list.map((p) => repoDir(p.repo)));
+  let removed = 0;
+  for (const entry of readdirSync(CORPUS_DIR, { withFileTypes: true, recursive: true })) {
+    const path = join(entry.parentPath, entry.name);
+    const repo = join(CORPUS_DIR, relative(CORPUS_DIR, path).split("/")[0] ?? "");
+    if (!pinned.has(repo)) {
+      rmSync(repo, { recursive: true, force: true });
+      removed++;
+    } else if (entry.isFile() && entry.name !== ".sha" && !keep.has(path)) {
+      rmSync(path);
+      removed++;
+    }
+  }
+  // Then empty folders, deepest first.
+  const dirs = readdirSync(CORPUS_DIR, { withFileTypes: true, recursive: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => join(d.parentPath, d.name))
+    .toSorted((a, b) => b.length - a.length);
+  for (const dir of dirs) if (readdirSync(dir).length === 0) rmdirSync(dir);
+  console.log(`corpus: pruned ${removed} files not in the bench, ${keep.size} kept`);
+  if (parseArgs({ options: { zip: { type: "boolean" } } }).values.zip === true) {
+    const zip = "bench-data/corpus.local.zip";
+    rmSync(zip, { force: true });
+    const files = [...keep].map((f) => relative("bench-data", f)).concat("corpus.json");
+    await run("zip", ["-q", "-9", relative("bench-data", zip), ...files], {
+      cwd: "bench-data",
+      maxBuffer: 1 << 26,
+    });
+    console.log(`corpus: wrote ${zip} (${files.length} files)`);
+  }
+}
