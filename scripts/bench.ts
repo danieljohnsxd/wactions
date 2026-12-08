@@ -41,7 +41,7 @@ const { values } = parseArgs({
 const BASELINE = "bench-data/baseline.json";
 const FINDINGS = "bench-data/findings.json";
 /** Allowed slowdown before `bench:check` fails. Best-of-n timings, so 10% is above noise. */
-const TOLERANCE = { auditMs: 1.1, coldStartMs: 1.25, cliRepoMs: 1.2 };
+const TOLERANCE = { auditMs: 1.1, coldPassMs: 1.1, coldStartMs: 1.25, cliRepoMs: 1.2 };
 
 if (!existsSync(CORPUS_DIR)) {
   console.error("No corpus. Run `pnpm corpus` first.");
@@ -141,6 +141,19 @@ if (!values.profile) {
   scaling.sort((a, b) => b.ratio - a.ratio);
 }
 
+// Cold: one pass per fresh process (best of 5). The in-process `audit` number repeats the same
+// files, so caches that outlive a pass flatter it; this is what a real CLI run costs.
+let coldPassMs = 0;
+if (!values.profile && values.only === undefined) {
+  coldPassMs = Infinity;
+  for (let i = 0; i < 5; i++) {
+    const out = execFileSync("node", ["scripts/lib/cold-pass.ts", values.dist], {
+      encoding: "utf8",
+    });
+    coldPassMs = Math.min(coldPassMs, Number(out.trim()));
+  }
+}
+
 let coldStartMs = 0;
 let cliRepoMs = 0;
 let cliRepo = "";
@@ -171,6 +184,7 @@ const current = {
   files: sources.length,
   repos: pins().length,
   auditMs: round(auditMs),
+  coldPassMs: round(coldPassMs),
   usPerFile: round((auditMs * 1000) / sources.length),
   mbPerSecond: round(bytes / 1e6 / (auditMs / 1000)),
   yamlMs: round(yamlMs),
@@ -190,7 +204,7 @@ const accepted: Partial<typeof findings> = existsSync(FINDINGS)
   ? (JSON.parse(readFileSync(FINDINGS, "utf8")) as Partial<typeof findings>)
   : {};
 
-const delta = (key: "auditMs" | "yamlMs" | "coldStartMs" | "cliRepoMs") => {
+const delta = (key: "auditMs" | "coldPassMs" | "yamlMs" | "coldStartMs" | "cliRepoMs") => {
   const was = baseline[key];
   if (was === undefined || was === 0 || current[key] === 0) return "";
   const pct = ((current[key] - was) / was) * 100;
@@ -203,6 +217,11 @@ console.log(
 console.log(
   `audit    ${current.auditMs} ms${delta("auditMs")}  ${current.usPerFile} µs/file, ${current.mbPerSecond} MB/s`,
 );
+if (coldPassMs > 0) {
+  console.log(
+    `cold     ${current.coldPassMs} ms${delta("coldPassMs")}  one pass, fresh process (what a CLI run costs)`,
+  );
+}
 if (!values.profile)
   console.log(
     `  yaml   ${current.yamlMs} ms${delta("yamlMs")}  (parse alone; the rest is GitHub's schema parser and the rules)`,
@@ -260,7 +279,7 @@ if (values.check) {
     );
   }
   const sameMachine = baseline.machine === current.machine;
-  for (const key of ["auditMs", "coldStartMs", "cliRepoMs"] as const) {
+  for (const key of ["auditMs", "coldPassMs", "coldStartMs", "cliRepoMs"] as const) {
     const was = baseline[key];
     if (!sameMachine || was === undefined || current[key] === 0) continue;
     if (current[key] > was * TOLERANCE[key]) {

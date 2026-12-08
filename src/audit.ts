@@ -2,7 +2,7 @@ import type { LineIndex } from "./yaml.ts";
 import { applyEdits } from "./edit.ts";
 import { load } from "./model.ts";
 import { schemaErrors } from "./schema.ts";
-import { type Report, rules, schemaRule } from "./rules.ts";
+import { type Report, rules, schemaRule } from "./rules/index.ts";
 import type { AuditOptions, Finding, Fix, Source } from "./types.ts";
 
 const SEVERITY = { high: 0, medium: 1, low: 2 } as const;

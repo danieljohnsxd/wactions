@@ -59,8 +59,23 @@ export interface Parsed {
   calls: string[];
 }
 
+/**
+ * Parse results by source text. The same expressions (`github.sha`, `matrix.os`) recur across
+ * steps, rules and files, and results are read-only. Cleared when it grows large, so a long-lived
+ * process (an editor, a server) keeps a bounded memory.
+ */
+const parsed = new Map<string, Parsed | undefined>();
+
 /** Parses an expression body. Returns undefined when GitHub's parser rejects it. */
 export function parse(source: string): Parsed | undefined {
+  if (parsed.has(source)) return parsed.get(source);
+  if (parsed.size >= 50_000) parsed.clear();
+  const result = parseUncached(source);
+  parsed.set(source, result);
+  return result;
+}
+
+function parseUncached(source: string): Parsed | undefined {
   let expr: Expr;
   try {
     expr = new Parser(new Lexer(source).lex().tokens, CONTEXTS, []).parse();

@@ -19,6 +19,12 @@ export interface Step {
   env: YMap | undefined;
   /** Effective shell: the step's, else the defaults', else pwsh on Windows runners, else bash. */
   shell: string;
+  /** `uses` without its ref, lowercased (`actions/checkout`, `./x`, `docker://img`); "" for run steps. */
+  action: string;
+  /** The ref after `@`, as written; "" when there is none. */
+  ref: string;
+  /** Major version from `@v4`, or from the `# v4.2.2` comment that follows a SHA pin. */
+  major: number | undefined;
 }
 
 export interface Job {
@@ -79,7 +85,7 @@ export function load(path: string, source: string): Parsed {
         id: "(composite)",
         key,
         node: root,
-        steps: steps.map((s) => step(s, "bash")),
+        steps: steps.map((s) => step(s, "bash", source)),
       });
     }
     return { model, errors, lines };
@@ -111,16 +117,35 @@ export function load(path: string, source: string): Parsed {
       id: String(pair.key.value),
       key: pair.key,
       node: job,
-      steps: seqMaps(job, "steps").map((s) => step(s, shell)),
+      steps: seqMaps(job, "steps").map((s) => step(s, shell, source)),
     });
   }
   return { model, errors, lines };
 }
 
-function step(node: YMap, shell: string): Step {
+/** Splits `owner/repo[/path]@ref` into the lowercased action and the ref as written. */
+export function splitUses(uses: string): { action: string; ref: string } {
+  const at = uses.startsWith("docker://") ? -1 : uses.lastIndexOf("@");
+  return at === -1
+    ? { action: uses.toLowerCase(), ref: "" }
+    : { action: uses.slice(0, at).toLowerCase(), ref: uses.slice(at + 1) };
+}
+
+function step(node: YMap, shell: string, source: string): Step {
+  const uses = scalarAt(node, "uses");
+  const { action, ref } = splitUses(text(uses) ?? "");
+  let version = /^v?(\d+)/.exec(ref);
+  if (uses && /^[0-9a-f]{40,64}$/i.test(ref)) {
+    const start = uses.range[0];
+    const end = source.indexOf("\n", start);
+    version = /#\s*v?(\d+)/.exec(source.slice(start, end === -1 ? source.length : end));
+  }
   return {
     node,
-    uses: scalarAt(node, "uses"),
+    uses,
+    action,
+    ref,
+    major: version ? Number(version[1]) : undefined,
     run: scalarAt(node, "run"),
     with: mapAt(node, "with"),
     env: mapAt(node, "env"),

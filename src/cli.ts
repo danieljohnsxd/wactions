@@ -6,7 +6,7 @@ import { parseArgs } from "node:util";
 import { audit, fix } from "./audit.ts";
 import { format } from "./format.ts";
 import pkg from "../package.json" with { type: "json" };
-import { findRule, rules, schemaRule } from "./rules.ts";
+import { findRule, rules, schemaRule } from "./rules/index.ts";
 import type { Source } from "./types.ts";
 
 // Node 22.1+ caches compiled code between runs. Bun and Deno lack it, so feature-test rather

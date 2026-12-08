@@ -12,6 +12,11 @@ Conventions for this repo. Follow them for all changes.
 - Rule ids match zizmor's where the checks overlap. A rule earns its place by catching an
   exploit path; pure style checks belong elsewhere.
 - Every finding says what to do: a fix (`safe` only if behaviour is unchanged) or `help`.
+- Rules live in `src/rules/<family>.ts` (injection, permissions, pinning, triggers, conditions,
+  secrets, supply-chain); `src/rules/index.ts` only registers them, and `src/rules/rule.ts` holds
+  what they share (locations, env lookups, taint, `conditions(m)`, `fileExpressions(m)`). Steps
+  arrive with `action`, `ref` and `major` already parsed: compare `step.action`, never re-parse
+  `uses`. When two rules need the same scan, add it to `rule.ts` once (consolidate as rules grow).
 - `audit()` and `fix()` stay pure: no `node:*`, `process`, `fetch` or file system in `src/`
   except `src/cli.ts`. oxlint enforces this.
 

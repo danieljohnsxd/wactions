@@ -1,0 +1,93 @@
+/** Shared pieces of the rules: the Rule type, locations, env lookups and taint helpers. */
+import { type Range, type YScalar } from "../yaml.ts";
+import { lineStart } from "../edit.ts";
+import { findSpans, parse, type Parsed, type Span, type Taint, taint } from "../expressions.ts";
+import { type Job, mapAt, type Model, scalarAt, span, type Step, text } from "../model.ts";
+import { type Fix, type Severity } from "../types.ts";
+export interface Report {
+  start: number;
+  end: number;
+  message: string;
+  severity?: Severity;
+  help?: string;
+  fix?: Fix;
+}
+
+export interface Rule {
+  /** Same ids as zizmor where the check overlaps, so `# zizmor: ignore[...]` carries over. */
+  id: string;
+  severity: Severity;
+  summary: string;
+  /** Why it matters and how to fix it by hand. Printed by `wactions explain <id>`. */
+  docs: string;
+  check(model: Model, report: (r: Report) => void, strict: boolean): void;
+}
+
+export const lineOf = (src: string, offset: number) =>
+  src.slice(lineStart(src, offset), src.indexOf("\n", offset) >>> 0);
+
+/** A step's, job's or workflow's env entry (in that order of precedence), as text. */
+export function envText(m: Model, job: Job, step: Step, name: string): string | undefined {
+  for (const map of [step.env, mapAt(job.node, "env"), mapAt(m.root, "env")]) {
+    const value = text(scalarAt(map, name));
+    if (value !== undefined) return value;
+  }
+  return undefined;
+}
+
+/** Every `${{ }}` in the file with its parse, computed once per file for the rules that need all. */
+const expressionCache = new WeakMap<Model, (Span & { parsed: Parsed | undefined })[]>();
+
+export function fileExpressions(m: Model): (Span & { parsed: Parsed | undefined })[] {
+  let list = expressionCache.get(m);
+  if (list === undefined) {
+    list = findSpans(m.text, 0, m.text.length).map((s) =>
+      Object.assign(s, { parsed: parse(s.source) }),
+    );
+    expressionCache.set(m, list);
+  }
+  return list;
+}
+
+export const at = (node: { range: Range }) => {
+  const [start, end] = span(node);
+  return { start, end };
+};
+
+export const RANK: Record<Taint, number> = { safe: 0, maybe: 1, input: 2, attacker: 3 };
+
+export const DESCRIBE: Record<Taint, string> = {
+  attacker: "is attacker-controlled",
+  input: "is free text chosen outside the workflow",
+  maybe: "may carry attacker-controlled data",
+  safe: "is safe",
+};
+
+const NON_TEXT_INPUT = new Set(["boolean", "number", "choice", "environment"]);
+
+/** Taint, with inputs declared as booleans, numbers or choices treated as safe. */
+export function taintIn(m: Model, path: string): Taint {
+  const t = taint(path);
+  if (t !== "input") return t;
+  const name = /^(?:github\.event\.)?inputs\.([^.]+)$/.exec(path)?.[1];
+  const type = name === undefined ? undefined : m.inputTypes.get(name);
+  return type !== undefined && NON_TEXT_INPUT.has(type) ? "safe" : t;
+}
+
+/** Every job- and step-level `if:` in the file. */
+export function conditions(m: Model): YScalar[] {
+  const out: YScalar[] = [];
+  for (const job of m.jobs) {
+    const own = job.node === m.root ? undefined : scalarAt(job.node, "if");
+    if (own) out.push(own);
+    for (const step of job.steps) {
+      const cond = scalarAt(step.node, "if");
+      if (cond) out.push(cond);
+    }
+  }
+  return out;
+}
+
+export const PRIVILEGED = ["pull_request_target", "workflow_run", "issue_comment"];
+
+export const DANGEROUS = ["pull_request_target", "workflow_run", "issue_comment"];
