@@ -13,6 +13,9 @@ offline; your job is to apply its fixes, judge the ones it marks unsafe, and sto
 Use the repository's package runner: `npx wactions`, `pnx wactions` (or `pnpm dlx wactions`),
 or `bunx wactions`. The steps below say `npx`; substitute yours.
 
+Before writing or editing a workflow, read [WRITING-WORKFLOWS.md](WRITING-WORKFLOWS.md): the
+common security, cost and reliability mistakes, with fixes, ordered by impact.
+
 1. From the repository root run `npx wactions --json`. Exit 0 means there is nothing to do.
 2. Run `npx wactions --fix` to apply every safe fix. Safe fixes keep the workflow's behaviour.
 3. Run `npx wactions --json` again and handle what is left, highest severity first:
