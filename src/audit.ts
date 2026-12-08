@@ -1,4 +1,4 @@
-import type { LineCounter } from "yaml";
+import type { LineIndex } from "./yaml.ts";
 import { applyEdits } from "./edit.ts";
 import { load } from "./model.ts";
 import { schemaErrors } from "./schema.ts";
@@ -62,11 +62,11 @@ function auditOne({ path, text }: Source, options: AuditOptions): Finding[] {
   return out;
 }
 
-function pos(lines: LineCounter, offset: number): { line: number; col: number } {
+function pos(lines: LineIndex, offset: number): { line: number; col: number } {
   return lines.linePos(offset);
 }
 
-function toOffset(lines: LineCounter, text: string, line: number, col: number): number {
+function toOffset(lines: LineIndex, text: string, line: number, col: number): number {
   const start = lines.lineStarts[line - 1] ?? text.length;
   return Math.min(start + col - 1, text.length);
 }

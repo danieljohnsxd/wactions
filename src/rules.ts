@@ -1,4 +1,4 @@
-import { isMap, isScalar, type Scalar } from "yaml";
+import { isMap, isScalar, type Range, type YScalar } from "./yaml.ts";
 import { addToMap, lineStart } from "./edit.ts";
 import { findSpans, parse, RUNNER_VARS, type Taint, taint } from "./expressions.ts";
 import { entry, type Job, mapAt, type Model, scalarAt, span, type Step, text } from "./model.ts";
@@ -26,7 +26,7 @@ export interface Rule {
 const lineOf = (src: string, offset: number) =>
   src.slice(lineStart(src, offset), src.indexOf("\n", offset) >>> 0);
 
-const at = (node: { range?: [number, number, number] | null }) => {
+const at = (node: { range: Range }) => {
   const [start, end] = span(node);
   return { start, end };
 };
@@ -84,7 +84,7 @@ function taintIn(m: Model, path: string): Taint {
 function scan(
   m: Model,
   step: Step,
-  node: Scalar,
+  node: YScalar,
   shell: string,
   report: (r: Report) => void,
   strict: boolean,
@@ -119,7 +119,7 @@ function scan(
 function envFix(
   m: Model,
   step: Step,
-  node: Scalar,
+  node: YScalar,
   s: { start: number; end: number; source: string },
   path: string,
   shell: string,
@@ -175,7 +175,7 @@ function envFix(
 /** Shell quote state at `offset` inside a run: script. "unknown" for YAML-quoted scalars. */
 function quoteState(
   src: string,
-  node: Scalar,
+  node: YScalar,
   offset: number,
 ): "none" | "single" | "double" | "unknown" {
   if (node.type === "QUOTE_DOUBLE" || node.type === "QUOTE_SINGLE") return "unknown";
@@ -307,7 +307,7 @@ Resolve a tag with: gh api repos/OWNER/REPO/commits/TAG --jq .sha
 First-party actions (actions/*, github/*) are medium; third-party ones are high.
 Container images (docker://) need an @sha256: digest.`,
   check(m, report) {
-    const refs: Scalar[] = [];
+    const refs: YScalar[] = [];
     for (const job of m.jobs) {
       const reusable = scalarAt(job.node, "uses");
       if (reusable) refs.push(reusable);

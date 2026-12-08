@@ -1,29 +1,30 @@
 import {
-  type Document,
   isMap,
   isScalar,
   isSeq,
-  LineCounter,
-  parseDocument,
-  type Scalar,
-  type YAMLMap,
-} from "yaml";
+  type LineIndex,
+  parseYaml,
+  type Range,
+  type YMap,
+  type YNode,
+  type YScalar,
+} from "./yaml.ts";
 
 /** A step of a job or of a composite action. */
 export interface Step {
-  node: YAMLMap;
-  uses: Scalar | undefined;
-  run: Scalar | undefined;
-  with: YAMLMap | undefined;
-  env: YAMLMap | undefined;
+  node: YMap;
+  uses: YScalar | undefined;
+  run: YScalar | undefined;
+  with: YMap | undefined;
+  env: YMap | undefined;
   /** Effective shell: the step's, else the defaults', else pwsh on Windows runners, else bash. */
   shell: string;
 }
 
 export interface Job {
   id: string;
-  key: Scalar;
-  node: YAMLMap;
+  key: YScalar;
+  node: YMap;
   steps: Step[];
 }
 
@@ -32,9 +33,8 @@ export interface Model {
   kind: "workflow" | "action";
   path: string;
   text: string;
-  doc: Document;
-  root: YAMLMap;
-  lines: LineCounter;
+  root: YMap;
+  lines: LineIndex;
   /** Event names from `on:`. Empty for actions. */
   triggers: Set<string>;
   /** Declared input types by lowercased name (workflow_dispatch / workflow_call). Untyped inputs are strings. */
@@ -47,7 +47,7 @@ export interface Parsed {
   model?: Model;
   /** YAML syntax errors, as offsets. */
   errors: { start: number; end: number; message: string }[];
-  lines: LineCounter;
+  lines: LineIndex;
 }
 
 export function isActionPath(path: string): boolean {
@@ -55,16 +55,7 @@ export function isActionPath(path: string): boolean {
 }
 
 export function load(path: string, source: string): Parsed {
-  const lines = new LineCounter();
-  // keepSourceTokens: GitHub's schema reader reuses this document (see schema.ts) and reads
-  // block-scalar headers from the source tokens.
-  const doc = parseDocument(source, {
-    lineCounter: lines,
-    uniqueKeys: false,
-    keepSourceTokens: true,
-  });
-  const errors = doc.errors.map((e) => ({ start: e.pos[0], end: e.pos[1], message: e.message }));
-  const root = doc.contents;
+  const { root, errors, lines } = parseYaml(source);
   if (errors.length > 0 || !isMap(root)) return { errors, lines };
 
   const kind = isActionPath(path) ? "action" : "workflow";
@@ -72,7 +63,6 @@ export function load(path: string, source: string): Parsed {
     kind,
     path,
     text: source,
-    doc,
     root,
     lines,
     triggers: new Set(),
@@ -127,7 +117,7 @@ export function load(path: string, source: string): Parsed {
   return { model, errors, lines };
 }
 
-function step(node: YAMLMap, shell: string): Step {
+function step(node: YMap, shell: string): Step {
   return {
     node,
     uses: scalarAt(node, "uses"),
@@ -138,48 +128,47 @@ function step(node: YAMLMap, shell: string): Step {
   };
 }
 
-function defaultShell(map: YAMLMap): string | undefined {
+function defaultShell(map: YMap): string | undefined {
   return text(scalarAt(mapAt(mapAt(map, "defaults"), "run"), "shell"))?.toLowerCase();
 }
 
 // ---- small YAML helpers -------------------------------------------------
 
 export interface Entry {
-  key: Scalar;
-  value: unknown;
+  key: YScalar;
+  value: YNode | null;
 }
 
-export function entry(map: YAMLMap | undefined, key: string): Entry | undefined {
+export function entry(map: YMap | undefined, key: string): Entry | undefined {
   for (const pair of map?.items ?? []) {
     if (isScalar(pair.key) && pair.key.value === key) return { key: pair.key, value: pair.value };
   }
   return undefined;
 }
 
-export function mapAt(map: YAMLMap | undefined, key: string): YAMLMap | undefined {
+export function mapAt(map: YMap | undefined, key: string): YMap | undefined {
   const value = entry(map, key)?.value;
   return isMap(value) ? value : undefined;
 }
 
-export function scalarAt(map: YAMLMap | undefined, key: string): Scalar | undefined {
+export function scalarAt(map: YMap | undefined, key: string): YScalar | undefined {
   const value = entry(map, key)?.value;
   return isScalar(value) ? value : undefined;
 }
 
-export function text(node: Scalar | undefined): string | undefined {
+export function text(node: YScalar | undefined): string | undefined {
   const value = node?.value;
   if (typeof value === "string") return value;
   if (typeof value === "number" || typeof value === "boolean") return String(value);
   return undefined;
 }
 
-function seqMaps(map: YAMLMap | undefined, key: string): YAMLMap[] {
+function seqMaps(map: YMap | undefined, key: string): YMap[] {
   const value = entry(map, key)?.value;
   return isSeq(value) ? value.items.filter((i) => isMap(i)) : [];
 }
 
 /** Source offsets `[start, end)` of a node's value. */
-export function span(node: { range?: [number, number, number] | null }): [number, number] {
-  const r = node.range;
-  return r ? [r[0], r[1]] : [0, 0];
+export function span(node: { range: Range }): [number, number] {
+  return [node.range[0], node.range[1]];
 }

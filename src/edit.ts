@@ -1,4 +1,4 @@
-import { isScalar, type YAMLMap } from "yaml";
+import { isScalar, type YMap } from "./yaml.ts";
 import type { Edit } from "./types.ts";
 import { span } from "./model.ts";
 
@@ -24,8 +24,8 @@ export function newline(text: string): string {
  * or when no entry fits on one line, so callers offer no fix rather than a
  * risky one.
  */
-export function addToMap(text: string, map: YAMLMap, lines: string[]): Edit | undefined {
-  if (map.flow === true) return undefined;
+export function addToMap(text: string, map: YMap, lines: string[]): Edit | undefined {
+  if (map.flow) return undefined;
   for (const pair of map.items) {
     const key = pair.key;
     const value = pair.value;
