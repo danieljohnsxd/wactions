@@ -56,3 +56,18 @@ identical. Dependencies stay pinned to exact versions so the patch always applie
       still shows identical findings and no regression.
 - [ ] If not merged, regenerate the patch for the new version (`pnpm patch
       @actions/workflow-parser@<version>`, reapply, `pnpm patch-commit`) and run `pnpm bench:check`.
+
+## Releasing
+
+Bump `version` in `package.json`, move the CHANGELOG entry from "unreleased" to the date, commit,
+then `git tag vX.Y.Z && git push origin vX.Y.Z` (push the tag by name: `--follow-tags` skips
+lightweight tags). `.github/workflows/release.yml` checks the tag matches `package.json`, runs
+test, check, a `--strict` self-audit and an `npx` smoke test of the packed tarball, then
+`pnpm publish`es through npm trusted publishing (OIDC; provenance attached automatically; no npm
+token anywhere) and creates the GitHub release. Never publish from a laptop once trusted
+publishing is set up.
+
+One-time setup, done by hand: a GitHub environment named `npm` on the repository, and on
+npmjs.com a trusted publisher for `wactions` = GitHub Actions, `danieljohnsxd/wactions`,
+workflow `release.yml`, environment `npm`. If npm requires the package to exist first, publish
+0.1.0 once by hand and set up the trusted publisher right after.

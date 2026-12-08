@@ -1,0 +1,45 @@
+# Push a v* tag to publish. npm trusts this workflow via OIDC (trusted publishing), so there is
+# no npm token anywhere, and pnpm attaches provenance itself. See "Releasing" in AGENTS.md.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions: {}
+# A second tag waits for the running release instead of cancelling it.
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: write # GitHub release
+      id-token: write # npm trusted publishing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          # No dependency cache in a publish job: a poisoned cache must not reach npm.
+          # setup-node enables it on its own when packageManager is set.
+          package-manager-cache: false
+      - run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm check
+      # The linter must pass its own strictest audit before it ships.
+      - run: node dist/cli.js --strict --format github
+      # What users run: the packed tarball, through npx, on the fixture.
+      - run: |
+          pnpm pack --out "$RUNNER_TEMP/wactions.tgz"
+          npx --yes --package="$RUNNER_TEMP/wactions.tgz" wactions tests/fixtures --json > "$RUNNER_TEMP/out.json" || test $? -eq 1
+          node -e 'const r = require(process.argv[1]); if (r.findings.length === 0) process.exit(1)' "$RUNNER_TEMP/out.json"
+      - run: pnpm publish --no-git-checks
+      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
