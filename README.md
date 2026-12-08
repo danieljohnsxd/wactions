@@ -15,6 +15,7 @@ npx wactions               # audit .github/workflows and action.yml files
 npx wactions --fix         # apply safe fixes
 npx wactions --fix=all     # also apply fixes that may change behaviour
 npx wactions --json        # machine-readable findings
+npx wactions --only template-injection,unpinned-uses   # just these rules (also --skip)
 npx wactions explain template-injection
 ```
 

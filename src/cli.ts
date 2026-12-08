@@ -23,6 +23,8 @@ Usage:
 Options:
   --fix[=all]       Apply safe fixes; =all also applies unsafe ones
   --strict          Also report lower-confidence findings
+  --only <rules>    Run only these rules (comma-separated or repeated)
+  --skip <rules>    Skip these rules
   --format <f>      text (default), json, github
   --json            Same as --format json
   -h, --help        Show help
@@ -30,6 +32,13 @@ Options:
 
 Exit codes: 0 no findings, 1 findings, 2 usage error.
 Ignore a finding with a comment: # wactions: ignore[rule-id]`;
+
+/** `--only a,b --only c` → ["a", "b", "c"]. */
+const ruleIds = (v: string[] | undefined) =>
+  v
+    ?.flatMap((x) => x.split(","))
+    .map((x) => x.trim())
+    .filter(Boolean);
 
 function main(argv: string[]): number {
   let args;
@@ -40,6 +49,8 @@ function main(argv: string[]): number {
       options: {
         fix: { type: "string" },
         strict: { type: "boolean" },
+        only: { type: "string", multiple: true },
+        skip: { type: "string", multiple: true },
         format: { type: "string" },
         json: { type: "boolean" },
         help: { type: "boolean", short: "h" },
@@ -76,6 +87,12 @@ function main(argv: string[]): number {
     return fail(`--fix takes no value or =all, not ${values.fix}.`);
   }
   const strict = values.strict === true;
+  const only = ruleIds(values.only);
+  const skip = ruleIds(values.skip);
+  const unknown = [...(only ?? []), ...(skip ?? [])].filter((id) => findRule(id) === undefined);
+  if (unknown.length > 0)
+    return fail(`Unknown rule ${unknown.join(", ")}. Run \`wactions rules\`.`);
+  const selection = { strict, ...(only && { only }), ...(skip && { skip }) };
 
   const paths = discover(positionals.length > 0 ? positionals : ["."]);
   if (paths.length === 0) return fail("No workflow or action files found.");
@@ -84,7 +101,7 @@ function main(argv: string[]): number {
   if (values.fix !== undefined) {
     let applied = 0;
     sources = sources.map((s) => {
-      const result = fix(s, { strict, unsafe: values.fix === "all" });
+      const result = fix(s, { ...selection, unsafe: values.fix === "all" });
       if (result.applied > 0) writeFileSync(s.path, result.text);
       applied += result.applied;
       return { path: s.path, text: result.text };
@@ -92,7 +109,7 @@ function main(argv: string[]): number {
     process.stderr.write(`Applied ${applied} fix${applied === 1 ? "" : "es"}.\n`);
   }
 
-  const findings = audit(sources, { strict });
+  const findings = audit(sources, selection);
   const out = format(findings, as, sources.length);
   if (out !== "") process.stdout.write(`${out}\n`);
   return findings.length > 0 ? 1 : 0;

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `--only <rules>` and `--skip <rules>` (also `only` / `skip` in `audit()` and `fix()`) select
+  rules without a config file; unknown rule ids are an error (exit 2).
 - New rules: `agentic-actions` (AI agents outsiders can steer: prompt sinks, agents opened to
   anyone, ungated agents on issue/comment events; graded by whether the job can write) and
   `untrusted-artifact` (workflow_run jobs that run commands after downloading the triggering

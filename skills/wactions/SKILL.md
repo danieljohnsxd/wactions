@@ -26,7 +26,8 @@ common security, cost and reliability mistakes, with fixes, ordered by impact.
    - **`unpinned-uses`**: resolve the tag with the command in `help`
      (`gh api repos/OWNER/REPO/commits/TAG --jq .sha`) and write
      `uses: OWNER/REPO@<sha> # TAG`. Never invent a SHA.
-4. Repeat until exit 0.
+4. Repeat until exit 0. To work through one kind of finding at a time, add `--only <rule>`
+   (or `--skip <rule>`), e.g. `npx wactions --json --only template-injection`.
 
 After editing any workflow yourself, run step 1 again before you finish.
 

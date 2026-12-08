@@ -38,6 +38,13 @@ export interface Source {
 }
 
 export interface AuditOptions {
-  /** Also report lower-confidence findings (inputs, step outputs, first-party unpinned actions). */
+  /**
+   * Also report lower-confidence findings: step outputs and env in scripts, tagged images without a
+   * digest, unknown schema keys, downloads piped into a shell.
+   */
   strict?: boolean;
+  /** Run only these rule ids (`wactions rules` lists them). */
+  only?: readonly string[];
+  /** Skip these rule ids. */
+  skip?: readonly string[];
 }

@@ -2,7 +2,7 @@ import type { LineIndex } from "./yaml.ts";
 import { applyEdits } from "./edit.ts";
 import { load } from "./model.ts";
 import { schemaErrors } from "./schema.ts";
-import { type Report, rules, schemaRule } from "./rules/index.ts";
+import { findRule, type Report, rules, schemaRule } from "./rules/index.ts";
 import type { AuditOptions, Finding, Fix, Source } from "./types.ts";
 
 const SEVERITY = { high: 0, medium: 1, low: 2 } as const;
@@ -13,6 +13,9 @@ const SEVERITY = { high: 0, medium: 1, low: 2 } as const;
  */
 export function audit(sources: Source | readonly Source[], options: AuditOptions = {}): Finding[] {
   const list: readonly Source[] = "path" in sources ? [sources] : sources;
+  for (const id of [...(options.only ?? []), ...(options.skip ?? [])]) {
+    if (findRule(id) === undefined) throw new RangeError(`Unknown rule: ${id}`);
+  }
   const findings: Finding[] = [];
   for (const source of list) findings.push(...auditOne(source, options));
   return findings.toSorted(
@@ -25,13 +28,16 @@ export function audit(sources: Source | readonly Source[], options: AuditOptions
 }
 
 function auditOne({ path, text }: Source, options: AuditOptions): Finding[] {
+  const on = (id: string) =>
+    (options.only === undefined || options.only.includes(id)) &&
+    options.skip?.includes(id) !== true;
   const out: Finding[] = [];
   const { model, errors, lines } = load(path, text);
   const ignores = ignoreMap(text);
   const push = (rule: string, severity: Finding["severity"], r: Report) => {
     const start = pos(lines, r.start);
     const end = pos(lines, r.end);
-    if (ignores.get(start.line)?.has(rule)) return;
+    if (!on(rule) || ignores.get(start.line)?.has(rule)) return;
     out.push({
       rule,
       severity: r.severity ?? severity,
@@ -50,15 +56,17 @@ function auditOne({ path, text }: Source, options: AuditOptions): Finding[] {
     push(schemaRule.id, "high", { start: e.start, end: e.end, message: `YAML: ${e.message}` });
   if (!model) return out;
 
-  for (const e of schemaErrors(model)) {
+  for (const e of on(schemaRule.id) ? schemaErrors(model) : []) {
     // GitHub ships syntax (cache-mode, background steps, …) before its published parser
     // learns it, so unknown keys are only reported in strict mode.
     if (options.strict !== true && e.message.startsWith("Unexpected value")) continue;
     const start = toOffset(lines, text, e.line, e.col);
     push(schemaRule.id, "high", { start, end: start, message: e.message });
   }
-  for (const rule of rules)
-    rule.check(model, (r) => push(rule.id, rule.severity, r), options.strict ?? false);
+  for (const rule of rules) {
+    if (on(rule.id))
+      rule.check(model, (r) => push(rule.id, rule.severity, r), options.strict ?? false);
+  }
   return out;
 }
 

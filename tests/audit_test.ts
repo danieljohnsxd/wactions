@@ -448,6 +448,20 @@ jobs:
     );
   });
 
+  test("only and skip select rules; unknown ids are rejected", () => {
+    const text = readFileSync(VULNERABLE, "utf8");
+    const all = new Set(ids(audit({ path: VULNERABLE, text })));
+    const only = new Set(ids(audit({ path: VULNERABLE, text }, { only: ["template-injection"] })));
+    assert.deepEqual([...only], ["template-injection"]);
+    const skipped = new Set(ids(audit({ path: VULNERABLE, text }, { skip: ["unpinned-uses"] })));
+    assert.ok(all.has("unpinned-uses") && !skipped.has("unpinned-uses"));
+    assert.equal(skipped.size, all.size - 1);
+    assert.throws(
+      () => audit({ path: VULNERABLE, text }, { only: ["nope"] }),
+      /Unknown rule: nope/,
+    );
+  });
+
   test("same-repo $/ and ./ references need no pin", () => {
     const src = `${CLEAN}      - uses: $/.github/actions/setup\n      - uses: ./local\n`;
     assert.deepEqual(ids(audit(wf(src))), []);
@@ -568,5 +582,7 @@ describe("cli", () => {
     assert.match(cli("rules").out, /unpinned-uses/);
     assert.equal(cli("explain", "nope").code, 2);
     assert.equal(cli("--format", "xml").code, 2);
+    assert.equal(cli("tests/fixtures", "--skip", "nope").code, 2);
+    assert.equal(cli("tests/fixtures", "--only", "template-injection,github-env").code, 1);
   });
 });
