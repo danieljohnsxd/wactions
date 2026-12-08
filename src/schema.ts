@@ -1,4 +1,6 @@
-import { ACTION_ROOT, getActionSchema } from "@actions/workflow-parser/actions/index";
+// Direct module paths: `actions/index` also exports `parseAction`, whose reader pulls in `yaml` 2.
+import { ACTION_ROOT } from "@actions/workflow-parser/actions/action-constants";
+import { getActionSchema } from "@actions/workflow-parser/actions/action-schema";
 import type { ObjectReader } from "@actions/workflow-parser/templates/object-reader";
 import { EventType, ParseEvent } from "@actions/workflow-parser/templates/parse-event";
 import {

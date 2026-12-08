@@ -63,7 +63,7 @@
     "publint": "0.3.25",
     "tsdown": "0.23.9",
     "typescript": "7.1.1-rc",
-    "yaml": "2.9.1"
+    "yaml": "3.0.0-2"
   },
   "engines": {
     "node": ">=22"
@@ -72,7 +72,6 @@
   "inlinedDependencies": {
     "@actions/expressions": "0.3.62",
     "@actions/workflow-parser": "0.3.62",
-    "cronstrue": "2.59.0",
-    "yaml": "2.9.1"
+    "yaml": "3.0.0-2"
   }
 }

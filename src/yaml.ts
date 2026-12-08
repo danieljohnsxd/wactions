@@ -3,15 +3,7 @@
  * fixes, GitHub's schema pass) reads this small parser-neutral tree, so trying another parser
  * means writing one converter here and running `pnpm bench:check`.
  */
-import {
-  type Alias,
-  isAlias,
-  isMap as isYamlMap,
-  isPair,
-  isScalar as isYamlScalar,
-  isSeq as isYamlSeq,
-  parseDocument,
-} from "yaml";
+import { Alias, Pair, parseDocument, Scalar, YAMLMap, YAMLSeq, YAMLSet } from "yaml";
 
 /** Source offsets `[start, end)` of a node's value, as `yaml` reports them. */
 export type Range = readonly [number, number];
@@ -103,66 +95,72 @@ export class LineIndex {
   }
 }
 
-const range = (n: { range?: [number, number, number] | null }): Range =>
+const range = (n: { range?: readonly [number, number, number] | null }): Range =>
   n.range ? [n.range[0], n.range[1]] : [0, 0];
 
-/** Parses one YAML document with `yaml` 2 and converts it to the neutral tree. */
+/**
+ * `yaml` 3 keys map entries by value and keeps only the last of duplicate keys. Keying by the key
+ * node itself keeps every entry in source order and no DUPLICATE_KEY error, as `yaml` 2's
+ * `uniqueKeys: false` did: GitHub's schema pass reports duplicates itself.
+ */
+const mapKey = (v: unknown): unknown => (v instanceof Pair ? v.key : v);
+
+/** Parses one YAML document with `yaml` 3 and converts it to the neutral tree. */
 export function parseYaml(text: string): YDoc {
-  const doc = parseDocument(text, { uniqueKeys: false, keepSourceTokens: true });
+  const doc = parseDocument(text, { keepSourceTokens: true, mapKey });
   const errors = doc.errors.map((e) => ({ start: e.pos[0], end: e.pos[1], message: e.message }));
-  const made = new Map<unknown, YNode>();
-  const aliases: [YAlias, Alias][] = [];
+  /** The last node seen so far for each anchor, in document order, as `Alias.resolve` finds it. */
+  const anchors = new Map<string, YNode>();
+
+  const pair = (p: Pair): YPair => ({ key: convert(p.key), value: convert(p.value) });
 
   const convert = (n: unknown): YNode | null => {
-    let out: YNode | null = null;
-    if (isYamlScalar(n)) {
+    if (n instanceof Scalar) {
       const scalar: YScalar = {
         kind: "scalar",
         range: range(n),
         value: n.value,
         type: n.type ?? "PLAIN",
       };
+      // `Scalar.source` is the resolved value in `yaml` 3; the raw text is on the CST token.
       const src = n.srcToken;
-      if (typeof n.value === "string" && src && "source" in src) {
+      if (typeof n.value === "string" && src) {
         scalar.source = src.source;
         if (src.type === "block-scalar") {
           const prop = src.props.find((p) => p.type === "block-scalar-header");
           if (prop && "source" in prop) scalar.header = prop.source;
         }
       }
-      out = scalar;
-    } else if (isYamlMap(n)) {
+      if (n.anchor) anchors.set(n.anchor, scalar);
+      return scalar;
+    }
+    if (n instanceof YAMLMap || n instanceof YAMLSet) {
       const map: YMap = { kind: "map", range: range(n), flow: n.flow === true, items: [] };
-      made.set(n, map);
-      for (const p of n.items) map.items.push({ key: convert(p.key), value: convert(p.value) });
-      out = map;
-    } else if (isYamlSeq(n)) {
+      if (n.anchor) anchors.set(n.anchor, map);
+      if (n instanceof YAMLMap) for (const p of n.values.values()) map.items.push(pair(p));
+      else for (const k of n.values.values()) map.items.push({ key: convert(k), value: null });
+      return map;
+    }
+    if (n instanceof YAMLSeq) {
       const seq: YSeq = { kind: "seq", range: range(n), flow: n.flow === true, items: [] };
-      made.set(n, seq);
-      for (const item of n.items) {
-        // `[a: b]`: a pair directly in a flow sequence becomes a one-entry map.
+      if (n.anchor) anchors.set(n.anchor, seq);
+      for (const item of n) {
+        // `!!pairs` and `!!omap` items are pairs: each becomes a one-entry map spanning the
+        // sequence. (`yaml` itself composes `[a: b]` as a one-entry map node.)
         seq.items.push(
-          isPair(item)
-            ? {
-                kind: "map",
-                range: seq.range,
-                flow: true,
-                items: [{ key: convert(item.key), value: convert(item.value) }],
-              }
+          item instanceof Pair
+            ? { kind: "map", range: seq.range, flow: true, items: [pair(item)] }
             : convert(item),
         );
       }
-      out = seq;
-    } else if (isAlias(n)) {
-      const alias: YAlias = { kind: "alias", range: range(n), target: null };
-      aliases.push([alias, n]);
-      out = alias;
+      return seq;
     }
-    if (out) made.set(n, out);
-    return out;
+    if (n instanceof Alias)
+      return { kind: "alias", range: range(n), target: anchors.get(n.source) ?? null };
+    return null;
   };
 
-  const root = convert(doc.contents);
-  for (const [alias, node] of aliases) alias.target = made.get(node.resolve(doc)) ?? null;
+  // An empty stream gets a made-up null scalar with no range; `yaml` 2 gave no node at all.
+  const root = doc.value.range ? convert(doc.value) : null;
   return { root, errors, lines: new LineIndex(text) };
 }
