@@ -1,6 +1,8 @@
 {
   "total": 16953,
-  "sha256": "29e3b1307b3a9fb8e919d176bf2e85ba572157e65b3b012e2267edb03b6581cd",
+  "sha256": "abf2ba7ff34516bc5918e2cf1bf0d3b9c1346a5ce6cc89bd2d54d8922c66d6ad",
+  "strictTotal": 20074,
+  "strictSha256": "e6a5874cefb9438d1afd1dc7ef45dad428d902773f4f0d5252226de30e97e899",
   "byRule": {
     "agentic-actions": 17,
     "artipacked": 1687,

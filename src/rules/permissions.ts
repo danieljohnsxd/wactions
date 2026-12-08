@@ -4,7 +4,7 @@ import { entry, span, text } from "../model.ts";
 import { at, type Rule } from "./rule.ts";
 export const excessivePermissions: Rule = {
   id: "excessive-permissions",
-  severity: "medium",
+  severities: ["high", "low"],
   summary: "GITHUB_TOKEN gets default or write-all permissions",
   docs: `Without a permissions: block, GITHUB_TOKEN gets the repository default, which is
 read/write on older repos and orgs. A compromised step can then push code or publish releases.
@@ -27,6 +27,7 @@ action and nothing uses the token; otherwise jobs that write need their own bloc
         ...at(top.value),
         severity: "high",
         message: "Workflow grants write-all permissions",
+        help: "Replace write-all with the scopes the workflow needs, e.g. `contents: read`.",
       });
     }
     for (const job of m.jobs) {
@@ -36,6 +37,7 @@ action and nothing uses the token; otherwise jobs that write need their own bloc
           ...at(p.value),
           severity: "high",
           message: `Job ${job.id} grants write-all permissions`,
+          help: "Replace write-all with the scopes the job needs.",
         });
       }
     }
@@ -75,7 +77,7 @@ const READ_ONLY =
 
 export const artipacked: Rule = {
   id: "artipacked",
-  severity: "medium",
+  severities: ["medium"],
   summary: "actions/checkout leaves the token in .git/config",
   docs: `actions/checkout writes GITHUB_TOKEN into .git/config by default. Any later step, and any
 artifact that uploads the workspace, can read it. Set persist-credentials: false and give a

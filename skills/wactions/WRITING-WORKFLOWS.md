@@ -40,17 +40,19 @@ jobs:
       - run: npm test
 ```
 
+wactions also checks every file against GitHub's own workflow schema (`schema`).
+
 Resolve every `<40-char-sha>` with `gh api repos/OWNER/REPO/commits/TAG --jq .sha`. Never
 invent or copy a SHA from memory.
 
 ## Security (wactions checks these)
 
-**1. Pin every third-party `uses:` to a full commit SHA.** 44% of files, 62% of repos (11,608
+**1. Pin every third-party `uses:` to a full commit SHA.** (wactions: `unpinned-uses`) 44% of files, 62% of repos (11,608
 findings: the most common by far). A tag or branch can be moved to malicious code; 134 files
 still use `@main`/`@master`. Write `uses: OWNER/REPO@<sha> # vX.Y.Z` and keep the comment so
 Dependabot or Renovate can update it.
 
-**2. Declare `permissions:` at the top, read-only by default.** Missing in 18% of files (51% of
+**2. Declare `permissions:` at the top, read-only by default.** (wactions: `excessive-permissions`) Missing in 18% of files (51% of
 repos). Without it every job gets the repository's default token, which may be write-all.
 
 ```yaml
@@ -62,11 +64,11 @@ jobs:
       contents: write # only this job pushes tags
 ```
 
-**3. Check out with `persist-credentials: false`.** 15% of files. Otherwise the token is
+**3. Check out with `persist-credentials: false`.** (wactions: `artipacked`) 15% of files. Otherwise the token is
 written to `.git/config`, where later steps, uploaded artifacts and caches can read it. Leave it
 on only in a job that runs `git push`.
 
-**4. Never put `${{ }}` with outside text inside `run:`.** 288 files (678 with `--strict`). PR
+**4. Never put `${{ }}` with outside text inside `run:`.** (wactions: `template-injection`, `github-env`) 288 files (678 with `--strict`). PR
 titles, branch names, issue bodies, commit messages and `workflow_dispatch` text inputs become
 shell code. Pass them through `env:` and quote the variable.
 
@@ -79,19 +81,23 @@ shell code. Pass them through `env:` and quote the variable.
 The same applies to `github-script` `script:` bodies and to values written to `$GITHUB_ENV` or
 `$GITHUB_PATH` (51 files), which set variables for every later step.
 
-**5. Treat `pull_request_target`, `workflow_run` and `issue_comment` as privileged.** 10% of
+**5. Treat `pull_request_target`, `workflow_run` and `issue_comment` as privileged.** (wactions: `dangerous-triggers`, `bot-conditions`) 10% of
 files, 46% of repos. They run with secrets and a write token on events an outsider can cause.
 Never check out or build the PR's code in them (22 findings do). Prefer `pull_request`; if you need
 to comment on PRs, do the untrusted work in `pull_request` and the write in a separate
-`workflow_run` job that only reads data, never executes it.
+`workflow_run` job that only reads data, never executes it. Do not gate trust on `github.actor` being a bot there: an attacker can make a bot the actor of
+their event; check `github.event.pull_request.user.login` instead.
 
-**6. Hand secrets to the step that needs them, by name, through `env:`.**
+**6. Hand secrets to the step that needs them, by name, through `env:`.** (wactions: `secrets-inherit`, `overprovisioned-secrets`, `unredacted-secrets`, `hardcoded-container-credentials`, `insecure-commands`)
 
 - `secrets: inherit` passes every secret to a reusable workflow (2.5% of files): list them.
 - `toJSON(secrets)` or `secrets[...]` exposes all of them (11 files).
 - `${{ secrets.X }}` inline in `run:` (109 files, 15% of repos) lands in the script file and
   breaks on quotes; secrets in a workflow-level `env:` reach every job and action (130 files).
 - Never store JSON or YAML as one secret and `fromJSON()` it: fields are not masked in logs.
+- Never write a registry password into `container.credentials` / `services.*.credentials`; use a
+  secret.
+- Never set `ACTIONS_ALLOW_UNSECURE_COMMANDS: true`: it lets any log line set env and PATH.
 - For PyPI, npm, cloud providers: use OIDC / trusted publishing (`id-token: write`) instead of a
   long-lived token (wactions: `use-trusted-publishing`).
 

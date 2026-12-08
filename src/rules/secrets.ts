@@ -3,7 +3,7 @@ import { entry, mapAt, scalarAt, text } from "../model.ts";
 import { at, fileExpressions, type Rule } from "./rule.ts";
 export const secretsInherit: Rule = {
   id: "secrets-inherit",
-  severity: "medium",
+  severities: ["medium"],
   summary: "Reusable workflow receives every secret",
   docs: `secrets: inherit passes every repository and org secret to the called workflow. Pass only
 the ones it needs:
@@ -17,6 +17,7 @@ the ones it needs:
         report({
           ...at(scalarAt(job.node, "uses") ?? s.value),
           message: `Job ${job.id} passes every secret to ${text(scalarAt(job.node, "uses")) ?? "a reusable workflow"}`,
+          help: "List the secrets the called workflow needs under `secrets:` instead of `inherit`.",
         });
       }
     }
@@ -25,7 +26,7 @@ the ones it needs:
 
 export const overprovisionedSecrets: Rule = {
   id: "overprovisioned-secrets",
-  severity: "high",
+  severities: ["high"],
   summary: "toJSON(secrets) exposes every secret",
   docs: `\${{ toJSON(secrets) }} materialises every secret the workflow can see into one value, which
 then leaks through env, logs or a compromised step. Reference the secrets you need by name.`,
@@ -37,6 +38,7 @@ then leaks through env, logs or a compromised step. Reference the secrets you ne
           start: s.start,
           end: s.end,
           message: "Reads the whole secrets context instead of a named secret",
+          help: "Reference each secret by name: ${{ secrets.NAME }}.",
         });
       }
     }
@@ -45,7 +47,7 @@ then leaks through env, logs or a compromised step. Reference the secrets you ne
 
 export const insecureCommands: Rule = {
   id: "insecure-commands",
-  severity: "high",
+  severities: ["high"],
   summary: "ACTIONS_ALLOW_UNSECURE_COMMANDS re-enables set-env / add-path",
   docs: `ACTIONS_ALLOW_UNSECURE_COMMANDS=true brings back ::set-env and ::add-path, which GitHub disabled
 because any text printed to the log (a PR title, a test name) could set environment variables
@@ -62,6 +64,7 @@ and PATH for later steps. Remove it and write to $GITHUB_ENV / $GITHUB_PATH inst
         report({
           ...at(e.key),
           message: "ACTIONS_ALLOW_UNSECURE_COMMANDS lets log output set env and PATH",
+          help: "Remove it and write to $GITHUB_ENV / $GITHUB_PATH instead.",
         });
       }
     }
@@ -70,7 +73,7 @@ and PATH for later steps. Remove it and write to $GITHUB_ENV / $GITHUB_PATH inst
 
 export const unredactedSecrets: Rule = {
   id: "unredacted-secrets",
-  severity: "medium",
+  severities: ["medium"],
   summary: "fromJSON(secrets.X): fields of a structured secret are not masked",
   docs: `GitHub masks a secret's exact value in logs. Fields pulled out of a JSON secret with
 \`fromJSON(secrets.X).field\` are new strings that were never registered as secrets, so they
@@ -82,6 +85,7 @@ print in clear text. Store each value you need as its own secret.`,
           start: s.start,
           end: s.end,
           message: "fromJSON on a secret: the fields it yields are not masked in logs",
+          help: "Store each value you need as its own secret.",
         });
       }
     }
@@ -90,7 +94,7 @@ print in clear text. Store each value you need as its own secret.`,
 
 export const hardcodedContainerCredentials: Rule = {
   id: "hardcoded-container-credentials",
-  severity: "high",
+  severities: ["high"],
   summary: "Registry password written into the workflow",
   docs: `A literal \`password:\` under \`container.credentials\` or \`services.*.credentials\` is a registry
 credential in plain text in the repository, readable by anyone who can read the code. Use a
@@ -112,6 +116,7 @@ secret:
           report({
             ...at(password),
             message: "Container registry password is hardcoded in the workflow",
+            help: "Use a secret: password: ${{ secrets.REGISTRY_TOKEN }}.",
           });
         }
       }

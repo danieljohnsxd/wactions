@@ -32,6 +32,7 @@ const { values } = parseArgs({
     dist: { type: "string", default: "dist" },
     iterations: { type: "string", default: "7" },
     save: { type: "boolean", default: false },
+    "save-findings": { type: "boolean", default: false },
     check: { type: "boolean", default: false },
     profile: { type: "boolean", default: false },
     only: { type: "string" },
@@ -56,19 +57,28 @@ const bytes = sources.reduce((n, s) => n + s.text.length, 0);
 const iterations = Number(values.iterations);
 
 // ---- correctness: fingerprint every finding ---------------------------------
-const lines = mod
-  .audit(sources)
-  .map((f) => `${f.file}:${f.line}:${f.column} ${f.severity} ${f.rule}`)
-  .toSorted((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+// Whole findings (message, help and fix edits included), in default and --strict mode, one JSON
+// line each, so `diff` on the local copies shows exactly what moved.
+const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+const snapshot = (strict: boolean) =>
+  mod
+    .audit(sources, { strict })
+    .map((f) => JSON.stringify(f))
+    .toSorted(byText);
+const lines = snapshot(false);
+const strictLines = snapshot(true);
+const sha = (l: string[]) => createHash("sha256").update(l.join("\n")).digest("hex");
 const byRule: Record<string, number> = {};
 for (const l of lines) {
-  const rule = l.slice(l.lastIndexOf(" ") + 1);
+  const rule = (JSON.parse(l) as { rule: string }).rule;
   byRule[rule] = (byRule[rule] ?? 0) + 1;
 }
 const findings = {
   total: lines.length,
-  sha256: createHash("sha256").update(lines.join("\n")).digest("hex"),
-  byRule: Object.fromEntries(Object.entries(byRule).toSorted(([a], [b]) => (a < b ? -1 : 1))),
+  sha256: sha(lines),
+  strictTotal: strictLines.length,
+  strictSha256: sha(strictLines),
+  byRule: Object.fromEntries(Object.entries(byRule).toSorted(([a], [b]) => byText(a, b))),
 };
 
 // ---- timing ------------------------------------------------------------------
@@ -244,7 +254,9 @@ if (baseline.machine !== undefined && baseline.machine !== current.machine) {
   console.log(`note     baseline was measured on ${baseline.machine}; timings are not comparable`);
 }
 
-const sameFindings = values.only !== undefined || accepted.sha256 === findings.sha256;
+const sameFindings =
+  values.only !== undefined ||
+  (accepted.sha256 === findings.sha256 && accepted.strictSha256 === findings.strictSha256);
 console.log(
   `findings ${findings.total} ${sameFindings ? "(unchanged)" : accepted.sha256 === undefined ? "(no snapshot yet)" : "CHANGED"}`,
 );
@@ -256,20 +268,26 @@ if (!sameFindings && accepted.byRule) {
   }
 }
 // Keep the full list locally so a change can be diffed line by line.
-writeFileSync("bench-data/findings.local.txt", `${lines.join("\n")}\n`);
+const all = [...lines, ...strictLines.map((l) => `strict ${l}`)].join("\n");
+writeFileSync("bench-data/findings.local.txt", `${all}\n`);
 
+// --save records timings and findings; --save-findings only findings (a rule change made on
+// another machine must not replace this machine's timing baseline).
+if (values.save || values["save-findings"]) {
+  writeFileSync(FINDINGS, `${JSON.stringify(findings, null, 2)}\n`);
+  writeFileSync("bench-data/findings.accepted.local.txt", `${all}\n`);
+  console.log(`saved    ${FINDINGS}`);
+}
 if (values.save) {
   writeFileSync(BASELINE, `${JSON.stringify(current, null, 2)}\n`);
-  writeFileSync(FINDINGS, `${JSON.stringify(findings, null, 2)}\n`);
-  writeFileSync("bench-data/findings.accepted.local.txt", `${lines.join("\n")}\n`);
-  console.log(`saved    ${BASELINE} and ${FINDINGS}`);
+  console.log(`saved    ${BASELINE}`);
 }
 
 if (values.check) {
   const failures: string[] = [];
   if (!sameFindings) {
     failures.push(
-      "findings changed: diff bench-data/findings.accepted.local.txt bench-data/findings.local.txt, then `pnpm bench:accept` if intended",
+      "findings changed: diff bench-data/findings.accepted.local.txt bench-data/findings.local.txt, then `pnpm findings:accept` if intended",
     );
   }
   const worst = scaling[0];

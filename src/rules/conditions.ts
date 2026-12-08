@@ -3,7 +3,7 @@ import { text } from "../model.ts";
 import { at, conditions, type Rule } from "./rule.ts";
 export const unsoundCondition: Rule = {
   id: "unsound-condition",
-  severity: "high",
+  severities: ["high"],
   summary: "`if:` with text around `${{ }}` is always true",
   docs: `GitHub evaluates \`if:\` as an expression only when the whole value is one \`\${{ … }}\` (or a
 bare expression). Anything else, such as two expressions joined in text or a block scalar like
@@ -40,7 +40,7 @@ const UNSOUND_CONTAINS =
 
 export const unsoundContains: Rule = {
   id: "unsound-contains",
-  severity: "medium",
+  severities: ["medium"],
   summary: "contains('string', value) matches substrings, not list items",
   docs: `\`contains('refs/heads/main refs/heads/release', github.ref)\` is a substring test on a string: it
 is also true for a branch named \`refs/heads/mai\` or \`main\`. Anyone who can create a branch or

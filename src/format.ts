@@ -22,7 +22,7 @@ export function format(findings: readonly Finding[], as: Format, files: number):
     return findings
       .map(
         (f) =>
-          `::${level[f.severity]} file=${f.file},line=${f.line},col=${f.column},endLine=${f.endLine},endColumn=${f.endColumn},title=${f.rule}::${escape(f.message)}`,
+          `::${level[f.severity]} file=${property(f.file)},line=${f.line},col=${f.column},endLine=${f.endLine},endColumn=${f.endColumn},title=${property(f.rule)}::${escape(f.message)}`,
       )
       .join("\n");
   }
@@ -40,6 +40,11 @@ export function format(findings: readonly Finding[], as: Format, files: number):
   ].filter(Boolean);
   lines.push("", `${tail.join(", ")}. Run \`wactions explain <rule>\` for why and how.`);
   return lines.join("\n");
+}
+
+/** Workflow-command property values also reserve `:` and `,`. */
+function property(s: string): string {
+  return escape(s).replaceAll(":", "%3A").replaceAll(",", "%2C");
 }
 
 function escape(s: string): string {

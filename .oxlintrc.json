@@ -128,13 +128,107 @@
             "name": "XMLHttpRequest",
             "message": "Library code must not perform I/O."
           }
+        ],
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "fs",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "fs/promises",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "path",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "os",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "url",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "util",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "crypto",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "child_process",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "module",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "process",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "stream",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "buffer",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "events",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "worker_threads",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "http",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "https",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "net",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "tls",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "zlib",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              },
+              {
+                "name": "readline",
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["node:*"],
+                "message": "Library code is host-neutral: no Node built-ins outside src/cli.ts."
+              }
+            ]
+          }
         ]
       }
     },
     {
       "files": ["src/cli.ts"],
       "rules": {
-        "no-restricted-globals": "off"
+        "no-restricted-globals": "off",
+        "no-restricted-imports": "off"
       }
     },
     {

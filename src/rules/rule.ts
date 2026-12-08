@@ -4,19 +4,22 @@ import { lineStart } from "../edit.ts";
 import { findSpans, parse, type Parsed, type Span, type Taint, taint } from "../expressions.ts";
 import { entry, type Job, mapAt, type Model, scalarAt, span, type Step, text } from "../model.ts";
 import { type Fix, type Severity } from "../types.ts";
-export interface Report {
+/**
+ * A finding as a rule reports it. Every finding tells the reader what to do: a fix, or help text
+ * (both is fine). The type enforces it, so a rule cannot ship a finding that is a dead end.
+ */
+export type Report = {
   start: number;
   end: number;
   message: string;
   severity?: Severity;
-  help?: string;
-  fix?: Fix;
-}
+} & ({ fix: Fix; help?: string } | { fix?: undefined; help: string });
 
 export interface Rule {
   /** Same ids as zizmor where the check overlaps, so `# zizmor: ignore[...]` carries over. */
   id: string;
-  severity: Severity;
+  /** Every severity the rule can report, highest first; the first is the default. */
+  severities: readonly [Severity, ...Severity[]];
   summary: string;
   /** Why it matters and how to fix it by hand. Printed by `wactions explain <id>`. */
   docs: string;

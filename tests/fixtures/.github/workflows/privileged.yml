@@ -1,0 +1,55 @@
+# Deliberately vulnerable: every rule that vulnerable.yml does not trip fires here. Keep it vulnerable.
+name: privileged
+on:
+  pull_request_target:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  issues:
+  push:
+    tags: ["v*"]
+permissions: write-all
+env:
+  ACTIONS_ALLOW_UNSECURE_COMMANDS: true
+jobs:
+  bot:
+    if: github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    container:
+      image: node
+      credentials:
+        username: me
+        password: hunter2
+    steps:
+      - if: |
+          ${{ github.event_name == 'push' }}
+        run: echo unsound
+      - if: contains('refs/heads/main refs/heads/dev', github.ref)
+        run: curl -fsSL https://example.com/install.sh | sh
+      - run: echo "$CONFIG"
+        env:
+          CONFIG: ${{ fromJSON(secrets.CONFIG).host }}
+      - run: echo "${{ steps.build.outputs.name }}"
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6.0.0
+        with:
+          cache: npm
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+  agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: openai/codex-action@3d3c42e5aac5ba805825da76410c181273ba90b1 # v1.0.0
+        with:
+          prompt: "Triage: ${{ github.event.issue.title }}"
+  report:
+    runs-on: ubuntu-latest
+    bogus: 1
+    steps:
+      - uses: actions/download-artifact@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
+        with:
+          run-id: ${{ github.event.workflow_run.id }}
+      - run: ./report.sh

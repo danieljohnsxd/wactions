@@ -51,7 +51,9 @@
     "bench": "pnpm build && node scripts/bench.ts",
     "bench:check": "pnpm build && node scripts/bench.ts --check",
     "bench:accept": "pnpm build && node scripts/bench.ts --save",
-    "bench:profile": "node scripts/profile.ts"
+    "bench:profile": "node scripts/profile.ts",
+    "test:update": "pnpm build && node --test --test-update-snapshots 'tests/**/*_test.ts'",
+    "findings:accept": "pnpm build && node scripts/bench.ts --save-findings --profile"
   },
   "devDependencies": {
     "@actions/expressions": "0.3.62",

@@ -50,7 +50,7 @@ function publishesStep(step: Step): boolean {
 
 export const cachePoisoning: Rule = {
   id: "cache-poisoning",
-  severity: "medium",
+  severities: ["medium"],
   summary: "A job that publishes restores a cache",
   docs: `Caches are shared across workflow runs. If anything that runs on the default branch can be
 made to write a poisoned cache entry (a compromised dependency, a pwn request, a malicious
@@ -101,7 +101,7 @@ const TOKEN_PUBLISH: { registry: string; run: RegExp; env: string[] }[] = [
 
 export const useTrustedPublishing: Rule = {
   id: "use-trusted-publishing",
-  severity: "low",
+  severities: ["low"],
   summary: "Publishes a package with a long-lived token instead of trusted publishing",
   docs: `npm, PyPI, crates.io and RubyGems accept trusted publishing: the workflow proves who it is with
 a short-lived OIDC token, so there is no long-lived secret to steal, and npm adds provenance.
@@ -116,13 +116,22 @@ Configure the repository and workflow as a trusted publisher on the registry, th
         if (step.action === "pypa/gh-action-pypi-publish") {
           const password = scalarAt(step.with, "password");
           if (password && /secrets\./.test(text(password) ?? "")) {
-            report({ ...at(password), message: "Publishes to PyPI with a long-lived API token" });
+            report({
+              ...at(password),
+              message: "Publishes to PyPI with a long-lived API token",
+              help: "Configure a PyPI trusted publisher, grant `id-token: write`, and remove `password:`.",
+            });
           }
           continue;
         }
         if (step.action === "js-devtools/npm-publish") {
           const token = scalarAt(step.with, "token");
-          if (token) report({ ...at(token), message: "Publishes to npm with a long-lived token" });
+          if (token)
+            report({
+              ...at(token),
+              message: "Publishes to npm with a long-lived token",
+              help: "Configure npm trusted publishing (`npm trust github`), grant `id-token: write`, and remove the token.",
+            });
           continue;
         }
         const run = text(step.run) ?? "";
@@ -133,6 +142,7 @@ Configure the repository and workflow as a trusted publisher on the registry, th
             report({
               ...at(step.run),
               message: `Publishes to ${t.registry} with a long-lived token (${token})`,
+              help: `Configure ${t.registry} trusted publishing, grant \`id-token: write\`, and remove ${token}.`,
             });
           }
         }
@@ -147,7 +157,7 @@ const PIPE_TO_SHELL =
 
 export const unverifiedDownload: Rule = {
   id: "unverified-download",
-  severity: "low",
+  severities: ["low"],
   summary: "Pipes a download straight into a shell (--strict)",
   docs: `\`curl https://… | sh\` runs whatever the server returns at that moment, with the job's token and
 secrets, and leaves nothing to review or pin. Download to a file, check it against a pinned
@@ -170,6 +180,7 @@ Reported only with --strict: many official installers are distributed this way.`
           start: from + hit.index,
           end: from + hit.index + hit[0].length,
           message: "Pipes a download straight into a shell without checking it",
+          help: "Download to a file, check it against a pinned sha256, then run it.",
         });
       }
     }

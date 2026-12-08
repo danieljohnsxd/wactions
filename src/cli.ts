@@ -44,7 +44,8 @@ function main(argv: string[]): number {
   let args;
   try {
     args = parseArgs({
-      args: argv,
+      // A bare `--fix` means safe fixes; spelled out so parseArgs does not take the next path as its value.
+      args: argv.map((a) => (a === "--fix" ? "--fix=safe" : a)),
       allowPositionals: true,
       options: {
         fix: { type: "string" },
@@ -58,9 +59,6 @@ function main(argv: string[]): number {
       },
     });
   } catch (error) {
-    // `--fix` with no value: parseArgs wants a string, so retry with it spelled out.
-    const i = argv.indexOf("--fix");
-    if (i !== -1) return main([...argv.slice(0, i), "--fix=safe", ...argv.slice(i + 1)]);
     process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n\n${HELP}\n`);
     return 2;
   }
@@ -70,15 +68,24 @@ function main(argv: string[]): number {
 
   if (positionals[0] === "rules") {
     const all = [...rules, schemaRule];
+    if (values.json === true || values.format === "json") {
+      const list = all.map(({ id, severities, summary }) => ({ id, severities, summary }));
+      return print(JSON.stringify(list, null, 2), 0);
+    }
+    const width = Math.max(...all.map((r) => r.id.length)) + 2;
     return print(
-      all.map((r) => `${r.id.padEnd(24)} ${r.severity.padEnd(7)} ${r.summary}`).join("\n"),
+      all
+        .map((r) => `${r.id.padEnd(width)}${r.severities.join("/").padEnd(19)}${r.summary}`)
+        .join("\n"),
       0,
     );
   }
   if (positionals[0] === "explain") {
-    const rule = findRule(positionals[1] ?? "");
-    if (!rule) return fail(`Unknown rule ${positionals[1] ?? "(none)"}. Run \`wactions rules\`.`);
-    return print(`${rule.id} (${rule.severity}): ${rule.summary}\n\n${rule.docs}`, 0);
+    if (positionals[1] === undefined)
+      return fail("Usage: wactions explain <rule>. Run `wactions rules` for the list.");
+    const rule = findRule(positionals[1]);
+    if (!rule) return fail(`Unknown rule ${positionals[1]}. Run \`wactions rules\`.`);
+    return print(`${rule.id} (${rule.severities.join("/")}): ${rule.summary}\n\n${rule.docs}`, 0);
   }
 
   const as = values.json === true ? "json" : (values.format ?? "text");

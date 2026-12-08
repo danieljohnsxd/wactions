@@ -64,7 +64,7 @@ function promptSink(m: Model, step: Step, report: (r: Report) => void): boolean 
 
 export const agenticActions: Rule = {
   id: "agentic-actions",
-  severity: "medium",
+  severities: ["high", "medium", "low"],
   summary: "AI agent that outsiders can steer",
   docs: `An AI agent action (Claude Code, Codex, Gemini CLI, …) reads issues, comments and PRs and
 acts with the job's token, secrets and tools. Text in those events is a prompt: anyone who can

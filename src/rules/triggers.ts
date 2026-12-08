@@ -7,7 +7,7 @@ const PR_FETCH =
 
 export const dangerousTriggers: Rule = {
   id: "dangerous-triggers",
-  severity: "high",
+  severities: ["high", "medium"],
   summary: "pull_request_target / workflow_run, worst when they check out PR code",
   docs: `pull_request_target, workflow_run and issue_comment run with the base repository's secrets and a
 write token, even when a fork or any commenter triggers them. Checking out and building the PR's code there hands both to the
@@ -33,6 +33,7 @@ workflows as artifacts and treat them as untrusted.`,
               : { start: from + at0, end: from + at0 + fetched[0].length }),
             severity: "high",
             message: `Fetches untrusted PR code in a ${hits.join("/")} workflow, which has secrets and a write token`,
+            help: "Do untrusted work in a pull_request workflow; never fetch or run PR code where secrets are available.",
           });
         }
         if (step.action !== "actions/checkout") continue;
@@ -44,6 +45,7 @@ workflows as artifacts and treat them as untrusted.`,
             ...at(ref),
             severity: "high",
             message: `Checks out untrusted PR code in a ${hits.join("/")} workflow, which has secrets and a write token`,
+            help: "Do untrusted work in a pull_request workflow; never check out or run PR code where secrets are available.",
           });
         }
       }
@@ -56,6 +58,7 @@ workflows as artifacts and treat them as untrusted.`,
         ...at(key),
         severity: "medium",
         message: `${hit} runs with secrets and a write token on events outsiders can trigger`,
+        help: "Prefer pull_request. If you need this trigger, never run PR code in it and keep its permissions minimal.",
       });
     }
   },
@@ -67,7 +70,7 @@ const BOT_CHECK =
 
 export const botConditions: Rule = {
   id: "bot-conditions",
-  severity: "high",
+  severities: ["high"],
   summary: "Trusts github.actor to be a bot in a privileged workflow",
   docs: `\`github.actor\` is whoever caused the latest event, not who wrote the code. In
 pull_request_target, workflow_run and issue_comment workflows an attacker can make a bot the actor
@@ -115,7 +118,7 @@ function downloadsTriggeringArtifacts(step: Step): boolean {
 
 export const untrustedArtifact: Rule = {
   id: "untrusted-artifact",
-  severity: "high",
+  severities: ["high", "medium"],
   summary: "workflow_run uses artifacts built by the PR it reacts to",
   docs: `A workflow_run workflow runs with secrets and a write token after another workflow finishes,
 including one that ran a fork's PR code. Artifacts from that run were produced by the PR: treat

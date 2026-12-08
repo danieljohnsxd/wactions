@@ -3,7 +3,7 @@ import { entry, mapAt, scalarAt, text } from "../model.ts";
 import { at, type Rule } from "./rule.ts";
 export const unpinnedUses: Rule = {
   id: "unpinned-uses",
-  severity: "high",
+  severities: ["high", "medium"],
   summary: "Action or image referenced by a mutable tag or branch",
   docs: `Tags and branches can be moved. In tj-actions/changed-files (2025) and trivy-action (2026)
 attackers force-pushed tags so every workflow using them ran a credential stealer. Pin to a
@@ -54,7 +54,7 @@ Container images (docker://) need an @sha256: digest.`,
 
 export const unpinnedImages: Rule = {
   id: "unpinned-images",
-  severity: "medium",
+  severities: ["medium", "low"],
   summary: "Job container or service image without a tag or digest",
   docs: `\`container:\` and \`services:\` images run with the job's token and secrets. An image without a
 tag, or tagged \`latest\`, runs whatever was pushed last. Pin a tag at least, and a digest for

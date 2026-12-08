@@ -53,7 +53,12 @@ function auditOne({ path, text }: Source, options: AuditOptions): Finding[] {
   };
 
   for (const e of errors)
-    push(schemaRule.id, "high", { start: e.start, end: e.end, message: `YAML: ${e.message}` });
+    push(schemaRule.id, "high", {
+      start: e.start,
+      end: e.end,
+      message: `YAML: ${e.message}`,
+      help: "Fix the YAML syntax; GitHub cannot load this file.",
+    });
   if (!model) return out;
 
   for (const e of on(schemaRule.id) ? schemaErrors(model) : []) {
@@ -61,11 +66,16 @@ function auditOne({ path, text }: Source, options: AuditOptions): Finding[] {
     // learns it, so unknown keys are only reported in strict mode.
     if (options.strict !== true && e.message.startsWith("Unexpected value")) continue;
     const start = toOffset(lines, text, e.line, e.col);
-    push(schemaRule.id, "high", { start, end: start, message: e.message });
+    push(schemaRule.id, "high", {
+      start,
+      end: start,
+      message: e.message,
+      help: "Fix the key or value GitHub's workflow schema rejects; `wactions explain schema`.",
+    });
   }
   for (const rule of rules) {
     if (on(rule.id))
-      rule.check(model, (r) => push(rule.id, rule.severity, r), options.strict ?? false);
+      rule.check(model, (r) => push(rule.id, rule.severities[0], r), options.strict ?? false);
   }
   return out;
 }

@@ -1,0 +1,451 @@
+exports[`fixtures > full --strict output is unchanged 1`] = `
+[
+  {
+    "rule": "dangerous-triggers",
+    "severity": "medium",
+    "file": "tests/fixtures/.github/workflows/privileged.yml",
+    "line": 4,
+    "column": 3,
+    "endLine": 4,
+    "endColumn": 22,
+    "message": "pull_request_target runs with secrets and a write token on events outsiders can trigger",
+    "help": "Prefer pull_request. If you need this trigger, never run PR code in it and keep its permissions minimal."
+  },
+  {
+    "rule": "dangerous-triggers",
+    "severity": "medium",
+    "file": "tests/fixtures/.github/workflows/privileged.yml",
+    "line": 5,
+    "column": 3,
+    "endLine": 5,
+    "endColumn": 15,
+    "message": "workflow_run runs with secrets and a write token on events outsiders can trigger",
+    "help": "Prefer pull_request. If you need this trigger, never run PR code in it and keep its permissions minimal."
+  },
+  {
+    "rule": "excessive-permissions",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/privileged.yml",
+    "line": 11,
+    "column": 14,
+    "endLine": 11,
+    "endColumn": 23,
+    "message": "Workflow grants write-all permissions",
+    "help": "Replace write-all with the scopes the workflow needs, e.g. \`contents: read\`."
+  },
+  {
+    "rule": "insecure-commands",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/privileged.yml",
+    "line": 13,
+    "column": 3,
+    "endLine": 13,
+    "endColumn": 34,
+    "message": "ACTIONS_ALLOW_UNSECURE_COMMANDS lets log output set env and PATH",
+    "help": "Remove it and write to $GITHUB_ENV / $GITHUB_PATH instead."
+  },
+  {
+    "rule": "bot-conditions",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/privileged.yml",
+    "line": 16,
+    "column": 9,
+    "endLine": 16,
+    "endColumn": 42,
+    "message": "Trusts github.actor to be a bot; an attacker can make a bot the actor of their event",
+    "help": "Compare github.event.pull_request.user.login (who opened the PR) instead of github.actor."
+  },
+  {
+    "rule": "unpinned-images",
+    "severity": "medium",
+    "file": "tests/fixtures/.github/workflows/privileged.yml",
+    "line": 19,
+    "column": 14,
+    "endLine": 19,
+    "endColumn": 18,
+    "message": "Image node floats: no tag",
+    "help": "Pin it: docker buildx imagetools inspect node:<tag> --format '{{json .Manifest.Digest}}', then write node:<tag>@sha256:<digest>."
+  },
+  {
+    "rule": "hardcoded-container-credentials",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/privileged.yml",
+    "line": 22,
+    "column": 19,
+    "endLine": 22,
+    "endColumn": 26,
+    "message": "Container registry password is hardcoded in the workflow",
+    "help": "Use a secret: password: \${{ secrets.REGISTRY_TOKEN }}."
+  },
+  {
+    "rule": "unsound-condition",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/privileged.yml",
+    "line": 24,
+    "column": 13,
+    "endLine": 26,
+    "endColumn": 1,
+    "message": "Block-scalar \`if:\` keeps a trailing newline, so it is a string and always true",
+    "help": "Write it as a single expression without \${{ }} wrapping text, e.g. \`if: a && b\`."
+  },
+  {
+    "rule": "unsound-contains",
+    "severity": "medium",
+    "file": "tests/fixtures/.github/workflows/privileged.yml",
+    "line": 27,
+    "column": 13,
+    "endLine": 27,
+    "endColumn": 67,
+    "message": "contains('refs/heads/main refs/heads/dev', github.ref) is a substring test, so partial values match",
+    "help": "Use contains(fromJSON('[...]'), github.ref) to test membership in a list."
+  },
+  {
+    "rule": "unverified-download",
+    "severity": "low",
+    "file": "tests/fixtures/.github/workflows/privileged.yml",
+    "line": 28,
+    "column": 14,
+    "endLine": 28,
+    "endColumn": 60,
+    "message": "Pipes a download straight into a shell without checking it",
+    "help": "Download to a file, check it against a pinned sha256, then run it."
+  },
+  {
+    "rule": "unredacted-secrets",
+    "severity": "medium",
+    "file": "tests/fixtures/.github/workflows/privileged.yml",
+    "line": 31,
+    "column": 19,
+    "endLine": 31,
+    "endColumn": 55,
+    "message": "fromJSON on a secret: the fields it yields are not masked in logs",
+    "help": "Store each value you need as its own secret."
+  },
+  {
+    "rule": "template-injection",
+    "severity": "low",
+    "file": "tests/fixtures/.github/workflows/privileged.yml",
+    "line": 32,
+    "column": 20,
+    "endLine": 32,
+    "endColumn": 51,
+    "message": "steps.build.outputs.name may carry attacker-controlled data and is expanded straight into a shell script",
+    "help": "Pass it through the step's env: and reference the variable in the script.",
+    "fix": {
+      "safe": true,
+      "description": "Read it from env BUILD_NAME as \${BUILD_NAME}",
+      "edits": [
+        {
+          "start": 829,
+          "end": 860,
+          "text": "\${BUILD_NAME}"
+        },
+        {
+          "start": 861,
+          "end": 861,
+          "text": "\\n        env:\\n          BUILD_NAME: \${{ steps.build.outputs.name }}"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "cache-poisoning",
+    "severity": "medium",
+    "file": "tests/fixtures/.github/workflows/privileged.yml",
+    "line": 36,
+    "column": 15,
+    "endLine": 36,
+    "endColumn": 74,
+    "message": "actions/setup-node restores a cache in job release, which publishes",
+    "help": "Remove the cache from publishing jobs (drop \`cache:\` or the actions/cache step), or set \`lookup-only: true\`."
+  },
+  {
+    "rule": "use-trusted-publishing",
+    "severity": "low",
+    "file": "tests/fixtures/.github/workflows/privileged.yml",
+    "line": 39,
+    "column": 14,
+    "endLine": 39,
+    "endColumn": 25,
+    "message": "Publishes to npm with a long-lived token (NODE_AUTH_TOKEN)",
+    "help": "Configure npm trusted publishing, grant \`id-token: write\`, and remove NODE_AUTH_TOKEN."
+  },
+  {
+    "rule": "agentic-actions",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/privileged.yml",
+    "line": 47,
+    "column": 28,
+    "endLine": 47,
+    "endColumn": 59,
+    "message": "github.event.issue.title is attacker-controlled and goes straight into the openai/codex-action agent's input",
+    "help": "Let the agent read the issue or comment through its tools instead, and keep its tools and token minimal."
+  },
+  {
+    "rule": "schema",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/privileged.yml",
+    "line": 50,
+    "column": 5,
+    "endLine": 50,
+    "endColumn": 5,
+    "message": "Unexpected value 'bogus'",
+    "help": "Fix the key or value GitHub's workflow schema rejects; \`wactions explain schema\`."
+  },
+  {
+    "rule": "untrusted-artifact",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/privileged.yml",
+    "line": 52,
+    "column": 15,
+    "endLine": 52,
+    "endColumn": 81,
+    "message": "Downloads artifacts from the triggering run (built by its PR) and later steps run commands in job report",
+    "help": "Treat the artifact as data: download to $RUNNER_TEMP, validate each field, never execute it or write it to GITHUB_ENV."
+  },
+  {
+    "rule": "excessive-permissions",
+    "severity": "low",
+    "file": "tests/fixtures/.github/workflows/vulnerable.yml",
+    "line": 6,
+    "column": 1,
+    "endLine": 6,
+    "endColumn": 5,
+    "message": "No permissions: block, so every job gets the default GITHUB_TOKEN permissions",
+    "fix": {
+      "safe": false,
+      "description": "Add \`permissions: contents: read\` at the top; jobs that write need their own permissions: block",
+      "edits": [
+        {
+          "start": 58,
+          "end": 58,
+          "text": "permissions:\\n  contents: read\\n\\n"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "unpinned-uses",
+    "severity": "medium",
+    "file": "tests/fixtures/.github/workflows/vulnerable.yml",
+    "line": 10,
+    "column": 15,
+    "endLine": 10,
+    "endColumn": 34,
+    "message": "actions/checkout is pinned to the mutable ref v4",
+    "help": "Run \`gh api repos/actions/checkout/commits/v4 --jq .sha\` and write \`uses: actions/checkout@<sha> # v4\`."
+  },
+  {
+    "rule": "artipacked",
+    "severity": "medium",
+    "file": "tests/fixtures/.github/workflows/vulnerable.yml",
+    "line": 10,
+    "column": 15,
+    "endLine": 10,
+    "endColumn": 34,
+    "message": "actions/checkout persists GITHUB_TOKEN in .git/config",
+    "fix": {
+      "safe": true,
+      "description": "Set persist-credentials: false",
+      "edits": [
+        {
+          "start": 216,
+          "end": 216,
+          "text": "\\n          persist-credentials: false"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "dangerous-triggers",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/vulnerable.yml",
+    "line": 12,
+    "column": 16,
+    "endLine": 12,
+    "endColumn": 57,
+    "message": "Checks out untrusted PR code in a pull_request_target/issue_comment workflow, which has secrets and a write token",
+    "help": "Do untrusted work in a pull_request workflow; never check out or run PR code where secrets are available."
+  },
+  {
+    "rule": "template-injection",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/vulnerable.yml",
+    "line": 15,
+    "column": 24,
+    "endLine": 15,
+    "endColumn": 62,
+    "message": "github.event.pull_request.title is attacker-controlled and is expanded straight into a shell script",
+    "help": "Pass it through the step's env: and reference the variable in the script.",
+    "fix": {
+      "safe": true,
+      "description": "Read it from env PULL_REQUEST_TITLE as \${PULL_REQUEST_TITLE}",
+      "edits": [
+        {
+          "start": 275,
+          "end": 313,
+          "text": "\${PULL_REQUEST_TITLE}"
+        },
+        {
+          "start": 236,
+          "end": 236,
+          "text": "\\n        env:\\n          PULL_REQUEST_TITLE: \${{ github.event.pull_request.title }}"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "template-injection",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/vulnerable.yml",
+    "line": 16,
+    "column": 25,
+    "endLine": 16,
+    "endColumn": 47,
+    "message": "github.head_ref is attacker-controlled and is expanded straight into a shell script",
+    "help": "Pass it through the step's env: and reference the variable in the script.",
+    "fix": {
+      "safe": true,
+      "description": "Read it from env GITHUB_HEAD_REF as '\\"\${GITHUB_HEAD_REF}\\"",
+      "edits": [
+        {
+          "start": 339,
+          "end": 362,
+          "text": "'\\"\${GITHUB_HEAD_REF}\\""
+        }
+      ]
+    }
+  },
+  {
+    "rule": "template-injection",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/vulnerable.yml",
+    "line": 17,
+    "column": 16,
+    "endLine": 17,
+    "endColumn": 48,
+    "message": "github.event.comment.body is attacker-controlled and is expanded straight into a shell script",
+    "help": "Pass it through the step's env: and reference the variable in the script.",
+    "fix": {
+      "safe": false,
+      "description": "Read it from env COMMENT_BODY as \\"\${COMMENT_BODY}\\" (quoting may change word splitting)",
+      "edits": [
+        {
+          "start": 378,
+          "end": 410,
+          "text": "\\"\${COMMENT_BODY}\\""
+        },
+        {
+          "start": 236,
+          "end": 236,
+          "text": "\\n        env:\\n          COMMENT_BODY: \${{ github.event.comment.body }}"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "unpinned-uses",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/vulnerable.yml",
+    "line": 19,
+    "column": 15,
+    "endLine": 19,
+    "endColumn": 43,
+    "message": "tj-actions/changed-files is pinned to the mutable ref v45",
+    "help": "Run \`gh api repos/tj-actions/changed-files/commits/v45 --jq .sha\` and write \`uses: tj-actions/changed-files@<sha> # v45\`."
+  },
+  {
+    "rule": "template-injection",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/vulnerable.yml",
+    "line": 20,
+    "column": 22,
+    "endLine": 20,
+    "endColumn": 53,
+    "message": "github.event.issue.title is attacker-controlled and is expanded straight into a shell script",
+    "help": "Pass it through the step's env: and reference the variable in the script.",
+    "fix": {
+      "safe": true,
+      "description": "Read it from env ISSUE_TITLE as \${ISSUE_TITLE}",
+      "edits": [
+        {
+          "start": 513,
+          "end": 544,
+          "text": "\${ISSUE_TITLE}"
+        },
+        {
+          "start": 562,
+          "end": 562,
+          "text": "\\n        env:\\n          ISSUE_TITLE: \${{ github.event.issue.title }}"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "github-env",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/vulnerable.yml",
+    "line": 20,
+    "column": 60,
+    "endLine": 20,
+    "endColumn": 70,
+    "message": "github.event.issue.title is attacker-controlled and is written to GITHUB_ENV",
+    "help": "Write it to $GITHUB_OUTPUT and read it as a step output, or strip newlines before writing."
+  },
+  {
+    "rule": "unpinned-uses",
+    "severity": "medium",
+    "file": "tests/fixtures/.github/workflows/vulnerable.yml",
+    "line": 22,
+    "column": 15,
+    "endLine": 22,
+    "endColumn": 39,
+    "message": "actions/github-script is pinned to the mutable ref v7",
+    "help": "Run \`gh api repos/actions/github-script/commits/v7 --jq .sha\` and write \`uses: actions/github-script@<sha> # v7\`."
+  },
+  {
+    "rule": "template-injection",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/vulnerable.yml",
+    "line": 24,
+    "column": 32,
+    "endLine": 24,
+    "endColumn": 62,
+    "message": "github.event.issue.body is attacker-controlled and is expanded straight into a github-script script",
+    "help": "Pass it through the step's env: and read process.env.NAME in the script."
+  },
+  {
+    "rule": "overprovisioned-secrets",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/vulnerable.yml",
+    "line": 26,
+    "column": 16,
+    "endLine": 26,
+    "endColumn": 38,
+    "message": "Reads the whole secrets context instead of a named secret",
+    "help": "Reference each secret by name: \${{ secrets.NAME }}."
+  },
+  {
+    "rule": "unpinned-uses",
+    "severity": "high",
+    "file": "tests/fixtures/.github/workflows/vulnerable.yml",
+    "line": 28,
+    "column": 11,
+    "endLine": 28,
+    "endColumn": 48,
+    "message": "org/repo/.github/workflows/x.yml is pinned to the mutable ref main",
+    "help": "Run \`gh api repos/org/repo/commits/main --jq .sha\` and write \`uses: org/repo/.github/workflows/x.yml@<sha> # main\`."
+  },
+  {
+    "rule": "secrets-inherit",
+    "severity": "medium",
+    "file": "tests/fixtures/.github/workflows/vulnerable.yml",
+    "line": 28,
+    "column": 11,
+    "endLine": 28,
+    "endColumn": 48,
+    "message": "Job call passes every secret to org/repo/.github/workflows/x.yml@main",
+    "help": "List the secrets the called workflow needs under \`secrets:\` instead of \`inherit\`."
+  }
+]
+`;
