@@ -73,4 +73,9 @@ trusted publisher for `wactions` = GitHub Actions, `danieljohnsxd/wactions`, wor
 `npm trust` only works once the package exists, and with the account set to require 2FA and
 disallow bypass tokens, a laptop `pnpm publish` is _staged_ (held for approval) rather than
 published, and a staged version blocks CI from publishing that same version (409). 0.1.0 was
-lost that way; 0.1.1 is the first published version. Never publish from a laptop.
+went out from a laptop that way; 0.1.1 is the first release with provenance. Never publish from
+a laptop.
+
+Because the package requires 2FA, npm **stages** every publish, CI's included: after the release
+run succeeds, approve the staged version on npmjs.com before it appears on the registry. A
+compromised workflow therefore cannot ship a version on its own.
