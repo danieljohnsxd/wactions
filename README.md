@@ -32,21 +32,27 @@ Exit codes: 0 no findings, 1 findings, 2 usage error.
 
 ## Rules
 
-| Rule                      | Severity                                                 | Fix                                                |
-| ------------------------- | -------------------------------------------------------- | -------------------------------------------------- |
-| `template-injection`      | high (outsider text) / medium (free-text inputs)         | Moves the expression into `env:`                   |
-| `dangerous-triggers`      | high (checks out PR code) / medium                       | —                                                  |
-| `github-env`              | high                                                     | —                                                  |
-| `overprovisioned-secrets` | high                                                     | —                                                  |
-| `insecure-commands`       | high                                                     | —                                                  |
-| `unpinned-uses`           | high (third-party) / medium (`actions/*`, `github/*`)    | — (prints the `gh api` command to resolve the SHA) |
-| `schema`                  | high                                                     | —                                                  |
-| `artipacked`              | medium                                                   | Adds `persist-credentials: false`                  |
-| `secrets-inherit`         | medium                                                   | —                                                  |
-| `excessive-permissions`   | high (`write-all`) / low (missing)                       | Adds `permissions: contents: read`                 |
-| `cache-poisoning`         | medium                                                   | — (drop the cache from publishing jobs)            |
-| `unpinned-images`         | medium (no tag / `latest`) / low (no digest, `--strict`) | — (prints the digest lookup)                       |
-| `use-trusted-publishing`  | low                                                      | — (switch to OIDC trusted publishing)              |
+| Rule                              | Severity                                                 | Fix                                                |
+| --------------------------------- | -------------------------------------------------------- | -------------------------------------------------- |
+| `template-injection`              | high (outsider text) / medium (free-text inputs)         | Moves the expression into `env:`                   |
+| `dangerous-triggers`              | high (checks out PR code) / medium                       | —                                                  |
+| `github-env`                      | high                                                     | —                                                  |
+| `overprovisioned-secrets`         | high                                                     | —                                                  |
+| `insecure-commands`               | high                                                     | —                                                  |
+| `unpinned-uses`                   | high (third-party) / medium (`actions/*`, `github/*`)    | — (prints the `gh api` command to resolve the SHA) |
+| `schema`                          | high                                                     | —                                                  |
+| `artipacked`                      | medium                                                   | Adds `persist-credentials: false`                  |
+| `secrets-inherit`                 | medium                                                   | —                                                  |
+| `excessive-permissions`           | high (`write-all`) / low (missing)                       | Adds `permissions: contents: read`                 |
+| `cache-poisoning`                 | medium                                                   | — (drop the cache from publishing jobs)            |
+| `unpinned-images`                 | medium (no tag / `latest`) / low (no digest, `--strict`) | — (prints the digest lookup)                       |
+| `use-trusted-publishing`          | low                                                      | — (switch to OIDC trusted publishing)              |
+| `bot-conditions`                  | high                                                     | — (compare `github.event.pull_request.user.login`) |
+| `unsound-condition`               | high                                                     | — (write `if:` as one expression)                  |
+| `hardcoded-container-credentials` | high                                                     | — (use a secret)                                   |
+| `unsound-contains`                | medium                                                   | — (`contains(fromJSON(...), x)`)                   |
+| `unredacted-secrets`              | medium                                                   | — (one secret per value)                           |
+| `unverified-download`             | low, `--strict` only                                     | — (download, check a pinned checksum, then run)    |
 
 `--strict` adds step outputs, job outputs and env in scripts, and unknown keys from GitHub's
 schema (which lags new syntax such as `cache-mode`).
@@ -117,4 +123,6 @@ be weighed against it.
   `GITHUB_ENV` writes.
 - Reusable workflows and composite actions are checked on their own, not followed from the
   caller.
-- No bot-condition or unsound-condition rules yet.
+- Checks that need the network (impostor commits, known-vulnerable actions, ref confusion) and
+  self-hosted runners on PRs (needs to know whether the repository is public) are out of reach
+  offline.

@@ -1,13 +1,13 @@
 {
-  "commit": "809afa5",
+  "commit": "351fd50",
   "machine": "Apple M3 / node v24.21.0",
   "files": 5015,
   "repos": 478,
-  "auditMs": 1741.7,
-  "usPerFile": 347.3,
-  "mbPerSecond": 18.9,
-  "yamlMs": 630,
-  "coldStartMs": 34.8,
+  "auditMs": 1802.7,
+  "usPerFile": 359.5,
+  "mbPerSecond": 18.3,
+  "yamlMs": 644.4,
+  "coldStartMs": 36.2,
   "cliRepo": "grafana/grafana",
-  "cliRepoMs": 98.6
+  "cliRepoMs": 100.6
 }

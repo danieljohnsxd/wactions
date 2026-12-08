@@ -285,6 +285,96 @@ ${step}`;
     assert.deepEqual(ids(audit(wf(pypi))), ["use-trusted-publishing"]);
   });
 
+  test("bot-conditions: trusting github.actor in privileged workflows, not negated checks", () => {
+    const flow = (on: string, cond: string) => `on: ${on}
+permissions: {}
+jobs:
+  a:
+    if: ${cond}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo
+`;
+    const rules = (on: string, cond: string) =>
+      ids(audit(wf(flow(on, cond)))).filter((r) => r === "bot-conditions");
+    assert.deepEqual(rules("pull_request_target", "github.actor == 'dependabot[bot]'"), [
+      "bot-conditions",
+    ]);
+    assert.deepEqual(rules("pull_request_target", "github.actor_id == 49699333"), [
+      "bot-conditions",
+    ]);
+    assert.deepEqual(rules("pull_request_target", "!endsWith(github.actor, '[bot]')"), []);
+    assert.deepEqual(rules("pull_request_target", "github.actor != 'dependabot[bot]'"), []);
+    assert.deepEqual(rules("pull_request", "github.actor == 'dependabot[bot]'"), []);
+  });
+
+  test("unsound-condition and unsound-contains", () => {
+    const step = (cond: string) => `on: push
+permissions: {}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - if: ${cond}
+        run: echo
+`;
+    const rules = (cond: string) => ids(audit(wf(step(cond))));
+    assert.deepEqual(rules("|\n          ${{ github.event_name == 'push' }}"), [
+      "unsound-condition",
+    ]);
+    assert.deepEqual(rules("${{ github.ref == 'a' }} && ${{ github.ref == 'b' }}"), [
+      "unsound-condition",
+    ]);
+    assert.deepEqual(rules("${{ github.ref == 'a' }}"), []);
+    assert.deepEqual(rules("github.ref == 'a'"), []);
+    assert.deepEqual(rules("contains('refs/heads/main refs/heads/dev', github.ref)"), [
+      "unsound-contains",
+    ]);
+    assert.deepEqual(rules(`contains(fromJSON('["refs/heads/main"]'), github.ref)`), []);
+  });
+
+  test("unverified-download only in strict mode", () => {
+    const src = CLEAN.replace(
+      /run: echo ".*"/,
+      "run: curl -fsSL https://example.com/install.sh | sh",
+    );
+    assert.deepEqual(ids(audit(wf(src))), []);
+    assert.deepEqual(ids(audit(wf(src), { strict: true })), ["unverified-download"]);
+    const pinned = CLEAN.replace(
+      /run: echo ".*"/,
+      "run: curl -fsSLo i.sh https://example.com/i.sh",
+    );
+    assert.deepEqual(ids(audit(wf(pinned), { strict: true })), []);
+  });
+
+  test("unredacted-secrets and hardcoded-container-credentials", () => {
+    const src = `on: push
+permissions: {}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/org/img:1@sha256:${"a".repeat(64)}
+      credentials:
+        username: me
+        password: hunter2
+    services:
+      db:
+        image: postgres:16
+        credentials:
+          username: me
+          password: \${{ secrets.DB }}
+    steps:
+      - run: echo
+        env:
+          HOST: \${{ fromJSON(secrets.CONFIG).host }}
+`;
+    assert.deepEqual(ids(audit(wf(src))), [
+      "hardcoded-container-credentials",
+      "unredacted-secrets",
+    ]);
+  });
+
   test("same-repo $/ and ./ references need no pin", () => {
     const src = `${CLEAN}      - uses: $/.github/actions/setup\n      - uses: ./local\n`;
     assert.deepEqual(ids(audit(wf(src))), []);

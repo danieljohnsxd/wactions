@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- New rules: `bot-conditions`, `unsound-condition`, `hardcoded-container-credentials` (high),
+  `unsound-contains`, `unredacted-secrets` (medium), `unverified-download` (low, `--strict`).
+  Together with the existing rules they cover every offline example in zizmor's
+  `woodruffw/gha-hazmat` collection.
+
 ## 0.1.1 (2026-12-08)
 
 First release through npm trusted publishing, with provenance. Same contents as 0.1.0.

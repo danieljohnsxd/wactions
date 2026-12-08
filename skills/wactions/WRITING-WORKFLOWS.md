@@ -108,7 +108,7 @@ job that publishes (release, tag push, `publish`/`deploy` workflows); 47 use cac
 `pull_request_target`-style triggers. Any PR's job can write a cache entry the release later
 restores (cache poisoning). Drop `cache:` and `actions/cache` from publishing jobs.
 
-**8. Write `if:` as one expression.** `if: |` followed by `${{ ... }}` evaluates a string with a
+**8. Write `if:` as one expression.** wactions: `unsound-condition`, `unsound-contains`. `if: |` followed by `${{ ... }}` evaluates a string with a
 trailing newline, which is always true (9 files in 4 repos, all guarding repository-owner
 checks). Do not authorise by `github.actor == 'dependabot[bot]'` (spoofable, 10 files) or
 `contains('a b', github.ref)` on a string (substring match).
@@ -118,7 +118,7 @@ if: github.repository_owner == 'my-org' # not: if: |\n  ${{ ... }}
 if: github.event.pull_request.user.login == 'dependabot[bot]'
 ```
 
-**9. Do not pipe downloads into a shell, and pin images by digest.** wactions reports untagged and `latest` images (`unpinned-images`; `--strict` adds missing digests). 40 files run
+**9. Do not pipe downloads into a shell, and pin images by digest.** wactions: `unverified-download` (`--strict`); it also reports untagged and `latest` images (`unpinned-images`; `--strict` adds missing digests). 40 files run
 `curl ... | sh`; 321 of 465 `container:`/`services:` images have no `@sha256:` digest and 36
 files use `:latest` or no tag. Download, verify a checksum, then run; or use a pinned action.
 
