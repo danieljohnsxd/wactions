@@ -25,7 +25,7 @@ Options:
   --strict          Also report lower-confidence findings
   --only <rules>    Run only these rules (comma-separated or repeated)
   --skip <rules>    Skip these rules
-  --format <f>      text (default), json, github
+  --format <f>      text (default), json, github, sarif
   --json            Same as --format json
   -h, --help        Show help
   -v, --version     Show version
@@ -89,7 +89,8 @@ function main(argv: string[]): number {
   }
 
   const as = values.json === true ? "json" : (values.format ?? "text");
-  if (as !== "text" && as !== "json" && as !== "github") return fail(`Unknown format ${as}.`);
+  if (as !== "text" && as !== "json" && as !== "github" && as !== "sarif")
+    return fail(`Unknown format ${as}.`);
   if (values.fix !== undefined && values.fix !== "safe" && values.fix !== "all") {
     return fail(`--fix takes no value or =all, not ${values.fix}.`);
   }
@@ -124,6 +125,12 @@ function main(argv: string[]): number {
 }
 
 /** Files as given, or for a directory its .github/workflows/*.yml and action.yml files. */
+/** A path relative to the working directory, or absolute for files outside it. */
+function shown(p: string): string {
+  const rel = relative(".", p);
+  return rel === "" || rel.startsWith("..") ? resolve(p) : rel;
+}
+
 function discover(inputs: string[]): string[] | undefined {
   const found = new Set<string>();
   let missing = false;
@@ -152,11 +159,6 @@ function discover(inputs: string[]): string[] | undefined {
   }
   if (missing) return undefined;
   // Deduplicate after normalising, so `w.yml` and `./w.yml` are one file.
-  // Relative to the working directory, or absolute for files outside it.
-  const shown = (p: string) => {
-    const rel = relative(".", p);
-    return rel === "" || rel.startsWith("..") ? resolve(p) : rel;
-  };
   return [...new Set([...found].map(shown))].toSorted();
 }
 

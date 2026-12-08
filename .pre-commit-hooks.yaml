@@ -1,0 +1,10 @@
+# pre-commit hook: https://pre-commit.com. Runs the npm release matching this tag (the version
+# below is kept equal to package.json by tests/registry_test.ts), only on staged workflow and
+# action files.
+- id: wactions
+  name: wactions
+  description: GitHub Actions security linter
+  entry: npx --yes wactions@0.2.0
+  language: system
+  files: ^(\.github/workflows/[^/]+\.ya?ml|(.*/)?action\.ya?ml)$
+  require_serial: true

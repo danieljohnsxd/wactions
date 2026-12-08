@@ -1,11 +1,13 @@
+import { sarif } from "./sarif.ts";
 import type { Finding } from "./types.ts";
 
-export type Format = "text" | "json" | "github";
+export type Format = "text" | "json" | "github" | "sarif";
 
 /**
  * - `text`: one finding per line plus its fix or help, for agents and terminals.
  * - `json`: `{ version: 1, summary, findings }`, one finding per line; fix edits are offsets.
  * - `github`: workflow commands that annotate the PR diff.
+ * - `sarif`: SARIF 2.1.0, for GitHub code scanning.
  */
 export function format(findings: readonly Finding[], as: Format, files: number): string {
   const fixable = findings.filter((f) => f.fix?.safe === true).length;
@@ -26,6 +28,7 @@ export function format(findings: readonly Finding[], as: Format, files: number):
     if (findings.length === 0) return `${head}]}`;
     return `${head}\n${findings.map((f) => JSON.stringify(f)).join(",\n")}\n]}`;
   }
+  if (as === "sarif") return sarif(findings);
   if (as === "github") {
     const level = { high: "error", medium: "warning", low: "notice" } as const;
     return findings

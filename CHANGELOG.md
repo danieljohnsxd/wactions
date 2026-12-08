@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-08)
+
+- `--format sarif`: SARIF 2.1.0 for GitHub code scanning, with every rule's docs, a
+  `security-severity` per rule and result, and fixes as SARIF replacements.
+- A pre-commit hook (`.pre-commit-hooks.yaml`), and README recipes for code scanning, git hooks
+  and auditing a whole organization.
+- The agent skill now walks through pinning: resolve each `OWNER/REPO@REF` once with the user's
+  own `gh`, keep the ref, never invent a SHA, suggest Dependabot for `github-actions`. wactions
+  itself stays offline.
 
 - `--only <rules>` and `--skip <rules>` (also `only` / `skip` in `audit()` and `fix()`) select
   rules without a config file; unknown rule ids are an error (exit 2).

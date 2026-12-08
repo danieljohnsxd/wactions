@@ -30,6 +30,31 @@ jobs:
       # Dogfood: audit this repository's own workflows with the build under test.
       - run: node dist/cli.js --strict --format github
 
+  # Dogfood the SARIF output on main: GitHub validates it on upload and shows the alerts.
+  code-scanning:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: node dist/cli.js --strict --format sarif > wactions.sarif || test $? -eq 1
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: wactions.sarif
+          category: wactions
+
   # The packed tarball must run through every package runner, not just `node dist/cli.js`.
   runners:
     runs-on: ubuntu-latest

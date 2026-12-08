@@ -15,6 +15,7 @@ npx wactions               # audit .github/workflows and action.yml files
 npx wactions --fix         # apply safe fixes
 npx wactions --fix=all     # also apply fixes that may change behaviour
 npx wactions --json        # machine-readable findings
+npx wactions --format sarif > wactions.sarif   # for GitHub code scanning
 npx wactions --only template-injection,unpinned-uses   # just these rules (also --skip)
 npx wactions explain template-injection
 ```
@@ -99,10 +100,65 @@ const { text: fixed } = fix({ path: ".github/workflows/ci.yml", text });
 
 `audit` and `fix` are pure: no file system or network, so they run in Node, Workers and browsers.
 
-## GitHub Action
+## CI and hooks
+
+**Annotate pull requests** (no setup; findings show on the diff):
 
 ```yaml
-- run: npx wactions@0.1.1 --format github
+- run: npx --yes wactions@0.2.0 --format github
+```
+
+**GitHub code scanning** (alerts in the Security tab, closed automatically when fixed):
+
+```yaml
+name: wactions
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions: {}
+jobs:
+  wactions:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Exit 1 means findings, which code scanning reports; exit 2 (a usage error) still fails.
+      - run: npx --yes wactions@0.2.0 --format sarif > wactions.sarif || test $? -eq 1
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: wactions.sarif
+          category: wactions
+```
+
+**pre-commit** ([pre-commit.com](https://pre-commit.com)); runs only when a workflow or action
+file is staged:
+
+```yaml
+repos:
+  - repo: https://github.com/danieljohnsxd/wactions
+    rev: v0.2.0
+    hooks:
+      - id: wactions
+```
+
+Without pre-commit, a plain git hook does the same: `npx --yes wactions@0.2.0` in
+`.git/hooks/pre-commit` (or your lefthook / husky config).
+
+**A whole organization.** wactions reads files and never calls GitHub, so fetch first. A sparse,
+shallow clone of each repository's `.github` folder (plus a root `action.yml`) is enough:
+
+```sh
+gh repo list my-org --no-archived --limit 1000 --json nameWithOwner --jq '.[].nameWithOwner' |
+  while read -r repo; do
+    git clone --quiet --depth 1 --filter=blob:none --sparse "https://github.com/$repo" "scan/$repo" &&
+      git -C "scan/$repo" sparse-checkout set .github
+  done
+npx wactions --json scan/*/* > org.json   # or --format sarif, or plain text
 ```
 
 ## Design
@@ -135,7 +191,6 @@ be weighed against it.
 | Correctness and style checks (expression types, shellcheck, formatting, key order)            | They are not security, and other tools do them well: actionlint for correctness, oxfmt and Biome for YAML formatting. GitHub's schema is used only for hard errors; unknown keys wait for `--strict` because GitHub ships syntax before its parser learns it. |
 | Low-confidence findings by default (`env.*`, step outputs, matrix values in scripts)          | Noise trains people and agents to ignore output. `--strict` adds them for deliberate hardening passes; static matrix values are never reported.                                                                                                               |
 | Running jobs locally, updating action versions, or opening PRs                                | Different jobs with different risks. jactionlint runs jobs; Dependabot and Renovate update pins.                                                                                                                                                              |
-| SARIF output                                                                                  | `--format github` annotates PR diffs without code-scanning setup. SARIF can come later if code scanning is asked for.                                                                                                                                         |
 | Custom rule plugins                                                                           | A small, fixed rule set keeps the API and the security review surface small. Revisit when the core rules are stable.                                                                                                                                          |
 
 **Known limits** (not refusals; candidates for later)

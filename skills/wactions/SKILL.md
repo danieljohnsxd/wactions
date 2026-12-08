@@ -27,9 +27,8 @@ common security, cost and reliability mistakes, with fixes, ordered by impact.
      it with `npx wactions --fix=all` when the change is acceptable (for example the job does
      not push with git, or the value never contains spaces), otherwise edit by hand.
    - **No `fix`**: follow `help`, or run `npx wactions explain <rule>` for the full reasoning.
-   - **`unpinned-uses`**: resolve the tag with the command in `help`
-     (`gh api repos/OWNER/REPO/commits/TAG --jq .sha`) and write
-     `uses: OWNER/REPO@<sha> # TAG`. Never invent a SHA.
+   - **`unpinned-uses`** and **`unpinned-images`**: wactions never touches the network, so
+     pinning is yours to do. See [Pinning](#pinning).
 4. Repeat until exit 0. To work through one kind of finding at a time, add `--only <rule>`
    (or `--skip <rule>`), e.g. `npx wactions --json --only template-injection`.
 
@@ -44,6 +43,32 @@ After editing any workflow yourself, run step 1 again before you finish.
 `--strict` adds lower-confidence findings: step outputs and env values in scripts, tagged images
 without a digest, unknown schema keys, downloads piped into a shell. Use it when hardening a
 repository on purpose, not on every edit; its extra findings are judgment calls, not bugs.
+
+## Pinning
+
+wactions reports unpinned actions and images but does not resolve them: it stays an offline
+linter. Resolve them yourself, with the user's own credentials:
+
+1. Collect the distinct `OWNER/REPO@REF` values from the `unpinned-uses` findings and resolve
+   each once: `gh api repos/OWNER/REPO/commits/REF --jq .sha` (works for tags, annotated tags
+   and branches; for `OWNER/REPO/path@REF`, use `OWNER/REPO`).
+2. Replace every occurrence with `uses: OWNER/REPO@<40-char sha> # REF`, keeping the ref the
+   workflow already used. Pinning is not upgrading: do not move to a newer version unasked.
+3. A branch ref (`@main`, `@master`) pins whatever is on the branch today. Say so and suggest
+   the latest release tag instead (`gh api repos/OWNER/REPO/releases/latest --jq .tag_name`).
+4. Images: `docker buildx imagetools inspect IMAGE:TAG --format '{{json .Manifest.Digest}}'`,
+   then write `IMAGE:TAG@sha256:<digest>`.
+5. If `gh` (or `docker`) is missing or not signed in, do not guess: tell the user which actions
+   and images need pinning and give them the commands. **Never invent a SHA or digest**; a wrong
+   one fails the run, and a look-alike one is how impostor commits get in.
+6. If the repository has no `.github/dependabot.yml` entry for `github-actions`, suggest one, so
+   the pinned SHAs (and their `# TAG` comments) get updated instead of going stale.
+
+## In CI
+
+To gate a repository, add `npx --yes wactions@<version> --format github` to a workflow (PR
+annotations), or `--format sarif` with `github/codeql-action/upload-sarif` for code scanning.
+The README has both, and a pre-commit hook.
 
 ## False positives
 
