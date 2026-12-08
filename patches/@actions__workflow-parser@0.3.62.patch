@@ -1,0 +1,94 @@
+diff --git a/dist/templates/allowed-context.js b/dist/templates/allowed-context.js
+index 4508361962abfe471b47ba385bb2c05871280d49..53d6702476c47de8875c967f047138d3fbc22346 100644
+--- a/dist/templates/allowed-context.js
++++ b/dist/templates/allowed-context.js
+@@ -1,5 +1,16 @@
+ import { MAX_CONSTANT } from "./template-constants.js";
++/** allowed-context array → its split; arrays are shared and never mutated (wactions patch) */
++const splitCache = new WeakMap();
+ export function splitAllowedContext(allowedContext) {
++    const cached = splitCache.get(allowedContext);
++    if (cached !== undefined) {
++        return cached;
++    }
++    const result = splitAllowedContextUncached(allowedContext);
++    splitCache.set(allowedContext, result);
++    return result;
++}
++function splitAllowedContextUncached(allowedContext) {
+     const FUNCTION_REGEXP = /^([a-zA-Z0-9_]+)\(([0-9]+),([0-9]+|MAX)\)$/;
+     const namedContexts = [];
+     const functions = [];
+diff --git a/dist/templates/schema/definition-info.js b/dist/templates/schema/definition-info.js
+index 5a41899eaa389383fd8c72d00e225e6e96e63652..1fd969950456785e7d1e095e038d7624bdf674ad 100644
+--- a/dist/templates/schema/definition-info.js
++++ b/dist/templates/schema/definition-info.js
+@@ -1,3 +1,36 @@
++const NO_CONTEXT = [];
++/** definition → parent allowed-context array → merged array */
++const mergedContexts = new WeakMap();
++function mergeAllowedContext(parentContext, definition) {
++    if (definition.readerContext.length === 0) {
++        return parentContext;
++    }
++    let byParent = mergedContexts.get(definition);
++    if (byParent === undefined) {
++        byParent = new WeakMap();
++        mergedContexts.set(definition, byParent);
++    }
++    let merged = byParent.get(parentContext);
++    if (merged === undefined) {
++        merged = [];
++        // Copy parent allowed context
++        const upperSeen = {};
++        for (const context of parentContext) {
++            merged.push(context);
++            upperSeen[context.toUpperCase()] = true;
++        }
++        // Append context if unseen
++        for (const context of definition.readerContext) {
++            const upper = context.toUpperCase();
++            if (!upperSeen[upper]) {
++                merged.push(context);
++                upperSeen[upper] = true;
++            }
++        }
++        byParent.set(parentContext, merged);
++    }
++    return merged;
++}
+ export class DefinitionInfo {
+     constructor(schemaOrParent, nameOrDefinition) {
+         this.isDefinitionInfo = true;
+@@ -8,27 +41,10 @@ export class DefinitionInfo {
+         // Lookup the definition if a key was passed in
+         this.definition =
+             typeof nameOrDefinition === "string" ? this._schema.getDefinition(nameOrDefinition) : nameOrDefinition;
+-        // Record allowed context
+-        if (this.definition.readerContext.length > 0) {
+-            this.allowedContext = [];
+-            // Copy parent allowed context
+-            const upperSeen = {};
+-            for (const context of parent?.allowedContext ?? []) {
+-                this.allowedContext.push(context);
+-                upperSeen[context.toUpperCase()] = true;
+-            }
+-            // Append context if unseen
+-            for (const context of this.definition.readerContext) {
+-                const upper = context.toUpperCase();
+-                if (!upperSeen[upper]) {
+-                    this.allowedContext.push(context);
+-                    upperSeen[upper] = true;
+-                }
+-            }
+-        }
+-        else {
+-            this.allowedContext = parent?.allowedContext ?? [];
+-        }
++        // Record allowed context. The merge depends only on the parent's list and this
++        // definition, and nothing mutates the result, so equal inputs share one array
++        // (wactions patch; see https://github.com/actions/languageservices).
++        this.allowedContext = mergeAllowedContext(parent?.allowedContext ?? NO_CONTEXT, this.definition);
+     }
+     getScalarDefinitions() {
+         return this._schema.getScalarDefinitions(this.definition);

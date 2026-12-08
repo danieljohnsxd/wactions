@@ -181,6 +181,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@actions/workflow-parser@0.3.62': 9807a6533ce9140b7f9c7a6db5e5856941772bbcce3c5be31d2f74730c5196ba
+
 importers:
 
   .:
@@ -190,7 +193,7 @@ importers:
         version: 0.3.62
       '@actions/workflow-parser':
         specifier: 0.3.62
-        version: 0.3.62
+        version: 0.3.62(patch_hash=9807a6533ce9140b7f9c7a6db5e5856941772bbcce3c5be31d2f74730c5196ba)
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
@@ -997,7 +1000,7 @@ snapshots:
 
   '@actions/expressions@0.3.62': {}
 
-  '@actions/workflow-parser@0.3.62':
+  '@actions/workflow-parser@0.3.62(patch_hash=9807a6533ce9140b7f9c7a6db5e5856941772bbcce3c5be31d2f74730c5196ba)':
     dependencies:
       '@actions/expressions': 0.3.62
       cronstrue: 2.59.0

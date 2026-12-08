@@ -8,4 +8,6 @@ minimumReleaseAgeExclude:
   - rolldown-plugin-dts@0.30.5
   - tsdown@0.23.9
   - yuku@0.30.1
+patchedDependencies:
+  "@actions/workflow-parser@0.3.62": patches/@actions__workflow-parser@0.3.62.patch
 trustPolicy: no-downgrade

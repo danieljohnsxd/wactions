@@ -40,3 +40,18 @@ Conventions for this repo. Follow them for all changes.
   findings byte-identical; a rule change that moves them accepts the new snapshot in the same
   commit and says why.
 - Never edit `bench-data/baseline.json` or `findings.json` by hand.
+
+## Upstream patches
+
+`patches/@actions__workflow-parser@0.3.62.patch` (applied by pnpm through `patchedDependencies`
+in `pnpm-workspace.yaml`) memoizes `DefinitionInfo`'s allowed-context merge and
+`splitAllowedContext`: −12.6% audit on the corpus, −57% on expression-dense files, findings
+identical. Dependencies stay pinned to exact versions so the patch always applies.
+
+**TODO (check whenever `@actions/workflow-parser` is bumped, e.g. by Dependabot):**
+
+- [ ] Upstream issue and PR: not yet opened (pending a choice of GitHub account). If the PR is merged and released, bump to that
+      release, delete the patch and its `patchedDependencies` entry, and confirm `pnpm bench:check`
+      still shows identical findings and no regression.
+- [ ] If not merged, regenerate the patch for the new version (`pnpm patch
+      @actions/workflow-parser@<version>`, reapply, `pnpm patch-commit`) and run `pnpm bench:check`.

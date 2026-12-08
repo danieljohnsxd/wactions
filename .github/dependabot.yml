@@ -1,0 +1,28 @@
+# Weekly, grouped, and only for releases at least 7 days old (a bad release gets time to be
+# noticed and pulled).
+#
+# npm is limited to the parsers wactions bundles and pins exactly. A bump of
+# @actions/workflow-parser fails `pnpm install` on purpose while patches/ holds a patch for
+# the old version: see "Upstream patches" in AGENTS.md before merging it.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    allow:
+      - dependency-name: "@actions/workflow-parser"
+      - dependency-name: "@actions/expressions"
+      - dependency-name: "yaml"
+    versioning-strategy: increase
