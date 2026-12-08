@@ -25,6 +25,8 @@ export interface Step {
   ref: string;
   /** Major version from `@v4`, or from the `# v4.2.2` comment that follows a SHA pin. */
   major: number | undefined;
+  /** Minor version when the ref or comment has one; undefined for a floating major (`@v4`). */
+  minor: number | undefined;
 }
 
 export interface Job {
@@ -53,6 +55,8 @@ export interface Parsed {
   model?: Model;
   /** YAML syntax errors, as offsets. */
   errors: { start: number; end: number; message: string }[];
+  /** The document's top-level node when it is not a mapping (a list or a scalar). */
+  notMapping?: YNode;
   lines: LineIndex;
 }
 
@@ -62,7 +66,8 @@ export function isActionPath(path: string): boolean {
 
 export function load(path: string, source: string): Parsed {
   const { root, errors, lines } = parseYaml(source);
-  if (errors.length > 0 || !isMap(root)) return { errors, lines };
+  if (errors.length > 0) return { errors, lines };
+  if (!isMap(root)) return root === null ? { errors, lines } : { errors, lines, notMapping: root };
 
   const kind = isActionPath(path) ? "action" : "workflow";
   const model: Model = {
@@ -110,9 +115,12 @@ export function load(path: string, source: string): Parsed {
   for (const pair of jobs?.items ?? []) {
     if (!isScalar(pair.key) || !isMap(pair.value)) continue;
     const job = pair.value;
-    const runsOn = JSON.stringify(entry(job, "runs-on")?.value ?? "").toLowerCase();
+    const runsOn = labels(entry(job, "runs-on")?.value ?? null).toLowerCase();
+    // An expression (`${{ matrix.os }}`) may be Windows, where the default shell is pwsh: unknown.
     const shell =
-      defaultShell(job) ?? workflowShell ?? (runsOn.includes("windows") ? "pwsh" : "bash");
+      defaultShell(job) ??
+      workflowShell ??
+      (runsOn.includes("${{") ? "unknown" : runsOn.includes("windows") ? "pwsh" : "bash");
     model.jobs.push({
       id: String(pair.key.value),
       key: pair.key,
@@ -134,11 +142,11 @@ export function splitUses(uses: string): { action: string; ref: string } {
 function step(node: YMap, shell: string, source: string): Step {
   const uses = scalarAt(node, "uses");
   const { action, ref } = splitUses(text(uses) ?? "");
-  let version = /^v?(\d+)/.exec(ref);
+  let version = /^v?(\d+)(?:\.(\d+))?/.exec(ref);
   if (uses && /^[0-9a-f]{40,64}$/i.test(ref)) {
     const start = uses.range[0];
     const end = source.indexOf("\n", start);
-    version = /#\s*v?(\d+)/.exec(source.slice(start, end === -1 ? source.length : end));
+    version = /#\s*v?(\d+)(?:\.(\d+))?/.exec(source.slice(start, end === -1 ? source.length : end));
   }
   return {
     node,
@@ -146,6 +154,7 @@ function step(node: YMap, shell: string, source: string): Step {
     action,
     ref,
     major: version ? Number(version[1]) : undefined,
+    minor: version?.[2] === undefined ? undefined : Number(version[2]),
     run: scalarAt(node, "run"),
     with: mapAt(node, "with"),
     env: mapAt(node, "env"),
@@ -166,7 +175,9 @@ export interface Entry {
 
 export function entry(map: YMap | undefined, key: string): Entry | undefined {
   for (const pair of map?.items ?? []) {
-    if (isScalar(pair.key) && pair.key.value === key) return { key: pair.key, value: pair.value };
+    // An aliased value (`steps: *common`) reads as its anchor, as GitHub resolves it.
+    if (isScalar(pair.key) && pair.key.value === key)
+      return { key: pair.key, value: resolve(pair.value) };
   }
   return undefined;
 }
@@ -190,7 +201,20 @@ export function text(node: YScalar | undefined): string | undefined {
 
 function seqMaps(map: YMap | undefined, key: string): YMap[] {
   const value = entry(map, key)?.value;
-  return isSeq(value) ? value.items.filter((i) => isMap(i)) : [];
+  return isSeq(value) ? value.items.map(resolve).filter((i) => isMap(i)) : [];
+}
+
+/** An alias's anchored node (one level; cycles stop there), anything else as is. */
+function resolve(node: YNode | null): YNode | null {
+  return node?.kind === "alias" ? node.target : node;
+}
+
+/** The text of runs-on: a label, a list of labels, or a group/labels mapping. */
+function labels(node: YNode | null): string {
+  if (isScalar(node)) return text(node) ?? "";
+  if (isSeq(node)) return node.items.map((i) => labels(resolve(i))).join(" ");
+  if (isMap(node)) return labels(entry(node, "labels")?.value ?? null);
+  return "";
 }
 
 /** Source offsets `[start, end)` of a node's value. */

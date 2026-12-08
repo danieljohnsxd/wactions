@@ -12,6 +12,15 @@ import {
   Unary,
 } from "@actions/expressions/ast";
 
+/** Workflow-only functions the expressions package does not know (it ships the core ones). */
+const FUNCTIONS = [
+  { name: "hashFiles", minArgs: 1, maxArgs: 255 },
+  { name: "success", minArgs: 0, maxArgs: 0 },
+  { name: "always", minArgs: 0, maxArgs: 0 },
+  { name: "cancelled", minArgs: 0, maxArgs: 0 },
+  { name: "failure", minArgs: 0, maxArgs: 0 },
+];
+
 const CONTEXTS = [
   "github",
   "env",
@@ -42,8 +51,19 @@ export function findSpans(text: string, from: number, to: number): Span[] {
   const spans: Span[] = [];
   let at = text.indexOf("${{", from);
   while (at !== -1 && at < to) {
-    const close = text.indexOf("}}", at + 3);
-    if (close === -1 || close + 2 > to) break;
+    // `}}` inside a '…' string literal does not close the expression ('' escapes a quote), as in
+    // GitHub's own reader: ${{ format('{{x}}', y) }}.
+    let close = -1;
+    let quoted = false;
+    for (let i = at + 3; i < to - 1; i++) {
+      const c = text[i];
+      if (c === "'") quoted = !quoted;
+      else if (!quoted && c === "}" && text[i + 1] === "}") {
+        close = i;
+        break;
+      }
+    }
+    if (close === -1) break;
     spans.push({ start: at, end: close + 2, source: text.slice(at + 3, close).trim() });
     at = text.indexOf("${{", close + 2);
   }
@@ -78,7 +98,7 @@ export function parse(source: string): Parsed | undefined {
 function parseUncached(source: string): Parsed | undefined {
   let expr: Expr;
   try {
-    expr = new Parser(new Lexer(source).lex().tokens, CONTEXTS, []).parse();
+    expr = new Parser(new Lexer(source).lex().tokens, CONTEXTS, FUNCTIONS).parse();
   } catch {
     return undefined;
   }
@@ -125,12 +145,11 @@ function collect(e: Expr, paths: string[], calls: string[]): void {
     if (name === "contains" || name === "startswith" || name === "endswith") return;
     for (const a of e.args) collect(a, paths, calls);
   } else if (e instanceof Binary) {
-    collect(e.left, paths, calls);
-    collect(e.right, paths, calls);
+    // Comparisons (==, !=, <, …) yield booleans: their operands never reach the output.
   } else if (e instanceof Logical) {
     for (const a of e.args) collect(a, paths, calls);
   } else if (e instanceof Unary) {
-    collect(e.expr, paths, calls);
+    // `!x` yields a boolean.
   } else if (e instanceof Grouping) {
     collect(e.group, paths, calls);
   }
@@ -176,6 +195,9 @@ const WRITER_SET = [
 /** Text fields of writer-set payloads. */
 const WRITER_TEXT = new Set(["tag_name", "target_commitish", "base_ref"]);
 
+/** Names that are objects at the top of an event but counts inside one (pull_request.commits). */
+const COUNTS = new Set(["commits", "comments", "review_comments"]);
+
 /** Event objects whose serialised form includes attacker text. */
 const OBJECTS = new Set([
   "issue",
@@ -204,6 +226,23 @@ export type Taint = "attacker" | "input" | "maybe" | "safe";
 export function taint(path: string): Taint {
   if (path === "github.head_ref") return "attacker";
   if (path === "github.event" || path === "github") return "attacker";
+  // Whole objects of free text: toJSON(inputs), toJSON(github.event.client_payload), …
+  if (
+    [
+      "inputs",
+      "github.event.inputs",
+      "github.event.client_payload",
+      "github.event.release",
+    ].includes(path)
+  ) {
+    return "input";
+  }
+  // A nested object whose serialised form includes attacker text: github.event.workflow_run.head_commit.
+  // Not pull_request.commits or issue.comments, which are counts.
+  const leaf = path.slice(path.lastIndexOf(".") + 1);
+  if (path.startsWith("github.event.") && OBJECTS.has(leaf) && !COUNTS.has(leaf)) {
+    return "attacker";
+  }
   if (path.startsWith("github.event.")) {
     if (REPO_OWNED.some((p) => path.startsWith(p))) return "safe";
     const last = path.slice(path.lastIndexOf(".") + 1);

@@ -244,6 +244,7 @@ exports[`fixtures > full --strict output is unchanged 1`] = `
     "endLine": 10,
     "endColumn": 34,
     "message": "actions/checkout persists GITHUB_TOKEN in .git/config",
+    "help": "Set \`persist-credentials: false\` on the checkout step.",
     "fix": {
       "safe": true,
       "description": "Set persist-credentials: false",
@@ -328,7 +329,7 @@ exports[`fixtures > full --strict output is unchanged 1`] = `
     "help": "Pass it through the step's env: and reference the variable in the script.",
     "fix": {
       "safe": false,
-      "description": "Read it from env COMMENT_BODY as \\"\${COMMENT_BODY}\\" (quoting may change word splitting)",
+      "description": "Read it from env COMMENT_BODY as \\"\${COMMENT_BODY}\\" (check the quoting: it may change how the value is split or expanded)",
       "edits": [
         {
           "start": 378,

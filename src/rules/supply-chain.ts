@@ -1,4 +1,4 @@
-import { isMap } from "../yaml.ts";
+import { isMap, isScalar, isSeq, type YMap } from "../yaml.ts";
 import { entry, mapAt, type Model, scalarAt, span, type Step, text } from "../model.ts";
 import { at, envText, type Rule, grantsWrite } from "./rule.ts";
 const off = (v: string | undefined) => v === undefined || v === "" || v === "false";
@@ -65,10 +65,10 @@ tags and the job is granted a write or \`id-token\` permission.`,
     if (m.kind !== "workflow") return;
     const on = entry(m.root, "on")?.value;
     const releaseTrigger =
-      m.triggers.has("release") || (isMap(on) && entry(mapAt(on, "push"), "tags") !== undefined);
+      m.triggers.has("release") || (isMap(on) && pushesTags(mapAt(on, "push")));
     for (const job of m.jobs) {
       const publishes =
-        (releaseTrigger && grantsWrite(m, job)) || job.steps.some((s) => publishesStep(s));
+        (releaseTrigger && grantsWrite(m, job, false)) || job.steps.some((s) => publishesStep(s));
       if (!publishes) continue;
       for (const step of job.steps) {
         const hit = CACHE_STEPS.find(([re]) => re.test(step.action));
@@ -186,3 +186,11 @@ Reported only with --strict: many official installers are distributed this way.`
     }
   },
 };
+
+/** `push: tags:` with at least one pattern that matches tags (not only `!` exclusions). */
+function pushesTags(push: YMap | undefined): boolean {
+  const tags = entry(push, "tags")?.value;
+  if (tags === undefined) return false;
+  const patterns = isSeq(tags) ? tags.items : [tags];
+  return patterns.some((p) => !isScalar(p) || !String(p.value).startsWith("!"));
+}

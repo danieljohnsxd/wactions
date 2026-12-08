@@ -67,6 +67,11 @@ Get the digest with: docker buildx imagetools inspect IMAGE:TAG --format '{{json
 --strict also reports tagged images without a digest.`,
   check(m, report, strict) {
     const images: YScalar[] = [];
+    // A Docker action's own image: runs.image: docker://alpine:latest.
+    const actionImage = scalarAt(mapAt(m.root, "runs"), "image");
+    if (m.kind === "action" && actionImage && (text(actionImage) ?? "").startsWith("docker://")) {
+      images.push(actionImage);
+    }
     for (const job of m.jobs) {
       const container = entry(job.node, "container")?.value;
       if (isScalar(container)) images.push(container);
@@ -78,7 +83,7 @@ Get the digest with: docker buildx imagetools inspect IMAGE:TAG --format '{{json
       }
     }
     for (const node of images) {
-      const image = text(node) ?? "";
+      const image = (text(node) ?? "").replace(/^docker:\/\//, "");
       if (image === "" || image.includes("${{") || image.includes("@sha256:")) continue;
       const name = image.slice(image.lastIndexOf("/") + 1);
       const tag = name.includes(":") ? name.slice(name.indexOf(":") + 1) : "";

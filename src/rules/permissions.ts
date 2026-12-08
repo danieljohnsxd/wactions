@@ -1,6 +1,6 @@
 import { isScalar } from "../yaml.ts";
 import { addToMap, lineStart } from "../edit.ts";
-import { entry, span, text } from "../model.ts";
+import { entry, span, text, scalarAt } from "../model.ts";
 import { at, type Rule } from "./rule.ts";
 export const excessivePermissions: Rule = {
   id: "excessive-permissions",
@@ -61,13 +61,19 @@ action and nothing uses the token; otherwise jobs that write need their own bloc
       ...at(jobs.key),
       severity: "low",
       message: `No permissions: block, so ${bare.length === m.jobs.length ? "every job" : `job ${bare.join(", ")}`} gets the default GITHUB_TOKEN permissions`,
-      fix: {
-        safe: readOnly,
-        description: readOnly
-          ? "Add `permissions: contents: read` at the top"
-          : "Add `permissions: contents: read` at the top; jobs that write need their own permissions: block",
-        edits: [{ start, end: start, text: `permissions:${nl}  contents: read${nl}${nl}` }],
-      },
+      ...(!m.root.flow && {
+        fix: {
+          safe: readOnly,
+          description: readOnly
+            ? "Add `permissions: contents: read` at the top"
+            : "Add `permissions: contents: read` at the top; jobs that write need their own permissions: block",
+          edits: [{ start, end: start, text: `permissions:${nl}  contents: read${nl}${nl}` }],
+        },
+      }),
+      // A flow-style root (`{on: push, jobs: …}`) cannot take a block key: help only.
+      ...(m.root.flow && {
+        help: "Add a `permissions:` entry with `contents: read` to the workflow.",
+      }),
     });
   },
 };
@@ -77,7 +83,7 @@ const READ_ONLY =
 
 export const artipacked: Rule = {
   id: "artipacked",
-  severities: ["medium"],
+  severities: ["high", "medium"],
   summary: "actions/checkout leaves the token in .git/config",
   docs: `actions/checkout writes GITHUB_TOKEN into .git/config by default. Any later step, and any
 artifact that uploads the workspace, can read it. Set persist-credentials: false and give a
@@ -103,12 +109,20 @@ The fix is safe unless a later step in the job talks to a git remote; then it is
         const insert = step.with
           ? addToMap(m.text, step.with, ["persist-credentials: false"])
           : addToMap(m.text, step.node, ["with:", "  persist-credentials: false"]);
+        // A PAT or deploy key reaches beyond this repository and this run.
+        const token = text(scalarAt(step.with, "token")) ?? "";
+        const strong =
+          (/secrets\./.test(token) && !/secrets\.GITHUB_TOKEN/.test(token)) ||
+          scalarAt(step.with, "ssh-key") !== undefined;
         report({
           ...at(step.uses ?? step.node),
-          message: "actions/checkout persists GITHUB_TOKEN in .git/config",
-          ...(pushes && {
-            help: "A later step pushes with git: pass it a token explicitly after fixing.",
-          }),
+          severity: strong ? "high" : "medium",
+          message: strong
+            ? "actions/checkout persists a personal access token or SSH key in .git/config"
+            : "actions/checkout persists GITHUB_TOKEN in .git/config",
+          help: pushes
+            ? "A later step pushes with git: set persist-credentials: false and pass that step a token explicitly."
+            : "Set `persist-credentials: false` on the checkout step.",
           ...(insert && {
             fix: { safe: !pushes, description: "Set persist-credentials: false", edits: [insert] },
           }),

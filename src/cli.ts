@@ -102,6 +102,7 @@ function main(argv: string[]): number {
   const selection = { strict, ...(only && { only }), ...(skip && { skip }) };
 
   const paths = discover(positionals.length > 0 ? positionals : ["."]);
+  if (paths === undefined) return 2;
   if (paths.length === 0) return fail("No workflow or action files found.");
   let sources: Source[] = paths.map((p) => ({ path: p, text: readFileSync(p, "utf8") }));
 
@@ -123,11 +124,13 @@ function main(argv: string[]): number {
 }
 
 /** Files as given, or for a directory its .github/workflows/*.yml and action.yml files. */
-function discover(inputs: string[]): string[] {
+function discover(inputs: string[]): string[] | undefined {
   const found = new Set<string>();
+  let missing = false;
   for (const input of inputs) {
     if (!existsSync(input)) {
       process.stderr.write(`Not found: ${input}\n`);
+      missing = true;
       continue;
     }
     if (statSync(input).isFile()) {
@@ -140,10 +143,16 @@ function discover(inputs: string[]): string[] {
     }
     // Composite actions can live anywhere under .github/ (actions/, workflows/actions/, …).
     for (const f of actionFiles(join(input, ".github"))) found.add(f);
-    // A path that is itself a workflows folder.
+    // A path that is itself a workflows folder, or a repository's .github folder.
     if (basename(input) === "workflows") for (const f of yamlFiles(input)) found.add(f);
+    if (basename(input) === ".github") {
+      for (const f of yamlFiles(join(input, "workflows"))) found.add(f);
+      for (const f of actionFiles(input)) found.add(f);
+    }
   }
-  return [...found].map((p) => relative(".", p) || p).toSorted();
+  if (missing) return undefined;
+  // Deduplicate after normalising, so `w.yml` and `./w.yml` are one file.
+  return [...new Set([...found].map((p) => relative(".", p) || p))].toSorted();
 }
 
 function yamlFiles(dir: string): string[] {

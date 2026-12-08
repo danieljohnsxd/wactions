@@ -32,18 +32,42 @@ env (low), which may carry such data.`,
   check(m, report, strict) {
     for (const job of m.jobs) {
       for (const step of job.steps) {
-        if (step.run) scan(m, step, step.run, step.shell, report, strict);
+        if (step.run) scan(m, job, step, step.run, step.shell, report, strict);
         const script = scalarAt(step.with, "script");
         if (step.action === "actions/github-script" && script) {
-          scan(m, step, script, "github-script", report, strict);
+          scan(m, job, step, script, "github-script", report, strict);
+        }
+        for (const input of CODE_INPUTS[step.action] ?? []) {
+          const node = scalarAt(step.with, input);
+          if (node) scan(m, job, step, node, "action-input", report, strict);
         }
       }
     }
   },
 };
 
+/** Inputs of popular actions that run their value as code (shell, PowerShell, JS, Python). */
+const CODE_INPUTS: Record<string, string[]> = {
+  "nick-fields/retry": ["command", "on_retry_command"],
+  "nick-invision/retry": ["command", "on_retry_command"],
+  "wandalen/wretry.action": ["command", "pre_retry_command"],
+  "cloudflare/wrangler-action": ["command", "preCommands", "postCommands"],
+  "appleboy/ssh-action": ["script"],
+  "azure/cli": ["inlineScript"],
+  "azure/powershell": ["inlineScript"],
+  "amadevus/pwsh-script": ["script"],
+  "mathiasvr/command-output": ["run"],
+  "jannekem/run-python-action": ["code"],
+  "cardinalby/js-eval-action": ["expression"],
+  "devcontainers/ci": ["runCmd"],
+  "addnab/docker-run-action": ["run", "options"],
+  "cypress-io/github-action": ["build", "command", "start", "install-command"],
+  "mikefarah/yq": ["cmd"],
+};
+
 function scan(
   m: Model,
+  job: Job,
   step: Step,
   node: YScalar,
   shell: string,
@@ -61,8 +85,13 @@ function scan(
       if (RANK[t] > RANK[worst]) [worst, path] = [t, p];
     }
     if (worst === "safe" || (worst === "maybe" && !strict)) continue;
-    const where = shell === "github-script" ? "a github-script script" : "a shell script";
-    const fix = parsed.pure ? envFix(m, step, node, s, path, shell) : undefined;
+    const where =
+      shell === "github-script"
+        ? "a github-script script"
+        : shell === "action-input"
+          ? `${step.action}'s code input`
+          : "a shell script";
+    const fix = parsed.pure ? envFix(m, job, step, node, s, path, shell) : undefined;
     report({
       start: s.start,
       end: s.end,
@@ -79,6 +108,7 @@ function scan(
 
 function envFix(
   m: Model,
+  job: Job,
   step: Step,
   node: YScalar,
   s: { start: number; end: number; source: string },
@@ -88,6 +118,8 @@ function envFix(
   const posix = /^(bash|sh)\b/.test(shell);
   const pwsh = /^(pwsh|powershell)\b/.test(shell);
   if (!posix && !pwsh) return undefined;
+  // `env:` written as an expression or a list: a second `env:` key would be invalid YAML.
+  if (step.env === undefined && entry(step.node, "env") !== undefined) return undefined;
 
   const value = `\${{ ${s.source} }}`;
   let name = RUNNER_VARS[path] ?? envName(path);
@@ -100,7 +132,14 @@ function envFix(
     if (existing && isScalar(existing.key)) {
       name = String(existing.key.value);
     } else {
-      for (let i = 2; entry(step.env, name); i++) name = `${envName(path)}_${i}`;
+      // A name the job, the workflow or the script already uses would change what it reads.
+      const [from, to] = span(node);
+      const script = m.text.slice(from, to);
+      const taken = (n: string) =>
+        entry(step.env, n) !== undefined ||
+        envText(m, job, step, n) !== undefined ||
+        new RegExp(`\\$\\{?${n}\\b|\\$env:${n}\\b|%${n}%`).test(script);
+      for (let i = 2; taken(name); i++) name = `${envName(path)}_${i}`;
       insert = step.env
         ? addToMap(m.text, step.env, [`${name}: ${value}`])
         : addToMap(m.text, step.node, ["env:", `  ${name}: ${value}`]);
@@ -108,17 +147,22 @@ function envFix(
     }
   }
 
-  // Keep the shell's quoting: inside "…" a bare ${NAME} is equivalent; inside '…' close and
-  // reopen around it; unquoted, quote it, which stops word splitting and so may change behaviour.
+  // Keep the shell's quoting: inside "…" or an unquoted heredoc a bare ${NAME} is equivalent;
+  // inside '…' close and reopen around it. Unquoted, quote it, which stops word splitting and so
+  // may change behaviour. Anywhere uncertain (command substitution, YAML-quoted scalars), offer
+  // the plain ${NAME} as an unsafe fix.
   let ref: string;
   let safe: boolean;
   if (pwsh) {
     [ref, safe] = [`$env:${name}`, false];
   } else {
     const state = quoteState(m.text, node, s.start);
-    ref =
-      state === "double" ? `\${${name}}` : state === "single" ? `'"\${${name}}"'` : `"\${${name}}"`;
-    safe = state === "double" || state === "single";
+    if (state === "literal") return undefined;
+    const atScalarStart = node.type === "PLAIN" && s.start === span(node)[0];
+    if (state === "double" || state === "heredoc") [ref, safe] = [`\${${name}}`, true];
+    else if (state === "single") [ref, safe] = [`'"\${${name}}"'`, true];
+    else if (state === "none" && !atScalarStart) [ref, safe] = [`"\${${name}}"`, false];
+    else [ref, safe] = [`\${${name}}`, false];
   }
   let [start, end] = [s.start, s.end];
   // '…${{ x }}' → '…'"${X}" rather than '…'"${X}"'' : drop quotes that would close on nothing.
@@ -128,40 +172,84 @@ function envFix(
   if (insert) edits.push(insert);
   return {
     safe,
-    description: `Read it from env ${name} as ${ref}${safe ? "" : " (quoting may change word splitting)"}`,
+    description: `Read it from env ${name} as ${ref}${safe ? "" : " (check the quoting: it may change how the value is split or expanded)"}`,
     edits,
   };
 }
 
-/** Shell quote state at `offset` inside a run: script. "unknown" for YAML-quoted scalars. */
-function quoteState(
-  src: string,
-  node: YScalar,
-  offset: number,
-): "none" | "single" | "double" | "unknown" {
+type QuoteState = "none" | "single" | "double" | "heredoc" | "literal" | "unknown";
+
+/**
+ * Shell quote state at `offset` inside a run: script.
+ * - `heredoc`: inside an unquoted heredoc body (expands like "…").
+ * - `literal`: inside a quoted heredoc body (`<<'EOF'`): nothing expands, so no fix applies.
+ * - `unknown`: YAML-quoted scalar, or inside $(…), backticks or $'…', where quoting nests.
+ */
+function quoteState(src: string, node: YScalar, offset: number): QuoteState {
   if (node.type === "QUOTE_DOUBLE" || node.type === "QUOTE_SINGLE") return "unknown";
   let i = span(node)[0];
   if (node.type === "BLOCK_LITERAL" || node.type === "BLOCK_FOLDED") i = src.indexOf("\n", i) + 1;
   let state: "none" | "single" | "double" = "none";
+  let nested = 0; // depth of $( … ) and ` … `
+  let ansi = false; // inside $'…'
+  const heredocs: { tag: string; quoted: boolean }[] = [];
   for (; i < offset; i++) {
     const c = src[i];
-    if (state === "single") {
+    if (c === "\n" && heredocs.length > 0 && state === "none") {
+      // Heredoc bodies start on the next line; skip them, remembering if offset falls inside.
+      while (heredocs.length > 0) {
+        const doc = heredocs.shift();
+        if (doc === undefined) break;
+        let from = i + 1;
+        for (;;) {
+          const lineEnd = src.indexOf("\n", from);
+          const stop = lineEnd === -1 ? src.length : lineEnd;
+          if (offset >= from && offset <= stop) return doc.quoted ? "literal" : "heredoc";
+          if (src.slice(from, stop).trim() === doc.tag || lineEnd === -1) {
+            i = stop;
+            break;
+          }
+          from = stop + 1;
+        }
+      }
+      continue;
+    }
+    if (ansi) {
+      if (c === "\\") i++;
+      else if (c === "'") ansi = false;
+    } else if (state === "single") {
       if (c === "'") state = "none";
     } else if (c === "\\") {
       i++;
+    } else if (c === "$" && src[i + 1] === "(") {
+      nested++;
+      i++;
+    } else if (c === "`") {
+      nested = nested > 0 ? nested - 1 : nested + 1;
+    } else if (c === ")" && nested > 0 && state === "none") {
+      nested--;
     } else if (state === "double") {
       if (c === '"') state = "none";
+    } else if (c === "$" && src[i + 1] === "'") {
+      ansi = true;
+      i++;
     } else if (c === "'") {
       state = "single";
     } else if (c === '"') {
       state = "double";
+    } else if (c === "<" && src[i + 1] === "<" && src[i + 2] !== "<") {
+      const doc = /^<<-?\s*(['"]?)([\w-]+)\1/.exec(src.slice(i, i + 80));
+      if (doc) {
+        heredocs.push({ tag: doc[2] ?? "", quoted: doc[1] !== "" });
+        i += doc[0].length - 1;
+      }
     } else if (c === "#" && /\s/.test(src[i - 1] ?? " ")) {
       // Comment: skip to end of line.
       const nl = src.indexOf("\n", i);
-      i = nl === -1 ? offset : nl;
+      i = nl === -1 ? offset : nl - 1;
     }
   }
-  return state;
+  return nested > 0 || ansi ? "unknown" : state;
 }
 
 function envName(path: string): string {
@@ -209,7 +297,15 @@ newlines first.`,
         for (const hit of script.matchAll(/GITHUB_(?:ENV|PATH)\b/g)) {
           const at0 = from + hit.index;
           const start = lineStart(m.text, at0);
-          const line = lineOf(m.text, at0);
+          // The whole command, joining `\`-continued lines that lead up to this one.
+          let line = lineOf(m.text, at0);
+          for (let prev = start; prev > from;) {
+            const before = lineStart(m.text, prev - 1);
+            const text = m.text.slice(before, prev - 1);
+            if (!/\\\s*$/.test(text)) break;
+            line = `${text.replace(/\\\s*$/, " ")}${line}`;
+            prev = before;
+          }
           if (seen.has(start) || !writesDynamic(line)) continue;
           seen.add(start);
           const written = writtenText(script, at0 - from, line);
@@ -229,7 +325,7 @@ newlines first.`,
               message: `${source.path}${via} ${DESCRIBE[source.taint]} and is written to ${hit[0]}`,
               help: "Write it to $GITHUB_OUTPUT and read it as a step output, or strip newlines before writing.",
             });
-          } else if (privileged && !onlyTrusted(written)) {
+          } else if (privileged && !onlyTrusted(m, written)) {
             report({
               ...where,
               message: `Writes a non-literal value to ${hit[0]} in a privileged workflow`,
@@ -292,8 +388,16 @@ function writtenText(script: string, offset: number, line: string): string {
 }
 
 /** Writes whose only expansions are runner facts or harmless commands ($HOME, $(date), …). */
-function onlyTrusted(written: string): boolean {
-  const rest = written
+function onlyTrusted(m: Model, written: string): boolean {
+  // Expressions whose every context is safe (a SHA, a run id) are as good as literals.
+  let rest = written;
+  for (const e of findSpans(written, 0, written.length).toReversed()) {
+    const paths = parse(e.source)?.paths;
+    if (paths && paths.every((p) => taintIn(m, p) === "safe")) {
+      rest = rest.slice(0, e.start) + rest.slice(e.end);
+    }
+  }
+  rest = rest
     .replaceAll(
       /\$\{?(?:GITHUB_(?:ENV|PATH|WORKSPACE|SHA|RUN_ID|RUN_NUMBER|REPOSITORY)|RUNNER_\w+|HOME|PWD)\}?/g,
       "",
@@ -330,13 +434,23 @@ function traceText(
   };
   for (const expr of findSpans(input, 0, input.length)) {
     for (const path of parse(expr.source)?.paths ?? []) {
+      // ${{ env.X }}: follow X through step, job and workflow env.
+      const envVar = /^env\.([a-z_]\w*)$/i.exec(path)?.[1];
+      const fromEnv =
+        envVar === undefined || depth > 4 ? undefined : envText(m, job, step, envVar, true);
+      if (envVar !== undefined && fromEnv !== undefined) {
+        const found = traceText(m, job, step, "", fromEnv, depth + 1);
+        if (found) consider({ ...found, via: envVar });
+        continue;
+      }
       const t = taintIn(m, path);
       if (t !== "safe") consider({ taint: t, path });
     }
   }
   if (depth > 4) return best;
-  for (const v of input.matchAll(/\$\{?([A-Za-z_]\w*)/g)) {
-    const name = v[1] ?? "";
+  for (const v of input.matchAll(/\$env:([A-Za-z_]\w*)|%([A-Za-z_]\w*)%|\$\{?([A-Za-z_]\w*)/g)) {
+    const name = v[1] ?? v[2] ?? v[3] ?? "";
+    if (name === "env") continue;
     if (RUNNER_ENV.test(name)) continue;
     // Every assignment before this point (NAME=…, export NAME=…): branches of an if/else may
     // each set it, so take the worst.
@@ -354,7 +468,7 @@ function traceText(
     if (assigns.length === 0 && fromEnv !== undefined) {
       found = traceText(m, job, step, "", fromEnv, depth + 1);
     }
-    if (found) consider({ ...found, via: found.via ?? name });
+    if (found) consider({ ...found, via: name });
   }
   return best;
 }

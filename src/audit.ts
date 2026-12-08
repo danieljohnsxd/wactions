@@ -1,4 +1,4 @@
-import type { LineIndex } from "./yaml.ts";
+import type { LineIndex, YNode } from "./yaml.ts";
 import { applyEdits } from "./edit.ts";
 import { load } from "./model.ts";
 import { schemaErrors } from "./schema.ts";
@@ -32,11 +32,13 @@ function auditOne({ path, text }: Source, options: AuditOptions): Finding[] {
     (options.only === undefined || options.only.includes(id)) &&
     options.skip?.includes(id) !== true;
   const out: Finding[] = [];
-  const { model, errors, lines } = load(path, text);
+  const parsed = load(path, text);
+  const bom = text.startsWith("\uFEFF");
+  const { model, errors, lines } = parsed;
   const ignores = ignoreMap(text);
   const push = (rule: string, severity: Finding["severity"], r: Report) => {
-    const start = pos(lines, r.start);
-    const end = pos(lines, r.end);
+    const start = pos(lines, r.start, bom);
+    const end = pos(lines, r.end, bom);
     if (!on(rule) || ignores.get(start.line)?.has(rule)) return;
     out.push({
       rule,
@@ -59,13 +61,24 @@ function auditOne({ path, text }: Source, options: AuditOptions): Finding[] {
       message: `YAML: ${e.message}`,
       help: "Fix the YAML syntax; GitHub cannot load this file.",
     });
+  if (parsed.notMapping) {
+    const [start, end] = parsed.notMapping.range;
+    push(schemaRule.id, "high", {
+      start,
+      end,
+      message: "The file's top level is not a mapping, so GitHub cannot read it as a workflow",
+      help: "Start the file with keys such as `on:` and `jobs:` (or `runs:` for an action).",
+    });
+  }
   if (!model) return out;
 
+  // GitHub ships new syntax before its parser learns it, and reads some values more loosely than
+  // its schema, so those wait for --strict; a wrong value (`on: pushh`) is always reported.
+  const lenient = lenientOffsets(model.root);
   for (const e of on(schemaRule.id) ? schemaErrors(model) : []) {
-    // GitHub ships syntax (cache-mode, background steps, …) before its published parser
-    // learns it, so unknown keys are only reported in strict mode.
-    if (options.strict !== true && e.message.startsWith("Unexpected value")) continue;
     const start = toOffset(lines, text, e.line, e.col);
+    if (options.strict !== true && e.message.startsWith("Unexpected value") && lenient.has(start))
+      continue;
     push(schemaRule.id, "high", {
       start,
       end: start,
@@ -80,8 +93,10 @@ function auditOne({ path, text }: Source, options: AuditOptions): Finding[] {
   return out;
 }
 
-function pos(lines: LineIndex, offset: number): { line: number; col: number } {
-  return lines.linePos(offset);
+function pos(lines: LineIndex, offset: number, bom: boolean): { line: number; col: number } {
+  const p = lines.linePos(offset);
+  // Editors do not count a UTF-8 byte-order mark as a column.
+  return bom && p.line === 1 && p.col > 1 ? { line: 1, col: p.col - 1 } : p;
 }
 
 function toOffset(lines: LineIndex, text: string, line: number, col: number): number {
@@ -135,4 +150,42 @@ export function fix(source: Source, options: AuditOptions & { unsafe?: boolean }
     applied += result.applied;
   }
   return { text, applied };
+}
+
+/** Filters GitHub reads as a one-item list when given a single string (`types: opened`). */
+const LIST_KEYS = new Set([
+  "types",
+  "branches",
+  "branches-ignore",
+  "tags",
+  "tags-ignore",
+  "paths",
+  "paths-ignore",
+  "workflows",
+]);
+
+/**
+ * Offsets where an "Unexpected value" is something GitHub accepts or will accept: a mapping key
+ * (new syntax), an empty value (`inputs:` with nothing under it), or a single string where a
+ * filter list is expected.
+ */
+function lenientOffsets(root: YNode | null): Set<number> {
+  const out = new Set<number>();
+  const walk = (n: YNode | null, depth: number) => {
+    if (n === null || depth > 64) return;
+    if (n.kind === "map") {
+      for (const p of n.items) {
+        if (p.key) out.add(p.key.range[0]);
+        const v = p.value;
+        const key = p.key?.kind === "scalar" ? String(p.key.value) : "";
+        if (v === null || (v.kind === "scalar" && (v.value === null || LIST_KEYS.has(key))))
+          out.add(v?.range[0] ?? p.key?.range[1] ?? -1);
+        walk(v, depth + 1);
+      }
+    } else if (n.kind === "seq") {
+      for (const i of n.items) walk(i, depth + 1);
+    }
+  };
+  walk(root, 0);
+  return out;
 }

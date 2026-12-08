@@ -30,9 +30,21 @@ export const lineOf = (src: string, offset: number) =>
   src.slice(lineStart(src, offset), src.indexOf("\n", offset) >>> 0);
 
 /** A step's, job's or workflow's env entry (in that order of precedence), as text. */
-export function envText(m: Model, job: Job, step: Step, name: string): string | undefined {
+export function envText(
+  m: Model,
+  job: Job,
+  step: Step,
+  name: string,
+  ignoreCase = false,
+): string | undefined {
   for (const map of [step.env, mapAt(job.node, "env"), mapAt(m.root, "env")]) {
-    const value = text(scalarAt(map, name));
+    // Shell variables are case-sensitive; the `env` context (`\${{ env.x }}`) is not.
+    const key = ignoreCase
+      ? map?.items.find(
+          (p) => isScalar(p.key) && String(p.key.value).toLowerCase() === name.toLowerCase(),
+        )
+      : undefined;
+    const value = text(scalarAt(map, key && isScalar(key.key) ? String(key.key.value) : name));
     if (value !== undefined) return value;
   }
   return undefined;
@@ -96,11 +108,13 @@ export const PRIVILEGED = ["pull_request_target", "workflow_run", "issue_comment
 
 /**
  * The job's permissions (or the workflow's, when the job sets none) grant a write or id-token
- * scope. With no permissions: block anywhere the repository default applies, which may be write.
+ * scope. With no permissions: block anywhere the repository default applies, which may be write:
+ * `unset` says what to assume then.
  */
-export function grantsWrite(m: Model, job: Job): boolean {
+export function grantsWrite(m: Model, job: Job, unset = true): boolean {
   const own = entry(job.node, "permissions")?.value;
   const perms = own ?? entry(m.root, "permissions")?.value;
+  if (perms === undefined) return unset;
   if (isScalar(perms)) return perms.value === "write-all";
   if (!isMap(perms)) return false;
   return perms.items.some((p) => isScalar(p.value) && p.value.value === "write");

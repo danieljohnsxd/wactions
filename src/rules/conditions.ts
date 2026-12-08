@@ -1,6 +1,6 @@
 import { findSpans } from "../expressions.ts";
 import { text } from "../model.ts";
-import { at, conditions, type Rule } from "./rule.ts";
+import { at, conditions, type Rule, taintIn } from "./rule.ts";
 export const unsoundCondition: Rule = {
   id: "unsound-condition",
   severities: ["high"],
@@ -50,6 +50,15 @@ choose an input can satisfy it. Test membership in an array instead:
   check(m, report) {
     for (const cond of conditions(m)) {
       for (const hit of (text(cond) ?? "").matchAll(UNSOUND_CONTAINS)) {
+        // Skip fixed values (github.event_name, github.repository): no one can choose them to
+        // spell a bypass. Refs and user names stay: whoever pushes a branch or signs up picks them.
+        const value = (hit[2] ?? "").toLowerCase();
+        if (
+          taintIn(m, value) === "safe" &&
+          !/(?:^|\.)(?:ref|ref_name|head_ref|base_ref|actor|triggering_actor|login)$/.test(value)
+        ) {
+          continue;
+        }
         report({
           ...at(cond),
           message: `contains('${hit[1] ?? ""}', ${hit[2] ?? ""}) is a substring test, so partial values match`,
