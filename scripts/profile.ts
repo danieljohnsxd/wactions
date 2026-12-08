@@ -4,7 +4,8 @@
  * to original source files and packages through the source map.
  *
  *   pnpm bench:profile               # summary in the terminal
- *   pnpm bench:profile -- --top 40   # more functions
+ *   pnpm bench:profile --top 40   # more functions
+ *   pnpm bench:profile --only microsoft/vscode   # only matching corpus files
  *
  * The raw .cpuprofile stays in .tmp/profile/ for Chrome DevTools or speedscope.
  */
@@ -14,7 +15,11 @@ import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-const { values } = parseArgs({ options: { top: { type: "string", default: "25" } } });
+const { values } = parseArgs({
+  // pnpm forwards a literal `--` separator; drop it.
+  args: process.argv.slice(2).filter((a) => a !== "--"),
+  options: { top: { type: "string", default: "25" }, only: { type: "string" } },
+});
 const OUT = ".tmp/profile";
 
 execFileSync(
@@ -42,7 +47,9 @@ execFileSync(
     OUT,
     "--profile",
     "--iterations",
-    "5",
+    // A single file needs many passes to give the profiler enough samples.
+    values.only === undefined ? "5" : "200",
+    ...(values.only === undefined ? [] : ["--only", values.only]),
   ],
   { stdio: "inherit" },
 );

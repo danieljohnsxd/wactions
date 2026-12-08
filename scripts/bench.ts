@@ -11,7 +11,8 @@
  * accept them with `bench:accept` in the same commit and say why.
  *
  * Flags: --dist <dir> (default dist), --iterations <n> (default 7), --save,
- * --check, --profile (audit timing only, no CLI or YAML-floor runs; used by `pnpm profile`).
+ * --check, --profile (audit timing only, no CLI, YAML-floor or scaling runs; used by
+ * `pnpm bench:profile`), --only <substring> (audit only matching corpus files; no findings check).
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -25,12 +26,15 @@ import type * as Wactions from "../dist/index.js";
 import { CORPUS_DIR, loadCorpus, pins, repoDir } from "./lib/corpus.ts";
 
 const { values } = parseArgs({
+  // pnpm forwards a literal `--` separator; drop it.
+  args: process.argv.slice(2).filter((a) => a !== "--"),
   options: {
     dist: { type: "string", default: "dist" },
     iterations: { type: "string", default: "7" },
     save: { type: "boolean", default: false },
     check: { type: "boolean", default: false },
     profile: { type: "boolean", default: false },
+    only: { type: "string" },
   },
 });
 
@@ -45,7 +49,9 @@ if (!existsSync(CORPUS_DIR)) {
 }
 
 const mod: typeof Wactions = await import(pathToFileURL(resolve(values.dist, "index.js")).href);
-const sources = loadCorpus();
+const sources = loadCorpus().filter(
+  (s) => values.only === undefined || s.path.includes(values.only),
+);
 const bytes = sources.reduce((n, s) => n + s.text.length, 0);
 const iterations = Number(values.iterations);
 
@@ -92,6 +98,48 @@ const yamlMs = values.profile
   : time(iterations, () => {
       for (const s of sources) parseDocument(s.text);
     });
+
+// Scaling: a file twice as big must cost about twice as much. For the largest and the densest
+// (ms per KB) files, duplicate the `jobs:` block with renamed job keys and compare. Work that
+// grows faster than the input shows up as a ratio near 4 instead of 2: yaml 2's Alias.resolve
+// walked the whole document once per alias, so one 462 KB workflow with 314 aliases cost 10x per
+// KB until the yaml 3 converter resolved aliases in a single pass.
+const SCALING_LIMIT = 2.6;
+const LARGE = 20 * 1024;
+const doubled = (text: string): string | undefined => {
+  const rows = text.split("\n");
+  const start = rows.findIndex((l) => /^jobs:\s*(#.*)?$/.test(l));
+  if (start === -1) return undefined;
+  let end = start + 1;
+  while (end < rows.length && !/^[^\s#]/.test(rows[end] ?? "")) end++;
+  const body = rows.slice(start + 1, end);
+  const indent = /^(\s+)\S/.exec(body.find((l) => /^\s+\S/.test(l)) ?? "")?.[1];
+  if (indent === undefined) return undefined;
+  const key = new RegExp(`^${indent}([\\w-]+):`);
+  const copy = body.map((l) => l.replace(key, `${indent}$1__copy:`));
+  return [...rows.slice(0, end), ...copy, ...rows.slice(end)].join("\n");
+};
+const scaling: { path: string; kb: number; msPerKb: number; ratio: number }[] = [];
+if (!values.profile) {
+  const large = sources
+    .filter(
+      (s) =>
+        s.text.length >= LARGE && !s.path.endsWith("action.yml") && !s.path.endsWith("action.yaml"),
+    )
+    .map((s) => ({ s, msPerKb: time(3, () => mod.audit(s)) / (s.text.length / 1024) }));
+  const pick = new Set([
+    ...large.toSorted((a, b) => b.s.text.length - a.s.text.length).slice(0, 5),
+    ...large.toSorted((a, b) => b.msPerKb - a.msPerKb).slice(0, 5),
+  ]);
+  for (const { s, msPerKb } of pick) {
+    const text = doubled(s.text);
+    if (text === undefined) continue;
+    const big = { path: s.path, text };
+    const ratio = time(5, () => mod.audit(big)) / time(5, () => mod.audit(s));
+    scaling.push({ path: s.path, kb: s.text.length / 1024, msPerKb, ratio });
+  }
+  scaling.sort((a, b) => b.ratio - a.ratio);
+}
 
 let coldStartMs = 0;
 let cliRepoMs = 0;
@@ -165,11 +213,19 @@ if (!values.profile) {
   );
   console.log(`cli      ${current.cliRepoMs} ms${delta("cliRepoMs")}  on ${cliRepo}`);
 }
+if (scaling.length > 0) {
+  console.log(`scaling  time for 2× input / time for 1× (linear ≈ 2, limit ${SCALING_LIMIT}):`);
+  for (const f of scaling.slice(0, 3)) {
+    console.log(
+      `           ${f.ratio.toFixed(2)}  ${f.path} (${Math.round(f.kb)} KB, ${f.msPerKb.toFixed(2)} ms/KB)`,
+    );
+  }
+}
 if (baseline.machine !== undefined && baseline.machine !== current.machine) {
   console.log(`note     baseline was measured on ${baseline.machine}; timings are not comparable`);
 }
 
-const sameFindings = accepted.sha256 === findings.sha256;
+const sameFindings = values.only !== undefined || accepted.sha256 === findings.sha256;
 console.log(
   `findings ${findings.total} ${sameFindings ? "(unchanged)" : accepted.sha256 === undefined ? "(no snapshot yet)" : "CHANGED"}`,
 );
@@ -195,6 +251,12 @@ if (values.check) {
   if (!sameFindings) {
     failures.push(
       "findings changed: diff bench-data/findings.accepted.local.txt bench-data/findings.local.txt, then `pnpm bench:accept` if intended",
+    );
+  }
+  const worst = scaling[0];
+  if (worst && worst.ratio > SCALING_LIMIT) {
+    failures.push(
+      `${worst.path}: doubling the input costs ${worst.ratio.toFixed(2)}× (limit ${SCALING_LIMIT}); something grows faster than the input. Profile it with \`pnpm bench:profile --only ${worst.path}\``,
     );
   }
   const sameMachine = baseline.machine === current.machine;
