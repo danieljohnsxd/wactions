@@ -1,4 +1,7 @@
-import { ACTION_ROOT, getActionSchema } from "@actions/workflow-parser/actions/index";
+// Not actions/index: it re-exports parseAction, which drags a second yaml and cronstrue into
+// the bundle.
+import { ACTION_ROOT } from "@actions/workflow-parser/actions/action-constants";
+import { getActionSchema } from "@actions/workflow-parser/actions/action-schema";
 import type { ObjectReader } from "@actions/workflow-parser/templates/object-reader";
 import { EventType, ParseEvent } from "@actions/workflow-parser/templates/parse-event";
 import {
