@@ -210,6 +210,81 @@ jobs:
     ]);
   });
 
+  test("cache-poisoning: caches in jobs that publish, not in dry runs or test jobs", () => {
+    const pin = "@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6.0.0";
+    const workflow = (steps: string, on = "push", perms = "contents: read") => `on: ${on}
+permissions:
+  ${perms}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+${steps}`;
+    const node = `      - uses: actions/setup-node${pin}\n        with:\n          cache: npm\n`;
+    const rules = (text: string) => ids(audit(wf(text)));
+    assert.deepEqual(rules(workflow(`${node}      - run: npm publish\n`)), ["cache-poisoning"]);
+    assert.deepEqual(rules(workflow(`${node}      - run: npm publish --dry-run\n`)), []);
+    assert.deepEqual(rules(workflow(`${node}      - run: npm test\n`)), []);
+    // Tag-triggered: only jobs granted a write scope count as publishing.
+    const tags = "\n  push:\n    tags: ['v*']";
+    assert.deepEqual(rules(workflow(`${node}      - run: npm test\n`, tags)), []);
+    assert.deepEqual(rules(workflow(`${node}      - run: npm test\n`, tags, "contents: write")), [
+      "cache-poisoning",
+    ]);
+  });
+
+  test("unpinned-images: floating images by default, missing digests in strict", () => {
+    const job = (image: string) => `on: push
+permissions: {}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    container: ${image}
+    services:
+      db:
+        image: postgres:16
+    steps:
+      - run: echo
+`;
+    assert.deepEqual(
+      audit(wf(job("node"))).map((f) => [f.rule, f.severity]),
+      [["unpinned-images", "medium"]],
+    );
+    assert.deepEqual(ids(audit(wf(job("node:latest")))), ["unpinned-images"]);
+    assert.deepEqual(ids(audit(wf(job("node:22")))), []);
+    assert.deepEqual(
+      audit(wf(job("node:22")), { strict: true }).map((f) => [f.rule, f.severity]),
+      [
+        ["unpinned-images", "low"],
+        ["unpinned-images", "low"],
+      ],
+    );
+    assert.deepEqual(ids(audit(wf(job(`node:22@sha256:${"a".repeat(64)}`)))), []);
+    assert.deepEqual(ids(audit(wf(job("${{ matrix.image }}")))), []);
+  });
+
+  test("use-trusted-publishing: long-lived publish tokens", () => {
+    const base = (step: string) => `on: push
+permissions: {}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+${step}`;
+    const npm = base(
+      "      - run: npm publish\n        env:\n          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}\n",
+    );
+    assert.deepEqual(
+      audit(wf(npm)).map((f) => f.message),
+      ["Publishes to npm with a long-lived token (NODE_AUTH_TOKEN)"],
+    );
+    assert.deepEqual(ids(audit(wf(base("      - run: npm publish --provenance\n")))), []);
+    const pypi = base(
+      "      - uses: pypa/gh-action-pypi-publish@76f52bc884231f62b9a034ebfe128415bbaabdfc # v1.12.4\n        with:\n          password: ${{ secrets.PYPI_TOKEN }}\n",
+    );
+    assert.deepEqual(ids(audit(wf(pypi))), ["use-trusted-publishing"]);
+  });
+
   test("same-repo $/ and ./ references need no pin", () => {
     const src = `${CLEAN}      - uses: $/.github/actions/setup\n      - uses: ./local\n`;
     assert.deepEqual(ids(audit(wf(src))), []);

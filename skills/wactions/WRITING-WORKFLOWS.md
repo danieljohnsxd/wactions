@@ -93,7 +93,7 @@ to comment on PRs, do the untrusted work in `pull_request` and the write in a se
   breaks on quotes; secrets in a workflow-level `env:` reach every job and action (130 files).
 - Never store JSON or YAML as one secret and `fromJSON()` it: fields are not masked in logs.
 - For PyPI, npm, cloud providers: use OIDC / trusted publishing (`id-token: write`) instead of a
-  long-lived token.
+  long-lived token (wactions: `use-trusted-publishing`).
 
 ```yaml
 - env:
@@ -101,9 +101,9 @@ to comment on PRs, do the untrusted work in `pull_request` and the write in a se
   run: ./scripts/upload.sh # reads $API_TOKEN
 ```
 
-## Security (not checked yet, review by hand)
+## Security (partly checked; review the rest by hand)
 
-**7. No dependency caches in release or privileged workflows.** 70 files restore a cache in a
+**7. No dependency caches in release or privileged workflows.** wactions reports caches in jobs that publish (`cache-poisoning`). 70 files restore a cache in a
 job that publishes (release, tag push, `publish`/`deploy` workflows); 47 use caches under
 `pull_request_target`-style triggers. Any PR's job can write a cache entry the release later
 restores (cache poisoning). Drop `cache:` and `actions/cache` from publishing jobs.
@@ -118,7 +118,7 @@ if: github.repository_owner == 'my-org' # not: if: |\n  ${{ ... }}
 if: github.event.pull_request.user.login == 'dependabot[bot]'
 ```
 
-**9. Do not pipe downloads into a shell, and pin images by digest.** 40 files run
+**9. Do not pipe downloads into a shell, and pin images by digest.** wactions reports untagged and `latest` images (`unpinned-images`; `--strict` adds missing digests). 40 files run
 `curl ... | sh`; 321 of 465 `container:`/`services:` images have no `@sha256:` digest and 36
 files use `:latest` or no tag. Download, verify a checksum, then run; or use a pinned action.
 

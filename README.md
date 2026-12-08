@@ -32,18 +32,21 @@ Exit codes: 0 no findings, 1 findings, 2 usage error.
 
 ## Rules
 
-| Rule                      | Severity                                              | Fix                                                |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------- |
-| `template-injection`      | high (outsider text) / medium (free-text inputs)      | Moves the expression into `env:`                   |
-| `dangerous-triggers`      | high (checks out PR code) / medium                    | —                                                  |
-| `github-env`              | high                                                  | —                                                  |
-| `overprovisioned-secrets` | high                                                  | —                                                  |
-| `insecure-commands`       | high                                                  | —                                                  |
-| `unpinned-uses`           | high (third-party) / medium (`actions/*`, `github/*`) | — (prints the `gh api` command to resolve the SHA) |
-| `schema`                  | high                                                  | —                                                  |
-| `artipacked`              | medium                                                | Adds `persist-credentials: false`                  |
-| `secrets-inherit`         | medium                                                | —                                                  |
-| `excessive-permissions`   | high (`write-all`) / low (missing)                    | Adds `permissions: contents: read`                 |
+| Rule                      | Severity                                                 | Fix                                                |
+| ------------------------- | -------------------------------------------------------- | -------------------------------------------------- |
+| `template-injection`      | high (outsider text) / medium (free-text inputs)         | Moves the expression into `env:`                   |
+| `dangerous-triggers`      | high (checks out PR code) / medium                       | —                                                  |
+| `github-env`              | high                                                     | —                                                  |
+| `overprovisioned-secrets` | high                                                     | —                                                  |
+| `insecure-commands`       | high                                                     | —                                                  |
+| `unpinned-uses`           | high (third-party) / medium (`actions/*`, `github/*`)    | — (prints the `gh api` command to resolve the SHA) |
+| `schema`                  | high                                                     | —                                                  |
+| `artipacked`              | medium                                                   | Adds `persist-credentials: false`                  |
+| `secrets-inherit`         | medium                                                   | —                                                  |
+| `excessive-permissions`   | high (`write-all`) / low (missing)                       | Adds `permissions: contents: read`                 |
+| `cache-poisoning`         | medium                                                   | — (drop the cache from publishing jobs)            |
+| `unpinned-images`         | medium (no tag / `latest`) / low (no digest, `--strict`) | — (prints the digest lookup)                       |
+| `use-trusted-publishing`  | low                                                      | — (switch to OIDC trusted publishing)              |
 
 `--strict` adds step outputs, job outputs and env in scripts, and unknown keys from GitHub's
 schema (which lags new syntax such as `cache-mode`).
@@ -114,4 +117,4 @@ be weighed against it.
   `GITHUB_ENV` writes.
 - Reusable workflows and composite actions are checked on their own, not followed from the
   caller.
-- No cache-poisoning or bot-condition rules yet.
+- No bot-condition or unsound-condition rules yet.
