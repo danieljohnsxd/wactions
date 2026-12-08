@@ -1,5 +1,6 @@
 /** The rule registry. Rules live in one module per family; this file only lists them. */
 import { type Severity } from "../types.ts";
+import { agenticActions } from "./agents.ts";
 import { unsoundCondition, unsoundContains } from "./conditions.ts";
 import { githubEnv, templateInjection } from "./injection.ts";
 import { artipacked, excessivePermissions } from "./permissions.ts";
@@ -13,7 +14,7 @@ import {
   unredactedSecrets,
 } from "./secrets.ts";
 import { cachePoisoning, unverifiedDownload, useTrustedPublishing } from "./supply-chain.ts";
-import { botConditions, dangerousTriggers } from "./triggers.ts";
+import { botConditions, dangerousTriggers, untrustedArtifact } from "./triggers.ts";
 export type { Report, Rule } from "./rule.ts";
 
 export const rules: readonly Rule[] = [
@@ -35,6 +36,8 @@ export const rules: readonly Rule[] = [
   unverifiedDownload,
   unredactedSecrets,
   hardcodedContainerCredentials,
+  agenticActions,
+  untrustedArtifact,
 ];
 
 /** Not a Rule object: reported from GitHub's own schema parser in audit(). */

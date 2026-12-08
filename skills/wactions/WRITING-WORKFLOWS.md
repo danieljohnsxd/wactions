@@ -101,6 +101,17 @@ to comment on PRs, do the untrusted work in `pull_request` and the write in a se
   run: ./scripts/upload.sh # reads $API_TOKEN
 ```
 
+**6b. AI agents in workflows read outsider text as instructions.** (wactions: `agentic-actions`)
+34 corpus workflows run Claude Code, Codex or Gemini CLI on issue or comment events. Never put
+issue, comment or PR text into the agent's prompt with `${{ }}`; let it read them through its
+tools. Gate who can trigger it (`author_association`), keep `allowed_non_write_users` /
+`allow-users` unset, and give the job a read-only token unless it must write.
+
+**6c. In `workflow_run`, the triggering run's artifacts are attacker data.** (wactions:
+`untrusted-artifact`) Download to `$RUNNER_TEMP`, validate each field, never execute or extract
+them into the workspace, and gate the job with
+`if: github.event.workflow_run.head_repository.full_name == github.repository`.
+
 ## Security (partly checked; review the rest by hand)
 
 **7. No dependency caches in release or privileged workflows.** wactions reports caches in jobs that publish (`cache-poisoning`). 70 files restore a cache in a

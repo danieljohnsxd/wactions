@@ -1,8 +1,8 @@
 /** Shared pieces of the rules: the Rule type, locations, env lookups and taint helpers. */
-import { type Range, type YScalar } from "../yaml.ts";
+import { isMap, isScalar, type Range, type YScalar } from "../yaml.ts";
 import { lineStart } from "../edit.ts";
 import { findSpans, parse, type Parsed, type Span, type Taint, taint } from "../expressions.ts";
-import { type Job, mapAt, type Model, scalarAt, span, type Step, text } from "../model.ts";
+import { entry, type Job, mapAt, type Model, scalarAt, span, type Step, text } from "../model.ts";
 import { type Fix, type Severity } from "../types.ts";
 export interface Report {
   start: number;
@@ -88,6 +88,17 @@ export function conditions(m: Model): YScalar[] {
   return out;
 }
 
+/** Triggers that run with the base repository's secrets and token on events outsiders can cause. */
 export const PRIVILEGED = ["pull_request_target", "workflow_run", "issue_comment"];
 
-export const DANGEROUS = ["pull_request_target", "workflow_run", "issue_comment"];
+/**
+ * The job's permissions (or the workflow's, when the job sets none) grant a write or id-token
+ * scope. With no permissions: block anywhere the repository default applies, which may be write.
+ */
+export function grantsWrite(m: Model, job: Job): boolean {
+  const own = entry(job.node, "permissions")?.value;
+  const perms = own ?? entry(m.root, "permissions")?.value;
+  if (isScalar(perms)) return perms.value === "write-all";
+  if (!isMap(perms)) return false;
+  return perms.items.some((p) => isScalar(p.value) && p.value.value === "write");
+}

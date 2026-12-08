@@ -1,11 +1,12 @@
 {
-  "total": 16920,
-  "sha256": "827f683a2031d980b90bf01c436df8bd6f92d0b607f0238b21a0096f764f03aa",
+  "total": 16953,
+  "sha256": "29e3b1307b3a9fb8e919d176bf2e85ba572157e65b3b012e2267edb03b6581cd",
   "byRule": {
+    "agentic-actions": 17,
     "artipacked": 1687,
     "bot-conditions": 7,
     "cache-poisoning": 269,
-    "dangerous-triggers": 524,
+    "dangerous-triggers": 525,
     "excessive-permissions": 889,
     "github-env": 82,
     "hardcoded-container-credentials": 2,
@@ -19,6 +20,7 @@
     "unredacted-secrets": 2,
     "unsound-condition": 23,
     "unsound-contains": 6,
+    "untrusted-artifact": 15,
     "use-trusted-publishing": 60
   }
 }

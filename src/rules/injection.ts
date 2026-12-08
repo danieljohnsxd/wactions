@@ -4,7 +4,6 @@ import { findSpans, parse, RUNNER_VARS, type Taint } from "../expressions.ts";
 import { entry, type Job, type Model, scalarAt, span, type Step } from "../model.ts";
 import { type Edit, type Fix } from "../types.ts";
 import {
-  DANGEROUS,
   DESCRIBE,
   envText,
   lineOf,
@@ -12,6 +11,7 @@ import {
   type Report,
   type Rule,
   taintIn,
+  PRIVILEGED,
 } from "./rule.ts";
 export const templateInjection: Rule = {
   id: "template-injection",
@@ -199,7 +199,7 @@ is reported under any trigger. In pull_request_target and workflow_run workflows
 write is reported, because those run with secrets. Write to GITHUB_OUTPUT instead, or strip
 newlines first.`,
   check(m, report) {
-    const privileged = DANGEROUS.some((t) => m.triggers.has(t));
+    const privileged = PRIVILEGED.some((t) => m.triggers.has(t));
     for (const job of m.jobs) {
       for (const step of job.steps) {
         if (!step.run) continue;

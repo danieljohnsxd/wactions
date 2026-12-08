@@ -375,6 +375,79 @@ jobs:
     ]);
   });
 
+  test("agentic-actions: prompt sinks, open agents graded by write access, gates respected", () => {
+    const agent = (on: string, perms: string, step: string, cond = "") => `on: ${on}
+permissions:
+  ${perms}
+jobs:
+  a:
+    runs-on: ubuntu-latest${cond}
+    steps:
+${step}`;
+    const claude =
+      "      - uses: anthropics/claude-code-action@3d3c42e5aac5ba805825da76410c181273ba90b1 # v1\n";
+    const codex =
+      "      - uses: openai/codex-action@3d3c42e5aac5ba805825da76410c181273ba90b1 # v1\n";
+    const find = (text: string) =>
+      audit(wf(text))
+        .filter((f) => f.rule === "agentic-actions")
+        .map((f) => f.severity);
+    // claude-code-action checks write access itself: nothing to report.
+    assert.deepEqual(find(agent("issue_comment", "issues: write", claude)), []);
+    // Opened to anyone: high with a writing token, low with a read-only one.
+    const open = `${claude}        with:\n          allowed_non_write_users: '*'\n`;
+    assert.deepEqual(find(agent("issue_comment", "issues: write", open)), ["high"]);
+    assert.deepEqual(find(agent("issue_comment", "contents: read", open)), ["low"]);
+    // Agents without a built-in gate need an author check.
+    assert.deepEqual(find(agent("issues", "issues: write", codex)), ["medium"]);
+    const gate =
+      '\n    if: contains(fromJSON(\'["OWNER","MEMBER"]\'), github.event.issue.author_association)';
+    assert.deepEqual(find(agent("issues", "issues: write", codex, gate)), []);
+    // Outsider text interpolated into the agent's input: high on any trigger.
+    const sink = `${codex}        with:\n          prompt: "Triage: \${{ github.event.issue.title }}"\n`;
+    assert.deepEqual(find(agent("workflow_dispatch", "contents: read", sink)), ["high"]);
+  });
+
+  test("untrusted-artifact: workflow_run artifacts followed by commands, unless gated", () => {
+    const flow = (cond: string, after: string) => `on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+permissions:
+  pull-requests: write
+jobs:
+  a:
+    runs-on: ubuntu-latest${cond}
+    steps:
+      - uses: actions/download-artifact@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
+        with:
+          run-id: \${{ github.event.workflow_run.id }}
+${after}`;
+    const rules = (text: string) => ids(audit(wf(text))).filter((r) => r === "untrusted-artifact");
+    assert.deepEqual(rules(flow("", "      - run: ./report.sh\n")), ["untrusted-artifact"]);
+    assert.deepEqual(rules(flow("", "")), []);
+    const gated = "\n    if: github.event.workflow_run.event == 'push'";
+    assert.deepEqual(rules(flow(gated, "      - run: ./report.sh\n")), []);
+  });
+
+  test("dangerous-triggers: gh pr checkout in a privileged workflow is a pwn request", () => {
+    const src = `on: issue_comment
+permissions: {}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          gh pr checkout \${{ github.event.issue.number }}
+          npm test
+`;
+    const f = audit(wf(src)).filter((x) => x.rule === "dangerous-triggers");
+    assert.deepEqual(
+      f.map((x) => [x.severity, x.line]),
+      [["high", 8]],
+    );
+  });
+
   test("same-repo $/ and ./ references need no pin", () => {
     const src = `${CLEAN}      - uses: $/.github/actions/setup\n      - uses: ./local\n`;
     assert.deepEqual(ids(audit(wf(src))), []);

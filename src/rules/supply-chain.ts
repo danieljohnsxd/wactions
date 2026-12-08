@@ -1,6 +1,6 @@
-import { isMap, isScalar } from "../yaml.ts";
-import { entry, type Job, mapAt, type Model, scalarAt, span, type Step, text } from "../model.ts";
-import { at, envText, type Rule } from "./rule.ts";
+import { isMap } from "../yaml.ts";
+import { entry, mapAt, type Model, scalarAt, span, type Step, text } from "../model.ts";
+import { at, envText, type Rule, grantsWrite } from "./rule.ts";
 const off = (v: string | undefined) => v === undefined || v === "" || v === "false";
 
 /** Steps that restore a cache, by action, with the inputs that turn it off. */
@@ -32,15 +32,6 @@ const PUBLISH_RUN =
 
 const PUBLISH_USES =
   /^(?:pypa\/gh-action-pypi-publish|softprops\/action-gh-release|ncipollo\/release-action|changesets\/action|js-devtools\/npm-publish)$/;
-
-/** The job's permissions (or the workflow's, when the job sets none) grant a write or id-token scope. */
-function grantsWrite(m: Model, job: Job): boolean {
-  const own = entry(job.node, "permissions")?.value;
-  const perms = own ?? entry(m.root, "permissions")?.value;
-  if (isScalar(perms)) return perms.value === "write-all";
-  if (!isMap(perms)) return false;
-  return perms.items.some((p) => isScalar(p.value) && p.value.value === "write");
-}
 
 /** Dry runs and checks do not publish. */
 const NOT_PUBLISHING =

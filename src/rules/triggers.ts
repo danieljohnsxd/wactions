@@ -1,6 +1,10 @@
 import { isMap } from "../yaml.ts";
-import { entry, scalarAt, text } from "../model.ts";
-import { at, conditions, DANGEROUS, PRIVILEGED, type Rule } from "./rule.ts";
+import { entry, scalarAt, span, type Step, text } from "../model.ts";
+import { at, conditions, PRIVILEGED, type Rule, grantsWrite } from "./rule.ts";
+/** `gh pr checkout`, or git fetching a pull request's ref or head branch. */
+const PR_FETCH =
+  /\bgh pr checkout\b|\bgit\s+(?:fetch|pull)\b[^\n]*(?:\bpull\/|refs\/pull\/|github\.head_ref|pull_request\.head\.(?:ref|sha))/;
+
 export const dangerousTriggers: Rule = {
   id: "dangerous-triggers",
   severity: "high",
@@ -11,12 +15,26 @@ attacker (a "pwn request", as in the 2025 Nx s1ngularity attack). Prefer pull_re
 need the privileged trigger, never check out or run PR code in it; pass results between
 workflows as artifacts and treat them as untrusted.`,
   check(m, report) {
-    const hits = DANGEROUS.filter((t) => m.triggers.has(t));
+    const hits = PRIVILEGED.filter((t) => m.triggers.has(t));
     if (hits.length === 0) return;
     const on = entry(m.root, "on");
     let pwned = false;
     for (const job of m.jobs) {
       for (const step of job.steps) {
+        // `gh pr checkout`, or fetching a PR's ref with git, in a script.
+        const fetched = step.run ? PR_FETCH.exec(text(step.run) ?? "") : null;
+        if (step.run && fetched) {
+          pwned = true;
+          const [from, to] = span(step.run);
+          const at0 = m.text.slice(from, to).indexOf(fetched[0]);
+          report({
+            ...(at0 === -1
+              ? at(step.run)
+              : { start: from + at0, end: from + at0 + fetched[0].length }),
+            severity: "high",
+            message: `Fetches untrusted PR code in a ${hits.join("/")} workflow, which has secrets and a write token`,
+          });
+        }
         if (step.action !== "actions/checkout") continue;
         const ref = scalarAt(step.with, "ref");
         const r = text(ref)?.toLowerCase() ?? "";
@@ -75,6 +93,54 @@ instead, and the PR's head repository:
         message:
           "Trusts github.actor to be a bot; an attacker can make a bot the actor of their event",
         help: "Compare github.event.pull_request.user.login (who opened the PR) instead of github.actor.",
+      });
+    }
+  },
+};
+
+/** `if:` checks that the triggering run was a push, came from this repository, or passed a trust job. */
+const TRIGGER_GATE = /workflow_run\.(?:event|head_repository)|\btrust/i;
+
+/** Steps that download artifacts produced by the run that triggered this workflow_run. */
+function downloadsTriggeringArtifacts(step: Step): boolean {
+  if (step.action === "actions/download-artifact") {
+    return /github\.event\.workflow_run\./.test(text(scalarAt(step.with, "run-id")) ?? "");
+  }
+  if (step.action === "dawidd6/action-download-artifact") return true;
+  if (step.action === "actions/github-script") {
+    return /downloadArtifact/.test(text(scalarAt(step.with, "script")) ?? "");
+  }
+  return /\bgh run download\b/.test(text(step.run) ?? "");
+}
+
+export const untrustedArtifact: Rule = {
+  id: "untrusted-artifact",
+  severity: "high",
+  summary: "workflow_run uses artifacts built by the PR it reacts to",
+  docs: `A workflow_run workflow runs with secrets and a write token after another workflow finishes,
+including one that ran a fork's PR code. Artifacts from that run were produced by the PR: treat
+them as attacker data. Executing them, extracting archives into the workspace, or writing their
+contents to GITHUB_ENV / GITHUB_OUTPUT gives the attacker the privileged workflow.
+
+Download into $RUNNER_TEMP, read only the fields you need, validate them (a number is a number),
+and never run anything from the artifact. Reported high when the job can write. Not reported for
+jobs whose if: checks that the triggering run was a push or came from this repository.`,
+  check(m, report) {
+    if (!m.triggers.has("workflow_run")) return;
+    for (const job of m.jobs) {
+      const i = job.steps.findIndex(downloadsTriggeringArtifacts);
+      const download = job.steps[i];
+      if (download === undefined) continue;
+      // The job only runs for pushes or same-repository runs, or behind an explicit trust check.
+      if (TRIGGER_GATE.test(text(scalarAt(job.node, "if")) ?? "")) continue;
+      // Something later runs code: a script, or an action from the workspace.
+      const later = job.steps.slice(i + 1);
+      if (!later.some((s) => s.run !== undefined || s.action.startsWith("./"))) continue;
+      report({
+        ...at(download.uses ?? download.run ?? download.node),
+        severity: grantsWrite(m, job) ? "high" : "medium",
+        message: `Downloads artifacts from the triggering run (built by its PR) and later steps run commands in job ${job.id}`,
+        help: "Treat the artifact as data: download to $RUNNER_TEMP, validate each field, never execute it or write it to GITHUB_ENV.",
       });
     }
   },

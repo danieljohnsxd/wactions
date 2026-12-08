@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- New rules: `agentic-actions` (AI agents outsiders can steer: prompt sinks, agents opened to
+  anyone, ungated agents on issue/comment events; graded by whether the job can write) and
+  `untrusted-artifact` (workflow_run jobs that run commands after downloading the triggering
+  run's artifacts, unless gated to pushes or same-repo runs). `dangerous-triggers` now also
+  catches `gh pr checkout` and git fetches of PR refs.
 - New rules: `bot-conditions`, `unsound-condition`, `hardcoded-container-credentials` (high),
   `unsound-contains`, `unredacted-secrets` (medium), `unverified-download` (low, `--strict`).
   Together with the existing rules they cover every offline example in zizmor's
